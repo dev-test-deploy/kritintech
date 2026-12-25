@@ -1,0 +1,6 @@
+node_modules
+dist
+kritintech-hostinger-dist.zip
+hostinger-*.png
+public/api/send-mail.php
+public/.htaccess

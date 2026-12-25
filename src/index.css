@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 210 100% 20%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 25% 40%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 210 100% 30%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 60%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --radius: 0.75rem;
+    --service-card-bg: 0 0% 100%;
+    --service-card-hover: 210 20% 98%;
+    --gradient-start: 217 91% 60%;
+    --gradient-end: 222 47% 11%;
+    --tech-dev: 217 91% 60%;
+    --tech-test: 270 70% 55%;
+    --accent-indigo: 243 75% 59%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    letter-spacing: -0.011em;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-foreground;
+    margin-bottom: 0.75rem;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Custom Brand & Layout Utilities */
+.gradient-text {
+  background-image: linear-gradient(120deg, hsl(var(--primary)), hsl(var(--accent-indigo)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.hero-gradient {
+  background: radial-gradient(65% 85% at 15% 15%, rgba(37, 99, 235, 0.22) 0%, transparent 60%),
+              radial-gradient(50% 70% at 88% 20%, rgba(99, 102, 241, 0.18) 0%, transparent 55%),
+              #0b1220;
+}
+
+.bg-brand-wash {
+  background: radial-gradient(60% 80% at 15% 10%, rgba(37, 99, 235, 0.18) 0%, transparent 60%),
+              radial-gradient(50% 70% at 90% 20%, rgba(99, 102, 241, 0.16) 0%, transparent 55%),
+              #0b1220;
+}
+
+.bg-brand-wash-light {
+  background: radial-gradient(55% 70% at 12% 8%, rgba(37, 99, 235, 0.1) 0%, transparent 60%),
+              radial-gradient(45% 60% at 92% 18%, rgba(99, 102, 241, 0.08) 0%, transparent 55%),
+              #f8fafc;
+}
+
+.bg-grid-pattern {
+  background-image: radial-gradient(circle, rgba(37, 99, 235, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.accent-line {
+  background-image: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent-indigo)));
+}
+
+.eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary;
+}
+
+.section-y {
+  @apply py-20 md:py-28;
+}
+
+.shadow-premium {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+}
+
+.shadow-premium-lg {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 18px 40px -18px rgba(37, 99, 235, 0.22);
+}
+
+.image-overlay-dark {
+  @apply pointer-events-none absolute inset-0 z-0 bg-black/60;
+}
+
+.image-overlay-gradient {
+  @apply pointer-events-none absolute inset-0 z-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-slate-950/50;
+}
+
+/* Interactive & Service Cards */
+.pricing-card.recommended {
+  @apply z-10 scale-105 border-primary shadow-xl;
+}
+
+.interactive-card {
+  @apply rounded-2xl border bg-card p-6 text-card-foreground shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
+}
+
+.stats-card {
+  @apply rounded-2xl border border-slate-100 bg-white p-8 md:p-10 transition-all duration-300 hover:-translate-y-1;
+}
+
+.stats-card:hover {
+  border-color: hsl(var(--primary) / 0.2);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 18px 40px -18px rgba(37, 99, 235, 0.22);
+}
+
+.service-highlight-card {
+  background-color: hsl(var(--service-card-bg));
+  @apply flex h-full flex-col rounded-2xl border p-8 transition-all duration-300 hover:-translate-y-1;
+}
+
+.service-highlight-card:hover {
+  background-color: hsl(var(--service-card-hover));
+  border-color: hsl(var(--primary) / 0.3);
+}
+
+.service-icon-wrapper {
+  @apply mb-6 flex h-14 w-14 items-center justify-center rounded-2xl text-primary transition-all duration-300;
+  background-image: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(99, 102, 241, 0.1));
+  border: 1px solid rgba(37, 99, 235, 0.12);
+}
+
+.service-highlight-card:hover .service-icon-wrapper {
+  background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent-indigo)));
+  @apply border-transparent text-white;
+}
+
+/* Technology Stack Tabs & Cards (Restored missing CSS classes) */
+.tech-tab {
+  @apply relative rounded-full px-6 py-3 text-sm md:text-base font-semibold transition-all duration-300;
+}
+
+.tech-tab[aria-selected="true"].dev-tab {
+  color: hsl(var(--primary-foreground));
+  background-color: hsl(var(--tech-dev));
+  @apply shadow-lg;
+}
+
+.tech-tab[aria-selected="true"].test-tab {
+  color: hsl(var(--primary-foreground));
+  background-color: hsl(var(--tech-test));
+  @apply shadow-lg;
+}
+
+.tech-tab[aria-selected="false"] {
+  @apply bg-transparent text-slate-500 hover:bg-slate-100 hover:text-slate-900;
+}
+
+.tech-card {
+  @apply flex items-center gap-4 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md;
+}
+
+.tech-card.dev-card:hover {
+  border-color: hsl(var(--tech-dev) / 0.35);
+}
+
+.tech-card.test-card:hover {
+  border-color: hsl(var(--tech-test) / 0.35);
+}
+
+.tech-icon-box {
+  @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-50 text-primary transition-colors duration-300;
+}
+
+.tech-card.dev-card:hover .tech-icon-box {
+  background-color: hsl(var(--tech-dev) / 0.1);
+  color: hsl(var(--tech-dev));
+}
+
+.tech-card.test-card:hover .tech-icon-box {
+  background-color: hsl(var(--tech-test) / 0.1);
+  color: hsl(var(--tech-test));
+}
+
+/* Testimonial Cards & Star Rating (Restored missing CSS classes) */
+.testimonial-card-premium {
+  @apply rounded-3xl border border-slate-100 bg-white p-8 shadow-premium transition-all duration-300 hover:-translate-y-1 hover:shadow-premium-lg hover:border-primary/20;
+}
+
+.star-rating {
+  @apply flex items-center gap-1 text-amber-400;
+}
+
+/* Multi-Step Wizard Indicator (Restored missing CSS classes) */
+.step-indicator {
+  @apply flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold transition-all duration-300 border-2;
+}
+
+.step-indicator.active {
+  @apply bg-primary text-white border-primary shadow-md ring-4 ring-primary/15;
+}
+
+.step-indicator.completed {
+  @apply bg-green-600 text-white border-green-600;
+}
+
+.step-indicator.inactive {
+  @apply bg-white text-slate-400 border-slate-200;
+}
+
+/* Form Validation Styles */
+.input-error {
+  @apply border-destructive focus-visible:ring-destructive;
+}
+
+.error-message {
+  @apply mt-1.5 flex items-center text-xs font-medium text-destructive;
+}
+
+/* Blog & Article Rich Typography (Restored missing .prose-article / .prose classes) */
+.prose-article,
+.prose {
+  @apply text-slate-700 leading-relaxed;
+}
+
+.prose-article h2,
+.prose h2 {
+  @apply text-2xl md:text-3xl font-bold text-slate-900 mt-10 mb-4 scroll-mt-28;
+}
+
+.prose-article h3,
+.prose h3 {
+  @apply text-xl md:text-2xl font-bold text-slate-800 mt-8 mb-3 scroll-mt-28;
+}
+
+.prose-article p,
+.prose p {
+  @apply text-slate-600 text-lg leading-relaxed mb-6;
+}
+
+.prose-article ul,
+.prose ul {
+  @apply list-disc pl-6 space-y-2.5 mb-6 text-slate-700 text-lg;
+}
+
+.prose-article ol,
+.prose ol {
+  @apply list-decimal pl-6 space-y-2.5 mb-6 text-slate-700 text-lg;
+}
+
+.prose-article li,
+.prose li {
+  @apply leading-relaxed;
+}
+
+.prose-article blockquote,
+.prose blockquote {
+  @apply border-l-4 border-primary bg-slate-50 p-5 rounded-r-xl italic text-slate-700 my-6;
+}
+
+.prose-article strong,
+.prose strong {
+  @apply font-bold text-slate-900;
+}

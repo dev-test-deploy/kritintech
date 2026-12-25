@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /project-analysis-success
+Disallow: /api/
+
+Sitemap: https://kritintech.com/sitemap.xml
