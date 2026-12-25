@@ -7,7 +7,7 @@ import { useToast } from '@/components/ui/use-toast';
 import { useAnalytics } from '@/utils/analytics';
 import { sanitizeInput, validateEmail, checkRateLimit } from '@/utils/security';
 import { emailService } from '@/services/emailService';
-import { SITE_CONFIG } from '@/components/SEO';
+import { BrandLogo } from '@/components/BrandLogo';
 
 export function Footer() {
   const { toast } = useToast();
@@ -453,15 +453,10 @@ export function Footer() {
             <Link
               to="/"
               onClick={() => handleLinkClick('Homepage Logo')}
-              className="inline-block mb-6 focus:outline-none focus:ring-2 focus:ring-primary rounded"
+              className="inline-flex items-center mb-6 focus:outline-none focus:ring-2 focus:ring-primary rounded-lg"
+              aria-label="Kritin Tech Home"
             >
-              <img
-                src={SITE_CONFIG.logoSrc}
-                alt="Kritin Tech Logo"
-                width="150"
-                height="45"
-                className="h-[42px] md:h-[48px] w-auto object-contain bg-white/5 rounded-md p-1"
-              />
+              <BrandLogo variant="dark" size="md" />
             </Link>
 
             <address className="space-y-3 text-sm mb-6 not-italic">

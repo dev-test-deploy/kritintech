@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ArrowRight, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAnalytics } from '@/utils/analytics';
-import { SITE_CONFIG } from '@/components/SEO';
+import { BrandLogo } from '@/components/BrandLogo';
 
 const NAV_MENUS = {
   services: [
@@ -230,26 +230,19 @@ export function Header() {
         }`}
         role="banner"
       >
-        <div className="container mx-auto px-4 md:px-6 relative">
-          <div className="flex items-center justify-between gap-4 h-16 md:h-20">
+        <div className="container mx-auto px-4 xl:px-6 relative">
+          <div className="flex items-center justify-between gap-3 xl:gap-4 h-16 md:h-20">
             <Link
               to="/"
-              className="flex items-center shrink-0 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded"
+              className="flex items-center shrink-0 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-lg"
               onClick={() => handleNavClick('Logo')}
               aria-label="Kritin Tech Home"
             >
-              <img
-                src={SITE_CONFIG.logoSrc}
-                alt="Kritin Tech — Enterprise Quality Engineering & Agentic AI"
-                width="144"
-                height="48"
-                fetchPriority="high"
-                className="h-10 sm:h-11 md:h-12 w-auto object-contain"
-              />
+              <BrandLogo variant="light" size="md" />
             </Link>
 
             <nav className="hidden lg:flex items-center h-full" aria-label="Primary Navigation">
-              <ul className="flex items-center space-x-4 xl:space-x-6 text-sm xl:text-[15px] h-full">
+              <ul className="flex items-center space-x-3 xl:space-x-6 text-[13.5px] xl:text-[15px] h-full">
                 {renderDesktopDropdown('Services', 'services', NAV_MENUS.services, '/services')}
                 {renderDesktopDropdown(
                   'AI Solutions',
@@ -281,7 +274,7 @@ export function Header() {
               </ul>
             </nav>
 
-            <div className="hidden lg:flex items-center space-x-2.5 xl:space-x-3 shrink-0">
+            <div className="hidden lg:flex items-center space-x-2 xl:space-x-3 shrink-0">
               <Button
                 asChild
                 variant="outline"
@@ -289,16 +282,17 @@ export function Header() {
                 className="border-primary text-primary hover:bg-primary/10 h-9 px-3 xl:px-4 font-semibold whitespace-nowrap"
               >
                 <Link to="/contact" onClick={() => handleCtaClick('Contact Sales')}>
-                  Contact Sales
+                  <span className="xl:hidden">Contact</span>
+                  <span className="hidden xl:inline">Contact Sales</span>
                 </Link>
               </Button>
               <Button
                 asChild
                 size="sm"
-                className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-3 xl:px-5 h-9 shadow-sm transition-transform hover:-translate-y-0.5 font-semibold whitespace-nowrap"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-3.5 xl:px-5 h-9 shadow-sm transition-transform hover:-translate-y-0.5 font-semibold whitespace-nowrap"
               >
                 <Link to="/project-analysis" onClick={() => handleCtaClick('Start Free Assessment')}>
-                  <span className="xl:hidden">Free Assessment</span>
+                  <span className="xl:hidden">Get Started</span>
                   <span className="hidden xl:inline">Start Free QE Assessment</span>
                   <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
                 </Link>
