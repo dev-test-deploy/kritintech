@@ -9,10 +9,11 @@ const SIZE_CLASSES = {
 
 export function BrandLogo({ variant = 'light', size = 'md', className = '' }) {
   const uid = useId().replace(/:/g, '');
-  const bgId = `kt-bg-${uid}`;
-  const wingId = `kt-wing-${uid}`;
+  const verifyGradId = `kt-verify-${uid}`;
   const isDark = variant === 'dark';
   const sz = SIZE_CLASSES[size] || SIZE_CLASSES.md;
+  const stemColor = isDark ? '#FFFFFF' : '#0F172A';
+  const legColor = isDark ? '#E2E8F0' : '#0F172A';
 
   return (
     <span className={cn('inline-flex items-center select-none leading-none', sz.gap, className)}>
@@ -20,40 +21,42 @@ export function BrandLogo({ variant = 'light', size = 'md', className = '' }) {
         viewBox="0 0 40 40"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className={cn(sz.icon, 'shrink-0 rounded-[9px]')}
+        className={cn(sz.icon, 'shrink-0')}
         aria-hidden="true"
       >
         <defs>
-          <linearGradient id={bgId} x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor={isDark ? '#1E293B' : '#0F172A'} />
-            <stop offset="100%" stopColor={isDark ? '#0B1220' : '#1E293B'} />
-          </linearGradient>
-          <linearGradient id={wingId} x1="16" y1="19" x2="30" y2="9" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#2563EB" />
-            <stop offset="100%" stopColor="#38BDF8" />
+          <linearGradient id={verifyGradId} x1="14" y1="22" x2="34" y2="6" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor={isDark ? '#3B82F6' : '#2563EB'} />
+            <stop offset="55%" stopColor="#0EA5E9" />
+            <stop offset="100%" stopColor="#10B981" />
           </linearGradient>
         </defs>
-        <rect
-          x="0.5"
-          y="0.5"
-          width="39"
-          height="39"
-          rx="9.5"
-          fill={`url(#${bgId})`}
-          stroke={isDark ? 'rgba(148,163,184,0.28)' : 'rgba(15,23,42,0.08)'}
+        {/* Left pillar: stability & craftsmanship ("Kritin") */}
+        <rect x="5.2" y="5" width="5.6" height="30" rx="2.2" fill={stemColor} />
+        {/* Upper ascending checkmark: zero-defect QA + forward AI velocity */}
+        <path
+          d="M15.8 16.4L19.8 20.6L32 7.6"
+          stroke={`url(#${verifyGradId})`}
+          strokeWidth="5.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
-        <rect x="10.4" y="9.5" width="4.8" height="21" rx="1.2" fill="#FFFFFF" />
-        <path d="M24.6 9.5H29.8L21.2 19.2H16.6L24.6 9.5Z" fill={`url(#${wingId})`} />
-        <path d="M16.6 20.8H21.2L29.8 30.5H24.6L16.6 20.8Z" fill="#FFFFFF" />
+        {/* Lower precision leg: completes the architectural K */}
+        <path
+          d="M23.8 25.8L32 32.3"
+          stroke={legColor}
+          strokeWidth="5.4"
+          strokeLinecap="round"
+        />
       </svg>
       <span
         className={cn(
-          'font-sans tracking-[-0.03em] whitespace-nowrap',
+          'font-sans tracking-[-0.025em] whitespace-nowrap',
           sz.text,
           isDark ? 'text-white' : 'text-slate-900'
         )}
       >
-        <span className="font-bold">Kritin</span>
+        <span className="font-extrabold">Kritin</span>{' '}
         <span className={cn('font-semibold', isDark ? 'text-blue-400' : 'text-blue-600')}>Tech</span>
       </span>
     </span>
