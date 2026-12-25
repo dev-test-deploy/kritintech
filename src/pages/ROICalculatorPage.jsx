@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/use-toast';
 import { SEO } from '@/components/SEO';
+import { PageHero } from '@/components/site/PageHero';
 import { emailService } from '@/services/emailService';
 import { sanitizeInput, validateEmail } from '@/utils/security';
 
@@ -141,27 +142,18 @@ export function ROICalculatorPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-20">
+    <div className="min-h-screen bg-alabaster pb-20">
       <SEO
         title="AI Test Automation ROI Calculator | Quantify Your QA Savings | Kritin Tech"
         description="Calculate your annual QA cost savings, engineering hours reclaimed, and payback period when upgrading to Kritin Tech’s AutoMagiQ™ AI test automation."
         path="/roi-calculator"
       />
 
-      <section className="bg-brand-wash text-white py-20 px-6 relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" aria-hidden="true" />
-        <div className="container mx-auto max-w-4xl text-center relative z-10">
-          <span className="eyebrow mb-4 justify-center text-blue-300">
-            Interactive Financial Model
-          </span>
-          <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-5">
-            AI Test Automation ROI Calculator
-          </h1>
-          <p className="text-lg md:text-xl text-slate-300 leading-relaxed">
-            Adjust the sliders below to model your current QA team size, release cadence, and regression effort—and see how much budget AutoMagiQ™ saves in 12 months.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Interactive Financial Model"
+        title="AI test automation ROI calculator"
+        description="Adjust the sliders below to model your QA team size, release cadence, and regression effort—and estimate 12-month automation savings."
+      />
 
       <div className="container mx-auto px-6 py-14 max-w-6xl">
         <div className="grid lg:grid-cols-12 gap-10 items-start">

@@ -155,7 +155,7 @@ export function ProjectAnalysisPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 py-14 px-6">
+    <div className="min-h-screen bg-alabaster py-14 px-6">
       <SEO
         title="Start Free Quality Engineering & Agentic AI Assessment | Kritin Tech"
         description="Complete our 4-step Project Analysis Wizard to receive a custom Quality Engineering, Test Automation, or Agentic AI architecture proposal and ROI estimate."
@@ -164,12 +164,14 @@ export function ProjectAnalysisPage() {
 
       <div className="container mx-auto max-w-3xl">
         <div className="text-center mb-10">
-          <span className="eyebrow mb-3 justify-center">Free Engineering Diagnostic</span>
-          <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-3">
-            Start Your Free QE &amp; AI Assessment
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 mb-3">
+            Detailed Technical Scoping
+          </p>
+          <h1 className="text-3xl md:text-4xl font-display font-extrabold text-slate-950 dark:text-white mb-3">
+            Start your free QE &amp; AI assessment
           </h1>
-          <p className="text-slate-600">
-            Complete 4 quick steps so our Principal Architects can prepare your tailored roadmap and pricing estimate.
+          <p className="text-slate-600 dark:text-slate-400">
+            Complete 4 quick steps so our principal architects can prepare a tailored roadmap and estimate.
           </p>
         </div>
 
@@ -195,7 +197,7 @@ export function ProjectAnalysisPage() {
           ))}
         </div>
 
-        <div className="bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-slate-100">
+        <div className="bg-white dark:bg-[#0D1322] rounded-3xl shadow-soft p-8 md:p-12 border border-slate-200/80 dark:border-white/10">
           <AnimatePresence mode="wait">
             {step === 1 && (
               <motion.div

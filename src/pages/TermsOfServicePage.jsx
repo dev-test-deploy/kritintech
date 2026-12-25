@@ -3,16 +3,16 @@ import { SEO } from '@/components/SEO';
 
 export function TermsOfServicePage() {
   return (
-    <div className="min-h-screen bg-slate-50 py-16 px-6">
+    <div className="min-h-screen bg-alabaster py-16 px-6">
       <SEO
         title="Terms of Service | Enterprise Agreement | Kritin Tech"
         description="Review the Terms of Service governing the use of Kritin Tech’s website, Quality Engineering consulting services, and AI testing platforms."
         path="/terms-of-service"
       />
 
-      <div className="container mx-auto max-w-4xl bg-white rounded-3xl shadow-sm border border-slate-200 p-8 md:p-14 prose-article">
+      <div className="container mx-auto max-w-4xl bg-white dark:bg-[#0D1322] rounded-3xl shadow-soft border border-slate-200/80 dark:border-white/10 p-8 md:p-14 prose-article">
         <span className="eyebrow mb-3">Legal Terms</span>
-        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-2">Terms of Service</h1>
+        <h1 className="text-3xl md:text-4xl font-display font-extrabold text-slate-950 dark:text-white mb-2">Terms of Service</h1>
         <p className="text-sm text-slate-500 mb-8">Last Updated: October 19, 2026</p>
 
         <h2>1. Acceptance of Terms</h2>

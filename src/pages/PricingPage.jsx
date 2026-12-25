@@ -1,77 +1,79 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, ArrowRight, HelpCircle, Calculator } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Calculator } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SEO } from '@/components/SEO';
+import { PageHero } from '@/components/site/PageHero';
+import { CTABand } from '@/components/site/CTABand';
 
 const ENGAGEMENT_TIERS = [
   {
-    name: 'Project-Based QA & AI Audit',
+    name: 'Project-Based Audit or Sprint',
     price: '$3,500',
     unit: 'starting / project',
     description:
-      'Ideal for targeted automation sprints, security/WCAG compliance audits, or pre-launch load testing.',
+      'Fixed-scope automation sprints, AI assurance & red-team audits, WCAG compliance, or pre-launch load tests.',
     features: [
-      'Fixed-scope deliverables & milestone schedule',
-      'Comprehensive Test Strategy & Execution Report',
-      'Automated Playwright / Cypress / API smoke suite',
-      'OWASP Security or WCAG 2.2 AA audit scorecard',
-      '2 weeks of post-delivery support',
+      'Fixed deliverables and milestone schedule',
+      'Architecture, risk & coverage scorecard',
+      'Automated Playwright / API or eval harness baseline',
+      'OWASP Security or WCAG 2.2 AA report',
+      '2 weeks of post-delivery handover support',
     ],
-    cta: 'Request Project Quote',
-    link: '/project-analysis',
+    cta: 'Request Project Scope',
+    link: '/contact#book',
   },
   {
-    name: 'Dedicated QE & Automation Squad',
+    name: 'Dedicated Engineering Pod',
     price: '$8,500',
     unit: '/ month',
     recommended: true,
     description:
-      'Embedded senior SDETs and Quality Architects integrated directly into your agile sprints and CI/CD pipeline.',
+      'Embedded senior AI & QE architects integrated inside your repositories, sprints, and CI/CD pipelines.',
     features: [
-      'Dedicated Senior SDETs + Part-Time Principal Architect',
-      'Full access to AutoMagiQ™ self-healing automation',
-      'Continuous CI/CD PR gating & flake triage',
-      'Real-device mobile, OTT, or cloud load lab access',
-      'Weekly executive velocity & defect metrics in QACentral™',
+      'Senior SDETs / AI engineers + principal architect',
+      'Bundled AutoMagiQ™ self-healing automation',
+      'Continuous CI/CD PR gating & eval regression',
+      'Real-device mobile, OTT, or load lab access',
+      'Weekly executive velocity & quality reporting',
     ],
-    cta: 'Start Free QE Assessment',
-    link: '/project-analysis',
+    cta: 'Book a Consultation',
+    link: '/contact#book',
   },
   {
-    name: 'Enterprise Managed CoE & Agentic AI',
+    name: 'Enterprise Managed CoE',
     price: 'Custom',
     unit: 'tailored SLA',
     description:
-      'End-to-end Quality Engineering Center of Excellence (CoE) and autonomous Agentic AI transformation.',
+      'End-to-end Quality Engineering Center of Excellence and AI Assurance governance across multiple squads.',
     features: [
-      'Multi-squad SDET, Performance, AppSec & AI Engineers',
-      'Full Enterprise license for AutoMagiQ™, StreamAssure™ & AgentGuard™',
-      '24/7 global follow-the-sun release validation',
-      'Custom VPC / air-gapped deployment & SOC 2 / HIPAA SLAs',
-      'Outcome-based KPI & cost-savings guarantees',
+      'Multi-squad QE, AppSec, Perf & AI engineers',
+      'Enterprise suite access across all 5 accelerators',
+      '24/7 follow-the-sun release validation',
+      'VPC / air-gapped deployment & SOC 2 / HIPAA SLAs',
+      'Outcome-based cycle-time KPI targets',
     ],
-    cta: 'Contact Enterprise Sales',
-    link: '/contact',
+    cta: 'Talk to Principals',
+    link: '/contact#book',
   },
 ];
 
 const PRICING_FAQS = [
   {
-    q: 'How quickly can a Kritin Tech QE or AI team ramp up on our codebase?',
-    a: 'Our senior SDETs and Quality Architects typically complete environment onboarding and deliver an initial automated smoke suite or audit report within 5 to 10 business days.',
+    q: 'How quickly can a pod ramp up on our codebase?',
+    a: 'Senior architects typically complete onboarding and ship an initial automated smoke suite, eval baseline, or audit report within 5 to 10 business days.',
   },
   {
-    q: 'Are your proprietary platforms (AutoMagiQ™, StreamAssure™, AgentGuard™) included in managed engagements?',
-    a: 'Yes. Dedicated Squad and Managed CoE clients receive bundled platform access tailored to their tech stack, or you can license any of our 5 platforms standalone.',
+    q: 'Are your proprietary accelerators included?',
+    a: 'Yes. Dedicated Pod and Managed CoE engagements include bundled accelerator access tailored to your stack, or you can license any platform standalone.',
   },
   {
-    q: 'Can we start with a short pilot before committing to a monthly engagement?',
-    a: 'Absolutely. We offer a 2-week Proof-of-Value (PoV) pilot where we automate a high-priority user journey or validate an AI agent workflow in your actual CI environment.',
+    q: 'Can we start with a short pilot first?',
+    a: 'Yes. Most teams begin with a 2-week proof-of-value automating one high-priority user journey or evaluating one production AI workflow.',
   },
   {
-    q: 'How do you handle security, IP ownership, and compliance?',
-    a: 'You retain 100% ownership of all test scripts, frameworks, and custom AI workflows we author. We operate under strict NDAs and comply with SOC 2, HIPAA, GDPR, and PCI-DSS standards.',
+    q: 'Who owns the IP and code?',
+    a: 'You retain 100% ownership of all test suites, eval harnesses, ontologies, and pipelines authored during our engagement under mutual NDA.',
   },
 ];
 
@@ -82,143 +84,140 @@ export function PricingPage() {
     mainEntity: PRICING_FAQS.map((item) => ({
       '@type': 'Question',
       name: item.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.a,
-      },
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
     })),
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-20">
+    <div className="min-h-screen bg-white dark:bg-[#090E1A]">
       <SEO
-        title="Transparent QA Services & AI Platform Pricing | Kritin Tech"
-        description="Flexible Quality Engineering engagement models and AI testing platform pricing. Compare Project-Based QA, Dedicated SDET Squads, and Enterprise Managed CoE."
+        title="Transparent QA Services & AI Engineering Pricing | Kritin Tech"
+        description="Flexible Quality Engineering engagement models and AI assurance pricing. Compare Project-Based Audits, Dedicated Pods, and Enterprise Managed CoE."
         path="/pricing"
         schema={faqSchema}
       />
 
-      <section className="relative bg-brand-wash text-white py-24 px-6 overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern opacity-[0.5] pointer-events-none" aria-hidden="true" />
-        <div className="container relative z-10 mx-auto max-w-4xl text-center">
-          <span className="eyebrow mb-4 justify-center text-blue-300">Transparent Investment</span>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6">
-            Flexible Pricing Built for Measurable ROI
-          </h1>
-          <p className="text-xl text-slate-300 mb-8 leading-relaxed">
-            Whether you need a targeted pre-launch audit, an embedded SDET automation squad, or a full Agentic AI transformation, our pricing scales with your engineering goals.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Button asChild variant="outline" className="bg-white/10 text-white border-white/20 hover:bg-white/20 rounded-xl">
-              <Link to="/services-and-engagement-pricing">View Service-by-Service Rate Card</Link>
+      <PageHero
+        eyebrow="Transparent Engagement Investment"
+        title="Flexible pricing aligned to measurable outcomes"
+        description="Start with a fixed-scope audit, embed a dedicated engineering pod, or build a managed Center of Excellence."
+        actions={
+          <>
+            <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
+              <Link to="/services-and-engagement-pricing">Service-by-Service Rate Card</Link>
             </Button>
-            <Button asChild variant="outline" className="bg-white/10 text-white border-white/20 hover:bg-white/20 rounded-xl">
+            <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
               <Link to="/engagement-model-comparison">Compare Engagement Models</Link>
             </Button>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+      />
 
-      {/* Tiers */}
-      <section className="container mx-auto px-6 py-20">
-        <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch">
-          {ENGAGEMENT_TIERS.map((tier) => (
-            <div
-              key={tier.name}
-              className={`bg-white rounded-3xl p-8 md:p-10 shadow-premium border relative flex flex-col ${
-                tier.recommended
-                  ? 'border-primary ring-2 ring-primary/20 lg:scale-105 z-10'
-                  : 'border-slate-200'
-              }`}
-            >
-              {tier.recommended && (
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow">
-                  Most Popular Enterprise Choice
-                </div>
-              )}
-              <div className="mb-6 pt-2">
-                <h2 className="text-2xl font-bold text-slate-900 mb-2">{tier.name}</h2>
-                <p className="text-sm text-slate-600 leading-relaxed">{tier.description}</p>
-              </div>
-
-              <div className="mb-8 pb-6 border-b border-slate-100">
-                <span className="text-4xl font-black text-slate-900">{tier.price}</span>
-                <span className="text-sm text-slate-500 ml-2 font-medium">{tier.unit}</span>
-              </div>
-
-              <ul className="space-y-4 mb-8 flex-grow">
-                {tier.features.map((feat) => (
-                  <li key={feat} className="flex items-start gap-3 text-sm text-slate-700 font-medium">
-                    <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
-                    <span>{feat}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <Button
-                asChild
-                size="lg"
-                className={`w-full py-6 h-auto rounded-xl font-bold ${
+      <section className="py-16 md:py-24 bg-alabaster border-b border-slate-200/70 dark:border-white/10">
+        <div className="container mx-auto px-6">
+          <div className="grid lg:grid-cols-3 gap-6 max-w-6xl mx-auto items-stretch">
+            {ENGAGEMENT_TIERS.map((tier) => (
+              <div
+                key={tier.name}
+                className={`rounded-3xl p-8 md:p-9 border flex flex-col ${
                   tier.recommended
-                    ? 'bg-primary text-white hover:bg-primary/90'
-                    : 'bg-slate-900 text-white hover:bg-slate-800'
+                    ? 'bg-[#090E1A] text-white border-white/15 shadow-elevated'
+                    : 'bg-white dark:bg-[#0D1322] border-slate-200/80 dark:border-white/10'
                 }`}
               >
-                <Link to={tier.link}>
-                  {tier.cta} <ArrowRight className="w-4 h-4 ml-2" />
-                </Link>
-              </Button>
-            </div>
-          ))}
-        </div>
+                <div className="mb-6">
+                  {tier.recommended && (
+                    <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-sky-300 mb-2">
+                      Most Common Model
+                    </span>
+                  )}
+                  <h2 className={`text-2xl font-display font-bold mb-2 ${tier.recommended ? 'text-white' : 'text-slate-950 dark:text-white'}`}>
+                    {tier.name}
+                  </h2>
+                  <p className={`text-sm leading-relaxed ${tier.recommended ? 'text-slate-400' : 'text-slate-600 dark:text-slate-400'}`}>
+                    {tier.description}
+                  </p>
+                </div>
 
-        {/* ROI Banner */}
-        <div className="max-w-5xl mx-auto mt-16 bg-blue-50 border border-blue-200 rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-primary text-white flex items-center justify-center shrink-0">
-              <Calculator className="w-6 h-6" />
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-slate-900 mb-1">
-                Estimate Your Annual QA Savings Before You Commit
-              </h3>
-              <p className="text-slate-600 text-sm">
-                Use our interactive ROI Calculator to compare your current manual QA spend against AI-accelerated automation.
-              </p>
-            </div>
+                <div className={`mb-7 pb-6 border-b ${tier.recommended ? 'border-white/10' : 'border-slate-100 dark:border-white/10'}`}>
+                  <span className={`text-4xl font-display font-extrabold ${tier.recommended ? 'text-white' : 'text-slate-950 dark:text-white'}`}>
+                    {tier.price}
+                  </span>
+                  <span className={`text-sm ml-2 ${tier.recommended ? 'text-slate-400' : 'text-slate-500'}`}>
+                    {tier.unit}
+                  </span>
+                </div>
+
+                <ul className="space-y-3.5 mb-8 flex-grow">
+                  {tier.features.map((feat) => (
+                    <li
+                      key={feat}
+                      className={`flex items-start gap-2.5 text-sm ${
+                        tier.recommended ? 'text-slate-200' : 'text-slate-700 dark:text-slate-300'
+                      }`}
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <Button
+                  asChild
+                  size="lg"
+                  className={tier.recommended ? 'w-full bg-white text-slate-950 hover:bg-slate-100 border-0' : 'w-full'}
+                >
+                  <Link to={tier.link}>
+                    {tier.cta} <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
+                  </Link>
+                </Button>
+              </div>
+            ))}
           </div>
-          <Button asChild className="bg-primary text-white hover:bg-primary/90 font-bold rounded-xl px-6 py-5 h-auto shrink-0">
-            <Link to="/roi-calculator">Open ROI Calculator</Link>
-          </Button>
-        </div>
-      </section>
 
-      {/* FAQs */}
-      <section className="container mx-auto px-6 py-12 max-w-4xl">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-slate-900 mb-3">
-            Frequently Asked Pricing &amp; Engagement Questions
-          </h2>
-          <p className="text-slate-600">
-            Clear answers on onboarding speed, platform licensing, and enterprise compliance.
-          </p>
-        </div>
-
-        <div className="space-y-4">
-          {PRICING_FAQS.map((faq) => (
-            <div
-              key={faq.q}
-              className="bg-white rounded-2xl p-6 md:p-8 border border-slate-200 shadow-sm"
-            >
-              <h3 className="text-lg font-bold text-slate-900 mb-2 flex items-start gap-2.5">
-                <HelpCircle className="w-5 h-5 text-primary shrink-0 mt-1" />
-                <span>{faq.q}</span>
-              </h3>
-              <p className="text-slate-600 text-sm md:text-base leading-relaxed pl-7">{faq.a}</p>
+          <div className="max-w-6xl mx-auto mt-10 bg-white dark:bg-[#0D1322] border border-slate-200/80 dark:border-white/10 rounded-3xl p-7 md:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="flex items-start gap-4">
+              <div className="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white flex items-center justify-center shrink-0">
+                <Calculator className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <div>
+                <h3 className="text-lg font-display font-bold text-slate-950 dark:text-white mb-1">
+                  Estimate annual automation savings before committing
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400">
+                  Compare current manual regression spend against accelerated delivery.
+                </p>
+              </div>
             </div>
-          ))}
+            <Button asChild variant="outline" className="shrink-0">
+              <Link to="/roi-calculator">Open ROI Calculator</Link>
+            </Button>
+          </div>
         </div>
       </section>
+
+      <section className="py-16 md:py-24 bg-white dark:bg-[#090E1A]">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <h2 className="text-2xl md:text-3xl font-display font-bold text-slate-950 dark:text-white mb-8 text-center">
+            Pricing &amp; engagement FAQs
+          </h2>
+          <div className="divide-y divide-slate-200 dark:divide-white/10 border-y border-slate-200 dark:border-white/10">
+            {PRICING_FAQS.map((faq) => (
+              <details key={faq.q} className="group py-4">
+                <summary className="flex items-center justify-between cursor-pointer list-none font-semibold text-slate-900 dark:text-white min-h-[44px]">
+                  <span>{faq.q}</span>
+                  <span className="ml-4 text-slate-400 group-open:rotate-45 transition-transform text-xl leading-none">+</span>
+                </summary>
+                <p className="mt-2 pb-2 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CTABand />
     </div>
   );
 }

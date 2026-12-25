@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { SEO } from '@/components/SEO';
-import { OptimizedImage } from '@/components/OptimizedImage';
+import { PageHero } from '@/components/site/PageHero';
+import { CTABand } from '@/components/site/CTABand';
 import { caseStudiesData } from '@/data/caseStudiesData';
 
 export function CaseStudiesHubPage() {
@@ -17,116 +16,84 @@ export function CaseStudiesHubPage() {
       : caseStudiesData.filter((cs) => cs.industry === selectedIndustry);
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-20">
+    <div className="min-h-screen bg-white dark:bg-[#090E1A]">
       <SEO
-        title="Client Case Studies & Verified QA Outcomes | Kritin Tech"
-        description="Explore how Fortune 500 enterprises, FinTech leaders, OTT broadcasters, and AI pioneers achieve 70% faster releases and 99.99% uptime with Kritin Tech."
+        title="Client Case Studies & Verified Outcomes | Kritin Tech"
+        description="Explore NDA-protected engineering challenges, architectures, and quantified outcomes across OTT, FinTech, Healthcare, IoT, and Agentic AI."
         path="/case-studies"
       />
 
-      <section className="relative bg-brand-wash text-white py-24 md:py-28 px-6 overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern opacity-[0.5] pointer-events-none" aria-hidden="true" />
-        <div className="container relative z-10 mx-auto text-center max-w-4xl">
-          <span className="eyebrow mb-5 justify-center text-blue-300">Proven Enterprise Impact</span>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 text-white">
-            Client Case Studies
-          </h1>
-          <p className="text-xl text-slate-300 leading-relaxed">
-            Real-world engineering challenges, architectures, and quantified ROI across OTT, FinTech, Healthcare, IoT, and Agentic AI.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Proven Enterprise Impact"
+        title="Client case studies"
+        description="Challenge, engineering approach, and measured outcomes across regulated industries."
+      />
 
-      <div className="container mx-auto px-6 py-16">
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
-          {industries.map((ind) => (
-            <button
-              key={ind}
-              type="button"
-              onClick={() => setSelectedIndustry(ind)}
-              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
-                selectedIndustry === ind
-                  ? 'bg-primary text-white shadow-sm'
-                  : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
-              }`}
-            >
-              {ind}
-            </button>
-          ))}
-        </div>
+      <section className="py-16 md:py-24 bg-alabaster border-b border-slate-200/70 dark:border-white/10">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-wrap gap-2 mb-12">
+            {industries.map((ind) => (
+              <button
+                key={ind}
+                type="button"
+                onClick={() => setSelectedIndustry(ind)}
+                className={`px-4 py-2 min-h-[40px] rounded-full text-sm font-semibold transition-all ${
+                  selectedIndustry === ind
+                    ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950'
+                    : 'bg-white dark:bg-[#0D1322] border border-slate-200/80 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:border-slate-300'
+                }`}
+              >
+                {ind}
+              </button>
+            ))}
+          </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredStudies.map((study, idx) => (
-            <motion.article
-              key={study.slug}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: (idx % 3) * 0.08 }}
-              className="bg-white rounded-3xl shadow-premium hover:shadow-premium-lg border border-slate-200 overflow-hidden flex flex-col group transition-all duration-300 hover:-translate-y-1"
-            >
-              <Link to={`/case-studies/${study.slug}`} className="h-52 relative overflow-hidden bg-slate-200 block">
-                <OptimizedImage
-                  src={study.image}
-                  alt={study.title}
-                  width={800}
-                  height={450}
-                  priority={idx < 3}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent" />
-                <span className="absolute top-4 left-4 bg-white/95 text-slate-900 text-xs font-bold px-3 py-1 rounded-full">
-                  {study.industry}
-                </span>
-                <div className="absolute bottom-4 left-4 right-4 flex gap-3">
-                  {study.metrics.map((m) => (
-                    <div
-                      key={m.label}
-                      className="bg-slate-900/80 backdrop-blur-sm border border-white/15 rounded-xl px-3 py-1.5 text-white"
-                    >
-                      <div className="text-base font-extrabold text-blue-400">{m.value}</div>
-                      <div className="text-[11px] text-slate-300">{m.label}</div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredStudies.map((study) => (
+              <Link
+                key={study.slug}
+                to={`/case-studies/${study.slug}`}
+                className="group bg-white dark:bg-[#0D1322] rounded-3xl border border-slate-200/80 dark:border-white/10 p-8 hover:border-slate-300 dark:hover:border-white/25 hover:shadow-elevated transition-all flex flex-col"
+              >
+                <div className="flex items-center justify-between gap-2 mb-5">
+                  <span className="text-xs font-semibold text-blue-600 dark:text-sky-400">
+                    {study.industry}
+                  </span>
+                  {study.duration && (
+                    <span className="text-xs font-mono text-slate-400">{study.duration}</span>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 mb-6 pb-5 border-b border-slate-100 dark:border-white/10">
+                  {study.metrics.slice(0, 3).map((m) => (
+                    <div key={m.label}>
+                      <div className="font-display text-lg font-extrabold text-slate-950 dark:text-white tabular-nums">
+                        {m.value}
+                      </div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">
+                        {m.label}
+                      </div>
                     </div>
                   ))}
                 </div>
-              </Link>
 
-              <div className="p-8 flex flex-col flex-grow">
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                  {study.client}
-                </div>
-                <h2 className="text-2xl font-bold text-slate-900 mb-3 group-hover:text-primary transition-colors">
-                  <Link to={`/case-studies/${study.slug}`}>{study.title}</Link>
+                <h2 className="text-xl font-display font-bold text-slate-950 dark:text-white mb-3 group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors">
+                  {study.title}
                 </h2>
-                <p className="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 flex-grow">
                   {study.challenge}
                 </p>
-                <Link
-                  to={`/case-studies/${study.slug}`}
-                  className="text-primary font-bold inline-flex items-center hover:underline mt-auto"
-                >
-                  Read Full Case Study
-                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </div>
-            </motion.article>
-          ))}
+                <span className="inline-flex items-center text-sm font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-sky-400 mt-auto">
+                  Read case study
+                  <ArrowRight className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
+      </section>
 
-        <div className="mt-16 bg-brand-wash text-white rounded-3xl p-10 md:p-14 text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">
-            Want Similar Results for Your Engineering Organization?
-          </h2>
-          <p className="text-slate-300 max-w-2xl mx-auto mb-8">
-            Start a free Quality Engineering &amp; AI Readiness Assessment to get a custom ROI projection.
-          </p>
-          <Button asChild size="lg" className="bg-white text-slate-900 hover:bg-slate-100 font-bold rounded-xl px-8 py-6 h-auto">
-            <Link to="/project-analysis">
-              Start Free QE Assessment <ArrowRight className="w-4 h-4 ml-2" />
-            </Link>
-          </Button>
-        </div>
-      </div>
+      <CTABand />
     </div>
   );
 }

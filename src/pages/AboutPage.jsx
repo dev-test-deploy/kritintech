@@ -1,158 +1,198 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Shield, Sparkles, Users, Globe, Award, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, Sparkles, Globe, Award, ArrowRight, Lock, FileCheck2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SEO, getSEOConfig } from '@/components/SEO';
-import { OptimizedImage } from '@/components/OptimizedImage';
+import { PageHero } from '@/components/site/PageHero';
+import { SectionHeader } from '@/components/site/SectionHeader';
+import { CTABand } from '@/components/site/CTABand';
+import { EvalHarnessDiagram } from '@/components/site/ArchitectureDiagrams';
+
+const PRINCIPLES = [
+  {
+    icon: Sparkles,
+    title: 'Accelerator-Backed Delivery',
+    desc: 'Every engagement builds on five reusable platforms instead of starting from a blank repository.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Deterministic AI Safety',
+    desc: 'Repeatable eval harnesses, RAG groundedness checks, and adversarial red-teaming wired into CI/CD.',
+  },
+  {
+    icon: Globe,
+    title: 'Real-Hardware Precision',
+    desc: 'Validation on 2,000+ physical Smart TVs, consoles, IoT devices, and phones—not emulators alone.',
+  },
+  {
+    icon: Award,
+    title: 'Outcome-Driven SLAs',
+    desc: 'Success measured by defect escape rate, CI feedback speed, and verifiable engineering savings.',
+  },
+];
+
+const PRACTICE_LEADS = [
+  {
+    monogram: 'AI',
+    title: 'AI Assurance & Harness Practice',
+    location: 'Silicon Valley, CA',
+    focus: 'Eval harnesses, OWASP LLM red-teaming, ISO/IEC 42001 & EU AI Act control mapping.',
+  },
+  {
+    monogram: 'KG',
+    title: 'Context & Ontology Practice',
+    location: 'Silicon Valley, CA • Hybrid',
+    focus: 'Hybrid RAG retrieval, MCP tool contracts, RDF/OWL ontologies, and Neo4j GraphRAG.',
+  },
+  {
+    monogram: 'QE',
+    title: 'Quality Engineering & OTT Labs',
+    location: 'Global Delivery Centers',
+    focus: 'Self-healing automation, real-device Smart TV labs, distributed load & WCAG 2.2 AA.',
+  },
+];
 
 export function AboutPage() {
   const seo = getSEOConfig('about');
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-20">
+    <div className="min-h-screen bg-white dark:bg-[#090E1A]">
       <SEO {...seo} />
 
-      <section className="relative bg-brand-wash text-white py-24 md:py-32 px-6 overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern opacity-[0.5] pointer-events-none" aria-hidden="true" />
-        <div className="container relative z-10 mx-auto max-w-4xl text-center">
-          <motion.span
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="eyebrow mb-5 justify-center text-blue-300"
-          >
-            About Kritin Tech
-          </motion.span>
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.08 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6"
-          >
-            Engineering Confidence in an AI-First World
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.16 }}
-            className="text-xl text-slate-300 leading-relaxed"
-          >
-            Headquartered in Silicon Valley, Kritin Tech combines proprietary AI testing platforms with world-class Quality Architects to help enterprises ship resilient software and safe autonomous AI systems.
-          </motion.p>
+      <PageHero
+        eyebrow="About Kritin Tech"
+        title="Engineering confidence for production AI and software"
+        description="Headquartered in Silicon Valley, Kritin Tech unites principal AI architects, Quality Engineering leads, and reusable testing platforms to help enterprises ship reliable systems."
+        metrics={[
+          { value: '150+', label: 'Enterprise QA & AI engagements delivered' },
+          { value: '2,000+', label: 'Physical mobile, OTT & IoT lab devices' },
+          { value: '5', label: 'Proprietary engineering accelerators' },
+          { value: 'NDA-First', label: 'Strict confidentiality & IP ownership' },
+        ]}
+      />
+
+      {/* Mission & Architecture */}
+      <section className="py-16 md:py-24 bg-alabaster border-b border-slate-200/70 dark:border-white/10">
+        <div className="container mx-auto px-6">
+          <div className="grid lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 mb-3">
+                Our Mission
+              </p>
+              <h2 className="section-heading font-display font-bold text-slate-950 dark:text-white mb-5">
+                From reactive testing bottleneck to verifiable engineering
+              </h2>
+              <p className="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed mb-5">
+                Traditional QA was built for slow, monolithic release cycles. As teams ship microservices, multi-device streaming apps, and non-deterministic AI agents, manual regression and brittle scripts cannot keep up.
+              </p>
+              <p className="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed mb-8">
+                We combine <strong>AI Engineering &amp; Assurance</strong> (Harness Engineering, Context Engineering, Ontology Creation) with <strong>Enterprise Quality Engineering</strong>—so every release is backed by evidence, not hope.
+              </p>
+              <Button asChild size="lg">
+                <Link to="/how-we-engage">
+                  How We Engage
+                  <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+
+            <div className="lg:col-span-6">
+              <EvalHarnessDiagram />
+            </div>
+          </div>
         </div>
       </section>
 
-      <div className="container mx-auto px-6 py-20 space-y-20">
-        {/* Story & Mission */}
-        <div className="grid lg:grid-cols-2 gap-14 items-center">
-          <div>
-            <span className="eyebrow mb-3">Our Mission</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-6">
-              Moving Quality Engineering from Reactive Bottleneck to Autonomous Accelerator
-            </h2>
-            <p className="text-slate-600 text-lg leading-relaxed mb-6">
-              Traditional software testing was built for slow, monolithic release cycles. As enterprises adopt microservices, multi-device OTT streaming, and non-deterministic Agentic AI workflows, manual QA and brittle scripts can no longer keep pace.
-            </p>
-            <p className="text-slate-600 text-lg leading-relaxed mb-8">
-              We founded Kritin Tech to unite two critical disciplines: <strong>AI-powered Quality Engineering</strong> (via platforms like AutoMagiQ™, StreamAssure™, and PerfScale™) and <strong>Enterprise Agentic AI Development &amp; Safety</strong> (via AgentGuard™).
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-              <div className="bg-white p-5 rounded-2xl border border-slate-200">
-                <div className="text-3xl font-black text-primary">150+</div>
-                <div className="text-xs font-semibold text-slate-600 mt-1">Enterprise Deployments</div>
-              </div>
-              <div className="bg-white p-5 rounded-2xl border border-slate-200">
-                <div className="text-3xl font-black text-primary">2,000+</div>
-                <div className="text-xs font-semibold text-slate-600 mt-1">Real Lab Devices</div>
-              </div>
-              <div className="bg-white p-5 rounded-2xl border border-slate-200">
-                <div className="text-3xl font-black text-primary">5</div>
-                <div className="text-xs font-semibold text-slate-600 mt-1">Proprietary AI Platforms</div>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <OptimizedImage
-              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c"
-              alt="Kritin Tech Quality Engineering and AI architecture team collaborating"
-              width={900}
-              height={650}
-              priority
-              className="w-full h-[420px] object-cover rounded-3xl shadow-xl border border-slate-200"
-            />
-          </div>
-        </div>
-
-        {/* Core Values */}
-        <div>
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <span className="eyebrow mb-3 justify-center">Engineering Principles</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
-              What Sets Kritin Tech Apart
-            </h2>
-          </div>
-
+      {/* Principles */}
+      <section className="py-16 md:py-24 bg-white dark:bg-[#090E1A]">
+        <div className="container mx-auto px-6">
+          <SectionHeader
+            eyebrow="Principles"
+            title="What sets our engineering teams apart"
+          />
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              {
-                icon: Sparkles,
-                title: 'Platform-Backed Delivery',
-                desc: 'Our engineers don’t start from scratch—every engagement is accelerated by our 5 proprietary AI testing suites.',
-              },
-              {
-                icon: Shield,
-                title: 'Deterministic AI Safety',
-                desc: 'We pioneer adversarial red-teaming and RAG faithfulness guardrails so enterprises can trust autonomous AI in production.',
-              },
-              {
-                icon: Globe,
-                title: 'Real-Hardware Precision',
-                desc: 'We validate on physical Smart TVs, consoles, IoT sensors, and mobile handsets—never relying solely on emulators.',
-              },
-              {
-                icon: Award,
-                title: 'Outcome-Driven SLAs',
-                desc: 'We measure our success by your defect escape rate, CI/CD feedback speed, and net engineering cost savings.',
-              },
-            ].map((val) => {
+            {PRINCIPLES.map((val) => {
               const IconComp = val.icon;
               return (
                 <div
                   key={val.title}
-                  className="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm"
+                  className="bg-[#FAFAF9] dark:bg-[#0D1322] p-7 rounded-2xl border border-slate-200/80 dark:border-white/10"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-5">
-                    <IconComp className="w-6 h-6" />
+                  <div className="w-11 h-11 rounded-2xl bg-white dark:bg-white/10 border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center mb-5">
+                    <IconComp className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">{val.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{val.desc}</p>
+                  <h3 className="text-lg font-display font-bold text-slate-950 dark:text-white mb-2">
+                    {val.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {val.desc}
+                  </p>
                 </div>
               );
             })}
           </div>
         </div>
+      </section>
 
-        {/* CTA */}
-        <div className="bg-brand-wash text-white rounded-3xl p-10 md:p-16 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Partner With Kritin Tech’s Engineering Team
-          </h2>
-          <p className="text-slate-300 max-w-2xl mx-auto mb-8 text-lg">
-            Connect with our Silicon Valley HQ and global engineering centers to accelerate your roadmap.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Button asChild size="lg" className="bg-white text-slate-900 hover:bg-slate-100 font-bold rounded-xl px-8 py-6 h-auto">
-              <Link to="/contact">
-                Contact Our Team <ArrowRight className="w-4 h-4 ml-2" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" className="bg-primary text-white hover:bg-primary/90 font-bold rounded-xl px-8 py-6 h-auto border-0">
-              <Link to="/how-we-engage">Explore Engagement Models</Link>
-            </Button>
+      {/* Practice Leadership & Governance */}
+      <section className="py-16 md:py-24 bg-alabaster border-t border-slate-200/70 dark:border-white/10">
+        <div className="container mx-auto px-6">
+          <SectionHeader
+            eyebrow="Practices & Governance"
+            title="Specialized practices, direct principal access"
+            description="No layers of account managers. You work directly with the practice architects responsible for your delivery."
+          />
+
+          <div className="grid md:grid-cols-3 gap-6 mb-10">
+            {PRACTICE_LEADS.map((lead) => (
+              <div
+                key={lead.title}
+                className="bg-white dark:bg-[#0D1322] rounded-3xl border border-slate-200/80 dark:border-white/10 p-8"
+              >
+                <div className="w-12 h-12 rounded-2xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 font-mono text-sm font-bold flex items-center justify-center mb-5">
+                  {lead.monogram}
+                </div>
+                <h3 className="text-xl font-display font-bold text-slate-950 dark:text-white mb-1">
+                  {lead.title}
+                </h3>
+                <p className="text-xs font-medium text-blue-600 dark:text-sky-400 mb-3">
+                  {lead.location}
+                </p>
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {lead.focus}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="flex items-start gap-4 bg-white dark:bg-[#0D1322] rounded-2xl border border-slate-200/80 dark:border-white/10 p-6">
+              <Lock className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+              <div>
+                <h3 className="text-base font-display font-bold text-slate-950 dark:text-white mb-1">
+                  Full IP &amp; NDA Protection
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Every harness, test suite, ontology schema, and integration we author for you is 100% client-owned under mutual NDA.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-4 bg-white dark:bg-[#0D1322] rounded-2xl border border-slate-200/80 dark:border-white/10 p-6">
+              <FileCheck2 className="w-5 h-5 text-blue-600 dark:text-sky-400 shrink-0 mt-0.5" aria-hidden="true" />
+              <div>
+                <h3 className="text-base font-display font-bold text-slate-950 dark:text-white mb-1">
+                  Transparent Governance Alignment
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  We design controls aligned with ISO/IEC 42001, NIST AI RMF, OWASP LLM Top 10, PCI-DSS 4.0, and WCAG 2.2 AA requirements.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
+
+      <CTABand />
     </div>
   );
 }

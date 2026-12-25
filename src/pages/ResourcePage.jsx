@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/use-toast';
 import { SEO } from '@/components/SEO';
+import { PageHero } from '@/components/site/PageHero';
 import { resourcesData } from '@/data/contentData';
 import { emailService } from '@/services/emailService';
 import { sanitizeInput, validateEmail } from '@/utils/security';
@@ -140,27 +141,18 @@ export function ResourcePage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-20">
+    <div className="min-h-screen bg-alabaster pb-20">
       <SEO
         title={`${resource.title} | Kritin Tech Resources`}
         description={resource.description}
         path={`/resources/${resource.slug}`}
-        image={resource.image}
       />
 
-      {/* Hero Header */}
-      <section className="bg-brand-wash text-white py-20 px-6 relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" aria-hidden="true" />
-        <div className="container mx-auto max-w-4xl relative z-10 text-center">
-          <span className="inline-block px-4 py-1.5 bg-primary/20 border border-primary/40 text-blue-300 rounded-full text-xs font-bold uppercase tracking-wider mb-5">
-            {resource.badge || resource.type}
-          </span>
-          <h1 className="text-3xl md:text-5xl font-extrabold text-white mb-5">{resource.title}</h1>
-          <p className="text-lg md:text-xl text-slate-300 leading-relaxed max-w-3xl mx-auto">
-            {resource.description}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow={resource.badge || resource.type}
+        title={resource.title}
+        description={resource.description}
+      />
 
       <div className="container mx-auto px-6 py-14 max-w-5xl">
         {/* INTERACTIVE QUIZ VIEW */}
@@ -242,7 +234,7 @@ export function ResourcePage() {
                       {matchedLevel.name}
                     </h2>
                   </div>
-                  <div className="bg-brand-wash text-white px-6 py-4 rounded-2xl text-center">
+                  <div className="bg-[#090E1A] text-white px-6 py-4 rounded-2xl text-center">
                     <div className="text-3xl font-black text-blue-400">{totalScore} / 25</div>
                     <div className="text-xs text-slate-300">Maturity Index</div>
                   </div>

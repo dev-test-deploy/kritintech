@@ -90,14 +90,14 @@ export function Breadcrumb() {
       </Helmet>
       <nav
         aria-label="Breadcrumb"
-        className="bg-slate-50 py-3 px-6 border-b border-slate-200 mt-16 md:mt-20"
+        className="bg-slate-50 dark:bg-[#0D1322] py-3 px-6 border-b border-slate-200/80 dark:border-white/10 mt-16 md:mt-[4.5rem]"
       >
         <div className="container mx-auto">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-slate-500">
             <li>
               <Link
                 to="/"
-                className="hover:text-primary transition-colors flex items-center"
+                className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors flex items-center"
                 aria-label="Navigate to Home"
               >
                 <Home className="w-4 h-4" aria-hidden="true" />
@@ -106,15 +106,15 @@ export function Breadcrumb() {
             {crumbs.map((crumb) => (
               <React.Fragment key={crumb.key}>
                 <li aria-hidden="true">
-                  <ChevronRight className="w-4 h-4 text-slate-300" />
+                  <ChevronRight className="w-4 h-4 text-slate-300 dark:text-slate-600" />
                 </li>
                 <li>
                   {crumb.isLast ? (
-                    <span className="text-slate-800 font-semibold" aria-current="page">
+                    <span className="text-slate-900 dark:text-white font-semibold" aria-current="page">
                       {crumb.label}
                     </span>
                   ) : (
-                    <Link to={crumb.path} className="hover:text-primary transition-colors font-medium">
+                    <Link to={crumb.path} className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors font-medium">
                       {crumb.label}
                     </Link>
                   )}

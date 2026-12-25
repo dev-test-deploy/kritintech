@@ -1,10 +1,11 @@
 import React from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
-import { Calendar, Clock, User, Share2, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Calendar, Clock, Share2, ArrowRight, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 import { SEO, buildCanonicalUrl, SITE_CONFIG } from '@/components/SEO';
-import { OptimizedImage } from '@/components/OptimizedImage';
+import { ScrollProgressBar } from '@/components/site/ScrollProgressBar';
+import { CTABand } from '@/components/site/CTABand';
 import { blogData } from '@/data/blogData';
 
 export function BlogArticlePage() {
@@ -25,238 +26,184 @@ export function BlogArticlePage() {
     '@type': 'BlogPosting',
     headline: article.title,
     description: article.excerpt,
-    image: article.image,
     datePublished: article.isoDate || '2026-05-01',
     dateModified: article.isoDate || '2026-10-19',
     author: {
-      '@type': 'Person',
-      name: article.author,
-      jobTitle: article.authorRole || 'Principal Quality Architect',
+      '@type': 'Organization',
+      name: article.author || 'Kritin Tech Architecture Team',
     },
     publisher: {
       '@type': 'Organization',
       name: SITE_CONFIG.siteName,
-      logo: {
-        '@type': 'ImageObject',
-        url: SITE_CONFIG.logoUrl,
-      },
+      logo: { '@type': 'ImageObject', url: SITE_CONFIG.logoUrl },
     },
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': canonicalUrl,
-    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
   };
 
   const handleShare = async () => {
     try {
       if (navigator.share) {
-        await navigator.share({
-          title: article.title,
-          text: article.excerpt,
-          url: canonicalUrl,
-        });
+        await navigator.share({ title: article.title, text: article.excerpt, url: canonicalUrl });
         return;
       }
       await navigator.clipboard.writeText(canonicalUrl);
       toast({
-        title: 'Link Copied to Clipboard',
-        description: 'You can now share this technical guide with your team.',
+        title: 'Link Copied',
+        description: 'Article link copied to your clipboard.',
       });
     } catch {
-      // Ignore user cancellation
+      // ignore user cancellation
     }
   };
 
   return (
-    <div className="min-h-screen bg-white pb-20">
+    <div className="min-h-screen bg-white dark:bg-[#090E1A]">
       <SEO
         title={article.title}
         description={article.excerpt}
         path={canonicalPath}
-        image={article.image}
         type="article"
         author={article.author}
         publishedTime={article.isoDate}
         schema={blogPostingSchema}
       />
 
-      {/* Article Hero */}
-      <div className="bg-slate-900 text-white py-20 border-b border-slate-800">
+      <ScrollProgressBar />
+
+      {/* Clean Editorial Header (zero stock banner) */}
+      <header className="hero-canvas-light pt-14 pb-12 md:pt-20 md:pb-14 border-b border-slate-200/70 dark:border-white/10">
         <div className="container mx-auto px-6 max-w-4xl">
-          <div className="flex flex-wrap items-center gap-3 text-sm text-blue-400 font-bold mb-4 uppercase tracking-wider">
-            <span className="bg-primary/20 border border-primary/30 px-3 py-1 rounded-full">
-              {article.category}
-            </span>
-            <span>•</span>
-            <span className="flex items-center text-slate-300 font-medium normal-case">
-              <Clock className="w-4 h-4 mr-1.5" aria-hidden="true" />
+          <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] mb-5">
+            <span className="text-blue-600 dark:text-sky-400">{article.category}</span>
+            <span className="text-slate-300 dark:text-slate-600">•</span>
+            <span className="inline-flex items-center text-slate-500 dark:text-slate-400 normal-case font-medium tracking-normal">
+              <Clock className="w-3.5 h-3.5 mr-1.5" aria-hidden="true" />
               {article.readTime}
             </span>
           </div>
 
-          <h1 className="text-3xl md:text-5xl font-extrabold mb-6 leading-tight text-white">
+          <h1 className="hero-display font-display font-extrabold text-slate-950 dark:text-white mb-6">
             {article.title}
           </h1>
 
-          <p className="text-lg md:text-xl text-slate-300 mb-8 leading-relaxed">
+          <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
             {article.excerpt}
           </p>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-800 pt-6 text-slate-300 text-sm">
-            <div className="flex items-center space-x-6">
-              <span className="flex items-center font-medium">
-                <User className="w-4 h-4 mr-2 text-primary" aria-hidden="true" />
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 dark:border-white/10 pt-5 text-sm text-slate-600 dark:text-slate-400">
+            <div className="flex flex-wrap items-center gap-5">
+              <span className="inline-flex items-center font-medium">
+                <Users className="w-4 h-4 mr-2 text-blue-600 dark:text-sky-400" aria-hidden="true" />
                 {article.author}
-                {article.authorRole ? ` — ${article.authorRole}` : ''}
               </span>
-              <span className="flex items-center">
-                <Calendar className="w-4 h-4 mr-2 text-primary" aria-hidden="true" />
+              <span className="inline-flex items-center">
+                <Calendar className="w-4 h-4 mr-2 text-blue-600 dark:text-sky-400" aria-hidden="true" />
                 {article.date}
               </span>
             </div>
-
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={handleShare}
-              className="text-slate-200 hover:text-white hover:bg-slate-800"
-            >
-              <Share2 className="w-4 h-4 mr-2" aria-hidden="true" />
-              Share Article
+            <Button type="button" variant="outline" size="sm" onClick={handleShare}>
+              <Share2 className="w-3.5 h-3.5 mr-1.5" aria-hidden="true" />
+              Share
             </Button>
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* Article Body + Interactive TOC */}
-      <div className="container mx-auto px-6 py-12 max-w-5xl">
-        <OptimizedImage
-          src={article.image}
-          alt={article.title}
-          width={1200}
-          height={600}
-          priority
-          className="w-full h-[360px] md:h-[440px] object-cover rounded-3xl mb-12 shadow-lg"
-        />
-
-        <div className="grid md:grid-cols-4 gap-12">
-          {/* Interactive Table of Contents */}
+      {/* Body + Sticky TOC + In-article CTA */}
+      <div className="container mx-auto px-6 py-14 md:py-20 max-w-5xl">
+        <div className="grid md:grid-cols-4 gap-10 lg:gap-14">
           <aside className="md:col-span-1 hidden md:block">
-            <div className="sticky top-28 bg-slate-50 p-6 rounded-2xl border border-slate-100">
-              <h2 className="font-bold text-slate-900 mb-4 uppercase text-xs tracking-wider">
-                Table of Contents
-              </h2>
-              <ul className="space-y-3 text-sm text-slate-600">
-                {(article.sections || []).map((sec) => (
-                  <li key={sec.id}>
-                    <a
-                      href={`#${sec.id}`}
-                      className="hover:text-primary font-medium transition-colors block leading-snug"
-                    >
-                      {sec.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+            <div className="sticky top-28 space-y-6">
+              <div className="bg-[#FAFAF9] dark:bg-[#0D1322] p-5 rounded-2xl border border-slate-200/80 dark:border-white/10">
+                <h2 className="font-semibold text-slate-900 dark:text-white mb-3 uppercase text-[11px] tracking-[0.14em]">
+                  Contents
+                </h2>
+                <ul className="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+                  {(article.sections || []).map((sec) => (
+                    <li key={sec.id}>
+                      <a
+                        href={`#${sec.id}`}
+                        className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors block leading-snug"
+                      >
+                        {sec.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
-              <div className="mt-8 pt-6 border-t border-slate-200">
-                <p className="text-xs text-slate-500 mb-3 font-medium">
-                  Want to benchmark your team’s current maturity?
+              <div className="bg-[#090E1A] text-white p-5 rounded-2xl border border-white/10">
+                <p className="text-xs font-semibold text-sky-300 uppercase tracking-wider mb-2">
+                  Need help?
+                </p>
+                <p className="text-xs text-slate-300 leading-relaxed mb-4">
+                  Talk to the architects who build these systems in production.
                 </p>
                 <Link
-                  to="/resources/qe-maturity-assessment"
-                  className="text-xs font-bold text-primary hover:underline inline-flex items-center"
+                  to="/contact#book"
+                  className="inline-flex items-center justify-center w-full rounded-full bg-white text-slate-950 text-xs font-semibold py-2.5 min-h-[38px] hover:bg-slate-100"
                 >
-                  Take the 2-Min QE Quiz <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                  Book a 30-min call
                 </Link>
               </div>
             </div>
           </aside>
 
-          {/* Rich Prose Content */}
-          <div className="md:col-span-3">
+          <article className="md:col-span-3">
             <div
-              className="prose-article max-w-none mb-12"
+              className="prose-article max-w-[68ch]"
               dangerouslySetInnerHTML={{ __html: article.content }}
             />
 
-            {/* Inline CTA Box */}
-            <div className="bg-primary/5 border border-primary/20 rounded-2xl p-8 mb-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+            {/* In-article consultation box */}
+            <div className="mt-12 rounded-3xl bg-[#FAFAF9] dark:bg-[#0D1322] border border-slate-200/80 dark:border-white/10 p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary mb-2">
-                  <CheckCircle2 className="w-4 h-4" />
-                  Ready to Implement This?
-                </span>
-                <h3 className="text-xl font-bold text-slate-900 mb-2">
-                  Accelerate Your Quality Engineering with Kritin Tech
+                <h3 className="text-lg font-display font-bold text-slate-950 dark:text-white mb-1">
+                  {article.ctaText || 'Implementing this architecture?'}
                 </h3>
-                <p className="text-slate-600 text-sm">
-                  Book a technical architecture session or explore our purpose-built AI testing platforms.
+                <p className="text-sm text-slate-600 dark:text-slate-400">
+                  We can review your current design on a quick 30-minute call.
                 </p>
               </div>
-              <Button
-                asChild
-                size="lg"
-                className="bg-primary text-primary-foreground shrink-0 border-0 rounded-xl px-6 py-5 h-auto font-bold"
-              >
-                <Link to={article.ctaLink}>
-                  {article.ctaText}
-                  <ArrowRight className="w-4 h-4 ml-2" />
+              <Button asChild className="shrink-0">
+                <Link to={article.ctaLink || '/contact#book'}>
+                  Learn more <ArrowRight className="w-4 h-4 ml-1.5" />
                 </Link>
               </Button>
             </div>
-
-            {/* Author Bio */}
-            <div className="bg-slate-50 rounded-2xl p-6 border border-slate-100 flex items-center gap-5">
-              <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-full flex items-center justify-center text-xl font-bold text-white shrink-0">
-                {article.author.charAt(0)}
-              </div>
-              <div>
-                <h4 className="font-bold text-slate-900 text-lg mb-1">
-                  Written by {article.author}
-                </h4>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  {article.authorRole || 'Principal Quality Architect'} at Kritin Tech, specializing in enterprise test automation, cloud resilience, and Agentic AI validation frameworks.
-                </p>
-              </div>
-            </div>
-          </div>
+          </article>
         </div>
       </div>
 
-      {/* Related Articles */}
-      <section className="bg-slate-50 py-16 mt-12 border-t border-slate-200">
-        <div className="container mx-auto px-6 max-w-6xl">
-          <h2 className="text-2xl font-bold mb-8 text-slate-900">Related Engineering Guides</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            {relatedArticles.map((rel) => (
+      {/* Related guides */}
+      <section className="py-16 bg-alabaster border-t border-slate-200/70 dark:border-white/10">
+        <div className="container mx-auto px-6 max-w-5xl">
+          <h2 className="text-2xl font-display font-bold text-slate-950 dark:text-white mb-8">
+            Keep reading
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {relatedArticles.map((post) => (
               <Link
-                key={rel.slug}
-                to={`/blog/${rel.slug}`}
-                className="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-md transition-all group flex flex-col"
+                key={post.slug}
+                to={`/blog/${post.slug}`}
+                className="group bg-white dark:bg-[#0D1322] rounded-2xl border border-slate-200/80 dark:border-white/10 p-6 hover:border-slate-300 transition-all flex flex-col"
               >
-                <OptimizedImage
-                  src={rel.image}
-                  alt={rel.title}
-                  width={600}
-                  height={340}
-                  className="w-full h-44 object-cover"
-                />
-                <div className="p-6 flex flex-col flex-grow">
-                  <span className="text-xs font-bold text-primary uppercase mb-2 block">
-                    {rel.category}
-                  </span>
-                  <h3 className="font-bold text-slate-900 group-hover:text-primary transition-colors line-clamp-2 text-lg mb-2">
-                    {rel.title}
-                  </h3>
-                  <span className="text-xs text-slate-500 mt-auto pt-2">{rel.readTime}</span>
-                </div>
+                <span className="text-xs font-semibold text-blue-600 dark:text-sky-400 mb-2">
+                  {post.category} • {post.readTime}
+                </span>
+                <h3 className="font-display font-bold text-slate-950 dark:text-white text-base mb-2 group-hover:text-blue-600 dark:group-hover:text-sky-400">
+                  {post.title}
+                </h3>
+                <span className="text-xs font-semibold text-slate-900 dark:text-white mt-auto pt-3 inline-flex items-center">
+                  Read guide <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                </span>
               </Link>
             ))}
           </div>
         </div>
       </section>
+
+      <CTABand />
     </div>
   );
 }

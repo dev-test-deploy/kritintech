@@ -3,16 +3,16 @@ import { SEO } from '@/components/SEO';
 
 export function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-slate-50 py-16 px-6">
+    <div className="min-h-screen bg-alabaster py-16 px-6">
       <SEO
         title="Privacy Policy | Data Protection & Security | Kritin Tech"
         description="Read Kritin Tech’s Privacy Policy detailing how we collect, protect, and process enterprise and visitor data in compliance with GDPR, CCPA, and SOC 2."
         path="/privacy-policy"
       />
 
-      <div className="container mx-auto max-w-4xl bg-white rounded-3xl shadow-sm border border-slate-200 p-8 md:p-14 prose-article">
+      <div className="container mx-auto max-w-4xl bg-white dark:bg-[#0D1322] rounded-3xl shadow-soft border border-slate-200/80 dark:border-white/10 p-8 md:p-14 prose-article">
         <span className="eyebrow mb-3">Legal &amp; Compliance</span>
-        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-2">Privacy Policy</h1>
+        <h1 className="text-3xl md:text-4xl font-display font-extrabold text-slate-950 dark:text-white mb-2">Privacy Policy</h1>
         <p className="text-sm text-slate-500 mb-8">Last Updated: October 19, 2026</p>
 
         <h2>1. Introduction</h2>

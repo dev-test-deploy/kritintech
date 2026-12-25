@@ -5,7 +5,7 @@ export const blogData = [
     excerpt:
       'Learn how to validate autonomous AI agents for deterministic safety, RAG groundedness, tool-call accuracy, and policy compliance in enterprise environments.',
     category: 'AI Testing',
-    author: 'Michael Chen',
+    author: 'Kritin Tech AI Architecture Team',
     authorRole: 'Principal AI Quality Architect',
     date: 'Jun 2, 2026',
     isoDate: '2026-06-02',
@@ -58,7 +58,7 @@ export const blogData = [
     excerpt:
       'Ensure zero-buffering, broadcast-grade streaming experiences across Smart TVs, consoles, and mobile with our pre-launch and live-event QA checklist.',
     category: 'OTT',
-    author: 'Sarah Jenkins',
+    author: 'Kritin Tech OTT & Media Lab',
     authorRole: 'Head of Media & OTT Quality',
     date: 'May 28, 2026',
     isoDate: '2026-05-28',
@@ -109,7 +109,7 @@ export const blogData = [
     excerpt:
       'An in-depth engineering benchmark of Playwright and Cypress across execution speed, multi-tab architecture, CI parallelization, and AI self-healing.',
     category: 'Automation',
-    author: 'Elena Rodriguez',
+    author: 'Kritin Tech Automation Practice',
     authorRole: 'Lead Test Automation Architect',
     date: 'May 15, 2026',
     isoDate: '2026-05-15',
@@ -152,7 +152,7 @@ export const blogData = [
     excerpt:
       'Discover the exact financial formula CTOs and QA Directors use to quantify cost savings, maintenance reduction, and release velocity gains from AI automation.',
     category: 'Automation',
-    author: 'David Miller',
+    author: 'Kritin Tech Quality Engineering Practice',
     authorRole: 'Director of QE Transformation',
     date: 'May 10, 2026',
     isoDate: '2026-05-10',
@@ -192,7 +192,7 @@ export const blogData = [
     excerpt:
       'Step-by-step blueprint for compressing multi-week manual regression sign-offs into sub-hour continuous quality gates inside your CI/CD pipeline.',
     category: 'Automation',
-    author: 'Sarah Jenkins',
+    author: 'Kritin Tech OTT & Media Lab',
     authorRole: 'Head of Media & OTT Quality',
     date: 'May 05, 2026',
     isoDate: '2026-05-05',
@@ -226,7 +226,7 @@ export const blogData = [
     excerpt:
       'Navigate the rigorous world of financial software validation—from zero-defect ledger reconciliation to automated API penetration testing.',
     category: 'FinTech',
-    author: 'Michael Chen',
+    author: 'Kritin Tech AI Architecture Team',
     authorRole: 'Principal AI Quality Architect',
     date: 'Apr 28, 2026',
     isoDate: '2026-04-28',
@@ -260,7 +260,7 @@ export const blogData = [
     excerpt:
       'Overcome iOS and Android OEM hardware fragmentation, thermal throttling, and cellular network handoffs with scalable real-device cloud testing.',
     category: 'Mobile',
-    author: 'Elena Rodriguez',
+    author: 'Kritin Tech Automation Practice',
     authorRole: 'Lead Test Automation Architect',
     date: 'Apr 20, 2026',
     isoDate: '2026-04-20',
@@ -299,7 +299,7 @@ export const blogData = [
     excerpt:
       'Architect resilient, ephemeral Kubernetes test environments that scale on demand and reduce cloud compute spend by up to 55%.',
     category: 'Cloud',
-    author: 'David Miller',
+    author: 'Kritin Tech Quality Engineering Practice',
     authorRole: 'Director of QE Transformation',
     date: 'Apr 15, 2026',
     isoDate: '2026-04-15',
@@ -333,7 +333,7 @@ export const blogData = [
     excerpt:
       'How machine learning and adversarial red-teaming transform DevSecOps—covering OWASP Web/API Top 10 and LLM prompt-injection defense.',
     category: 'Security',
-    author: 'Michael Chen',
+    author: 'Kritin Tech AI Architecture Team',
     authorRole: 'Principal AI Quality Architect',
     date: 'Apr 10, 2026',
     isoDate: '2026-04-10',
@@ -372,7 +372,7 @@ export const blogData = [
     excerpt:
       'Build inclusive digital experiences and achieve audit-ready WCAG 2.1/2.2 AA compliance by combining automated DOM scanning with screen-reader validation.',
     category: 'Accessibility',
-    author: 'Sarah Jenkins',
+    author: 'Kritin Tech OTT & Media Lab',
     authorRole: 'Head of Media & OTT Quality',
     date: 'Apr 02, 2026',
     isoDate: '2026-04-02',
@@ -412,7 +412,7 @@ export const blogData = [
     excerpt:
       'Engineering methodologies for validating sub-second API latencies and zero-downtime auto-scaling under millions of concurrent users.',
     category: 'Performance',
-    author: 'Elena Rodriguez',
+    author: 'Kritin Tech Automation Practice',
     authorRole: 'Lead Test Automation Architect',
     date: 'Mar 25, 2026',
     isoDate: '2026-03-25',
@@ -452,7 +452,7 @@ export const blogData = [
     excerpt:
       'Explore how multi-agent QE architectures autonomously discover edge cases, generate self-healing suites, and continuously audit production telemetry.',
     category: 'AI Testing',
-    author: 'Michael Chen',
+    author: 'Kritin Tech AI Architecture Team',
     authorRole: 'Principal AI Quality Architect',
     date: 'Mar 18, 2026',
     isoDate: '2026-03-18',

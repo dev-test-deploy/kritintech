@@ -4,6 +4,7 @@
 
 @layer base {
   :root {
+    color-scheme: light dark;
     --background: 0 0% 100%;
     --foreground: 222 47% 11%;
     --primary: 221 83% 53%;
@@ -31,6 +32,33 @@
     --tech-dev: 217 91% 60%;
     --tech-test: 270 70% 55%;
     --accent-indigo: 243 75% 59%;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 222 47% 7%;
+    --foreground: 210 40% 98%;
+    --secondary: 217 30% 14%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 217 30% 14%;
+    --muted-foreground: 215 20% 68%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 210 40% 98%;
+    --border: 217 25% 18%;
+    --input: 217 25% 20%;
+    --card: 222 40% 10%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 40% 10%;
+    --popover-foreground: 210 40% 98%;
+    --service-card-bg: 222 40% 10%;
+    --service-card-hover: 222 36% 13%;
   }
 
   * {
@@ -71,7 +99,7 @@
 /* Studio Editorial Typography & Surface Tokens */
 .hero-display {
   font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-  font-size: clamp(2.25rem, 1.5rem + 2.8vw, 4.125rem);
+  font-size: clamp(2rem, 1.35rem + 2.8vw, 4rem);
   line-height: 1.08;
   letter-spacing: -0.035em;
   text-wrap: balance;
@@ -89,6 +117,10 @@
   background-color: #fafaf9;
 }
 
+.dark .bg-alabaster {
+  background-color: #0d1322;
+}
+
 .bg-obsidian {
   background-color: #090e1a;
 }
@@ -99,6 +131,12 @@
     linear-gradient(180deg, #fafaf9 0%, #ffffff 68%, #ffffff 100%);
 }
 
+.dark .hero-canvas-light {
+  background:
+    radial-gradient(60% 55% at 50% 0%, rgba(37, 99, 235, 0.18) 0%, rgba(14, 165, 233, 0.08) 42%, transparent 72%),
+    linear-gradient(180deg, #0b1120 0%, #090e1a 68%, #090e1a 100%);
+}
+
 .hero-grid-hairline {
   background-image:
     linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
@@ -106,6 +144,62 @@
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 75% 65% at 50% 15%, #000 35%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 15%, #000 35%, transparent 100%);
+}
+
+.dark .hero-grid-hairline {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+/* Native CSS Scroll-Driven Reading Progress Bar */
+.reading-progress-bar {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-reading-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .reading-progress-bar {
+      animation: grow-reading-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Dark mode typography refinements for article prose */
+.dark .prose-article,
+.dark .prose {
+  @apply text-slate-300;
+}
+.dark .prose-article h2,
+.dark .prose h2,
+.dark .prose-article h3,
+.dark .prose h3,
+.dark .prose-article strong,
+.dark .prose strong {
+  @apply text-white;
+}
+.dark .prose-article p,
+.dark .prose p,
+.dark .prose-article ul,
+.dark .prose ul,
+.dark .prose-article ol,
+.dark .prose ol {
+  @apply text-slate-300;
+}
+.dark .prose-article blockquote,
+.dark .prose blockquote {
+  @apply bg-slate-900/70 text-slate-200 border-blue-500;
+}
+.dark .prose-article code,
+.dark .prose code {
+  @apply bg-slate-800 text-sky-300 px-1.5 py-0.5 rounded;
 }
 
 @media (prefers-reduced-motion: reduce) {

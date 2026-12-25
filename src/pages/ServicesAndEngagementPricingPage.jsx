@@ -3,166 +3,97 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SEO } from '@/components/SEO';
+import { PageHero } from '@/components/site/PageHero';
+import { CTABand } from '@/components/site/CTABand';
 
 const SERVICE_PRICING_MATRIX = [
-  {
-    service: 'Test Automation (Web & API)',
-    slug: 'test-automation',
-    projectPrice: '$4,500 – $12,000',
-    retainerPrice: '$6,500 / mo',
-    deliverables: 'Playwright/Cypress framework setup, CI/CD sharding, AutoMagiQ™ self-healing locators',
-  },
-  {
-    service: 'Mobile App Testing (iOS & Android)',
-    slug: 'mobile-testing',
-    projectPrice: '$4,000 – $10,000',
-    retainerPrice: '$6,000 / mo',
-    deliverables: 'Real-device cloud execution, Appium 2.0 automation, battery & network profiling',
-  },
-  {
-    service: 'OTT & Smart TV Streaming QA',
-    slug: 'ott-testing',
-    projectPrice: '$6,000 – $18,000',
-    retainerPrice: '$9,500 / mo',
-    deliverables: 'StreamAssure™ VMAF scoring, Tizen/webOS/Roku/AppleTV matrix, ABR & DRM validation',
-  },
-  {
-    service: 'Device & Firmware Testing (IoT)',
-    slug: 'device-testing',
-    projectPrice: '$5,500 – $15,000',
-    retainerPrice: '$8,500 / mo',
-    deliverables: 'Hardware-in-the-loop (HIL), OTA firmware rollback, BLE/Wi-Fi/MQTT edge sync',
-  },
-  {
-    service: 'AI & Application Security Testing',
-    slug: 'ai-security-testing',
-    projectPrice: '$5,000 – $14,000',
-    retainerPrice: '$7,500 / mo',
-    deliverables: 'OWASP Web/API/LLM Top 10 pen-testing, PCI-DSS / SOC 2 / HIPAA audit reports',
-  },
-  {
-    service: 'Agentic AI Safety & RAG Validation',
-    slug: 'agentic-ai-testing',
-    projectPrice: '$6,500 – $16,000',
-    retainerPrice: '$9,000 / mo',
-    deliverables: 'AgentGuard™ red-teaming, hallucination & RAG groundedness scoring, tool-call gates',
-  },
-  {
-    service: 'Performance & Cloud Load Testing',
-    slug: 'performance-testing',
-    projectPrice: '$4,500 – $12,000',
-    retainerPrice: '$6,500 / mo',
-    deliverables: 'PerfScale™ geo-distributed load generation, chaos fault injection, APM bottleneck profiling',
-  },
-  {
-    service: 'Accessibility Testing (WCAG 2.2 / ADA)',
-    slug: 'accessibility-testing',
-    projectPrice: '$3,500 – $8,500',
-    retainerPrice: '$4,500 / mo',
-    deliverables: 'Automated axe-core + manual NVDA/JAWS/VoiceOver audit, remediation PRs & VPAT 2.5',
-  },
-  {
-    service: 'Cloud Migration & Resilience QA',
-    slug: 'cloud-testing',
-    projectPrice: '$5,000 – $13,000',
-    retainerPrice: '$7,000 / mo',
-    deliverables: 'AWS/Azure/GCP multi-region failover, Kubernetes auto-scaling & cost optimization audit',
-  },
+  { service: 'AI Assurance & Governance', slug: 'ai-assurance', projectPrice: '$6,000 – $18,000', retainerPrice: '$9,000 / mo', deliverables: 'ISO 42001 / NIST AI RMF gap audit, OWASP LLM red-teaming, policy controls' },
+  { service: 'Harness Engineering', slug: 'harness-engineering', projectPrice: '$6,500 – $16,000', retainerPrice: '$9,000 / mo', deliverables: 'Sandboxed eval harness, golden dataset curation, CI/CD regression gates' },
+  { service: 'Context Engineering & RAG', slug: 'context-engineering', projectPrice: '$6,000 – $15,000', retainerPrice: '$8,500 / mo', deliverables: 'Hybrid BM25 + dense RAG, RBAC trimming, MCP tool schema design' },
+  { service: 'Ontology Creation & Graphs', slug: 'ontology-engineering', projectPrice: '$7,500 – $20,000', retainerPrice: '$9,500 / mo', deliverables: 'RDF/OWL taxonomy, SHACL rules, Neo4j GraphRAG integration' },
+  { service: 'Test Automation (Web & API)', slug: 'test-automation', projectPrice: '$4,500 – $12,000', retainerPrice: '$6,500 / mo', deliverables: 'Playwright/Cypress framework, CI sharding, AutoMagiQ™ self-healing' },
+  { service: 'OTT & Smart TV QA', slug: 'ott-testing', projectPrice: '$6,000 – $18,000', retainerPrice: '$9,500 / mo', deliverables: 'StreamAssure™ VMAF, Tizen/webOS/Roku/AppleTV matrix, ABR & DRM' },
+  { service: 'Mobile & Device Labs (IoT)', slug: 'device-testing', projectPrice: '$5,500 – $15,000', retainerPrice: '$8,500 / mo', deliverables: 'Real-device cloud & HIL execution, OTA firmware & BLE/Wi-Fi validation' },
+  { service: 'Security & Penetration QA', slug: 'ai-security-testing', projectPrice: '$5,000 – $14,000', retainerPrice: '$7,500 / mo', deliverables: 'OWASP Web/API/LLM testing, PCI-DSS / SOC 2 / HIPAA audit reports' },
+  { service: 'Performance & Load QA', slug: 'performance-testing', projectPrice: '$4,500 – $12,000', retainerPrice: '$6,500 / mo', deliverables: 'PerfScale™ distributed load, chaos injection, APM profiling' },
+  { service: 'Accessibility (WCAG 2.2)', slug: 'accessibility-testing', projectPrice: '$3,500 – $8,500', retainerPrice: '$4,500 / mo', deliverables: 'axe-core + manual screen-reader audit, remediation PRs & VPAT 2.5' },
 ];
 
 export function ServicesAndEngagementPricingPage() {
   return (
-    <div className="min-h-screen bg-slate-50 pb-20">
+    <div className="min-h-screen bg-white dark:bg-[#090E1A]">
       <SEO
         title="Service-by-Service QA & AI Pricing Matrix | Kritin Tech"
-        description="Transparent project-based and monthly retainer pricing across Test Automation, OTT Streaming QA, Mobile Device Labs, AI Security, and Accessibility Testing."
+        description="Transparent project-based and monthly retainer pricing across AI Assurance, Harness Engineering, Test Automation, OTT Streaming QA, and Security Testing."
         path="/services-and-engagement-pricing"
       />
 
-      <section className="bg-brand-wash text-white py-24 px-6">
-        <div className="container mx-auto max-w-4xl text-center">
-          <span className="eyebrow mb-4 justify-center text-blue-300">Rate Card &amp; Scope</span>
-          <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-6">
-            Services &amp; Engagement Pricing Guide
-          </h1>
-          <p className="text-xl text-slate-300 leading-relaxed">
-            Compare typical fixed-scope project investments and dedicated monthly retainer rates across all Kritin Tech practices.
-          </p>
+      <PageHero
+        eyebrow="Rate Card & Scope"
+        title="Services & engagement pricing guide"
+        description="Typical fixed-scope sprint investments and dedicated monthly retainer ranges across every Kritin Tech practice."
+      />
+
+      <section className="py-16 md:py-24 bg-alabaster border-b border-slate-200/70 dark:border-white/10">
+        <div className="container mx-auto px-6">
+          <div className="bg-white dark:bg-[#0D1322] rounded-3xl border border-slate-200/80 dark:border-white/10 overflow-hidden mb-10">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse min-w-[780px]">
+                <thead>
+                  <tr className="bg-[#090E1A] text-white text-xs uppercase tracking-wider">
+                    <th className="p-5 font-semibold">Practice</th>
+                    <th className="p-5 font-semibold">Fixed-Scope Sprint</th>
+                    <th className="p-5 font-semibold">Monthly Retainer</th>
+                    <th className="p-5 font-semibold">Included Deliverables</th>
+                    <th className="p-5 font-semibold text-right">Scope</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 dark:divide-white/10 text-sm">
+                  {SERVICE_PRICING_MATRIX.map((row) => (
+                    <tr key={row.slug} className="hover:bg-slate-50 dark:hover:bg-white/[0.03] transition-colors">
+                      <td className="p-5 font-semibold text-slate-950 dark:text-white">{row.service}</td>
+                      <td className="p-5 font-medium text-slate-700 dark:text-slate-300 whitespace-nowrap">{row.projectPrice}</td>
+                      <td className="p-5 font-semibold text-blue-600 dark:text-sky-400 whitespace-nowrap">{row.retainerPrice}</td>
+                      <td className="p-5 text-slate-600 dark:text-slate-400 max-w-md">{row.deliverables}</td>
+                      <td className="p-5 text-right whitespace-nowrap">
+                        <Link
+                          to={`/services/${row.slug}`}
+                          className="text-slate-900 dark:text-white font-semibold hover:text-blue-600 dark:hover:text-sky-400 inline-flex items-center"
+                        >
+                          Details <ArrowRight className="w-3.5 h-3.5 ml-1" />
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              { title: 'Zero hidden setup fees', desc: 'CI/CD integration, reporting dashboards, and initial architecture baselines are included.' },
+              { title: 'Flexible scaling', desc: 'Add device lab capacity or performance engineers ahead of major launches with 2 weeks notice.' },
+              { title: '100% client IP ownership', desc: 'All test suites, eval harnesses, and ontologies live directly inside your Git organization.' },
+            ].map((item) => (
+              <div key={item.title} className="bg-white dark:bg-[#0D1322] p-6 rounded-2xl border border-slate-200/80 dark:border-white/10 flex items-start gap-3">
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <h2 className="text-base font-display font-bold text-slate-950 dark:text-white mb-1">{item.title}</h2>
+                  <p className="text-sm text-slate-600 dark:text-slate-400">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <div className="container mx-auto px-6 py-16">
-        <div className="bg-white rounded-3xl shadow-premium border border-slate-200 overflow-hidden mb-12">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr className="bg-slate-900 text-white text-sm uppercase tracking-wider">
-                  <th className="p-5 font-bold">Service Practice</th>
-                  <th className="p-5 font-bold">Fixed-Scope Sprint / Audit</th>
-                  <th className="p-5 font-bold">Dedicated Monthly Retainer</th>
-                  <th className="p-5 font-bold">Key Included Deliverables</th>
-                  <th className="p-5 font-bold text-right">Details</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200 text-sm">
-                {SERVICE_PRICING_MATRIX.map((row) => (
-                  <tr key={row.slug} className="hover:bg-slate-50 transition-colors">
-                    <td className="p-5 font-bold text-slate-900">{row.service}</td>
-                    <td className="p-5 font-semibold text-slate-700 whitespace-nowrap">
-                      {row.projectPrice}
-                    </td>
-                    <td className="p-5 font-bold text-primary whitespace-nowrap">
-                      {row.retainerPrice}
-                    </td>
-                    <td className="p-5 text-slate-600 max-w-md">{row.deliverables}</td>
-                    <td className="p-5 text-right whitespace-nowrap">
-                      <Link
-                        to={`/services/${row.slug}`}
-                        className="text-primary font-bold hover:underline inline-flex items-center"
-                      >
-                        View Scope <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
-          {[
-            {
-              title: 'Zero Hidden Setup Fees',
-              desc: 'CI/CD integration, QACentral™ reporting dashboards, and initial test architecture are included in every engagement.',
-            },
-            {
-              title: 'Flexible Scaling Up or Down',
-              desc: 'Add real-device OTT/IoT lab capacity or performance engineers prior to major launches with 2 weeks notice.',
-            },
-            {
-              title: '100% IP & Code Ownership',
-              desc: 'All Playwright, Cypress, Appium, k6, and AI evaluation repositories reside directly in your Git organization.',
-            },
-          ].map((item) => (
-            <div key={item.title} className="bg-white p-6 rounded-2xl border border-slate-200 flex items-start gap-3">
-              <CheckCircle2 className="w-6 h-6 text-green-600 shrink-0 mt-0.5" />
-              <div>
-                <h2 className="text-base font-bold text-slate-900 mb-1">{item.title}</h2>
-                <p className="text-sm text-slate-600">{item.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="text-center">
-          <Button asChild size="lg" className="bg-primary text-white hover:bg-primary/90 font-bold rounded-xl px-8 py-6 h-auto">
-            <Link to="/project-analysis">
-              Build Your Custom Project Estimate <ArrowRight className="w-5 h-5 ml-2" />
-            </Link>
-          </Button>
-        </div>
-      </div>
+      <CTABand
+        title="Need a tailored estimate for your roadmap?"
+        description="Share your scope in 3 fields and receive a realistic estimate from our principal architects."
+        primaryLabel="Request Estimate"
+        primaryTo="/contact#book"
+      />
     </div>
   );
 }

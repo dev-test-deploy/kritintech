@@ -3,128 +3,117 @@ import { Link } from 'react-router-dom';
 import { Users, Briefcase, ShieldCheck, Sparkles, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SEO } from '@/components/SEO';
+import { PageHero } from '@/components/site/PageHero';
+import { CTABand } from '@/components/site/CTABand';
 
 const MODELS = [
   {
     icon: Briefcase,
-    title: '1. Project-Based & Milestone Delivery',
-    idealFor: 'Defined automation build-outs, security penetration audits, WCAG 2.2 certification, or peak-event load testing.',
+    title: '01 • Project-Based Delivery',
+    idealFor: 'Defined automation build-outs, AI assurance audits, WCAG compliance, or peak-event load testing.',
     highlights: [
-      'Fixed price and guaranteed milestone delivery dates',
-      'Turnkey framework or audit report handoff to your internal team',
-      'Zero long-term commitment required',
+      'Fixed price and clear milestone delivery dates',
+      'Turnkey framework or audit report handed to your team',
+      'No long-term retainer commitment required',
     ],
   },
   {
     icon: Users,
-    title: '2. Dedicated Agile QE Squad (Staff Augmentation+)',
-    idealFor: 'Growing SaaS and product engineering teams needing embedded SDETs who attend daily standups and own CI/CD quality gates.',
+    title: '02 • Dedicated Engineering Pod',
+    idealFor: 'Product teams needing embedded senior SDETs and AI architects inside daily standups and CI/CD.',
     highlights: [
-      'Dedicated Senior SDETs + fractional Principal Architect oversight',
-      'Includes AutoMagiQ™ self-healing locator technology',
-      'Seamless Slack, Jira, GitHub/GitLab, and timezone alignment',
+      'Dedicated senior engineers + principal architect oversight',
+      'Includes AutoMagiQ™ self-healing locator accelerators',
+      'Slack, Jira, GitHub/GitLab, and timezone alignment',
     ],
   },
   {
     icon: ShieldCheck,
-    title: '3. Managed Testing Center of Excellence (CoE)',
-    idealFor: 'Mid-to-large enterprises seeking end-to-end SLA ownership across functional, mobile, OTT, performance, and security QA.',
+    title: '03 • Managed Quality CoE',
+    idealFor: 'Enterprises seeking SLA-backed ownership across functional, mobile, OTT, performance, and security QA.',
     highlights: [
-      'Full governance, test strategy, and release-readiness sign-off',
-      '24/7 follow-the-sun regression execution & real-device lab access',
-      'Executive KPI scorecards in QACentral™',
+      'Full governance, strategy, and release-readiness sign-off',
+      'Follow-the-sun regression & real-device lab access',
+      'Executive quality telemetry inside QACentral™',
     ],
   },
   {
     icon: Sparkles,
-    title: '4. AI Outcome-Based Transformation',
-    idealFor: 'Organizations deploying autonomous Agentic AI workflows or modernizing legacy Selenium suites with measurable cost-reduction targets.',
+    title: '04 • AI Outcome-Based Partnership',
+    idealFor: 'Teams shipping autonomous AI agents or modernizing legacy suites around clear cycle-time KPIs.',
     highlights: [
-      'Shared-success milestones tied to cycle-time reduction and coverage KPIs',
-      'Full AgentGuard™ safety & RAG groundedness benchmarking',
-      'Executive quarterly business reviews (QBRs)',
+      'Shared-success milestones tied to measurable metrics',
+      'Full AgentGuard™ eval harness & RAG benchmarking',
+      'Quarterly architecture & risk reviews',
     ],
   },
 ];
 
 export function HowWeEngage() {
   return (
-    <div className="min-h-screen bg-slate-50 pb-20">
+    <div className="min-h-screen bg-white dark:bg-[#090E1A]">
       <SEO
-        title="How We Engage | Flexible QA & Agentic AI Delivery Models | Kritin Tech"
-        description="Explore Kritin Tech’s four enterprise engagement models: Project-Based QA, Dedicated SDET Squads, Managed QA CoE, and AI Outcome-Based partnerships."
+        title="How We Engage | Flexible QA & AI Delivery Models | Kritin Tech"
+        description="Explore Kritin Tech’s four enterprise engagement models: Project-Based, Dedicated Pods, Managed CoE, and AI Outcome-Based partnerships."
         path="/how-we-engage"
       />
 
-      <section className="bg-brand-wash text-white py-24 px-6">
-        <div className="container mx-auto max-w-4xl text-center">
-          <span className="eyebrow mb-4 justify-center text-blue-300">Partnership Models</span>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6">
-            How We Engage With Your Engineering Team
-          </h1>
-          <p className="text-xl text-slate-300 mb-8 leading-relaxed">
-            Flexible delivery models engineered to match your release cadence, governance requirements, and internal team structure.
-          </p>
-          <Button
-            asChild
-            variant="outline"
-            className="bg-white/10 text-white border-white/20 hover:bg-white/20 font-bold rounded-xl px-6 py-5 h-auto"
-          >
+      <PageHero
+        eyebrow="Partnership Models"
+        title="How we engage with your engineering team"
+        description="Flexible delivery structures built around your release cadence, governance needs, and internal team maturity."
+        actions={
+          <Button asChild size="lg" variant="outline">
             <Link to="/engagement-model-comparison">
-              Compare All 4 Models Side-by-Side <ArrowRight className="w-4 h-4 ml-2" />
+              Compare All 4 Models Side-by-Side
+              <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
             </Link>
           </Button>
+        }
+      />
+
+      <section className="py-16 md:py-24 bg-alabaster border-b border-slate-200/70 dark:border-white/10">
+        <div className="container mx-auto px-6">
+          <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+            {MODELS.map((model) => {
+              const IconComp = model.icon;
+              return (
+                <div
+                  key={model.title}
+                  className="bg-white dark:bg-[#0D1322] rounded-3xl p-8 md:p-10 border border-slate-200/80 dark:border-white/10 flex flex-col"
+                >
+                  <div className="w-11 h-11 rounded-2xl bg-slate-50 dark:bg-white/10 border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center mb-6">
+                    <IconComp className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <h2 className="text-2xl font-display font-bold text-slate-950 dark:text-white mb-3">
+                    {model.title}
+                  </h2>
+                  <p className="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+                    <strong className="text-slate-900 dark:text-white">Best for:</strong> {model.idealFor}
+                  </p>
+                  <ul className="space-y-3 mt-auto pt-5 border-t border-slate-100 dark:border-white/10">
+                    {model.highlights.map((h) => (
+                      <li key={h} className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      <div className="container mx-auto px-6 py-20">
-        <div className="grid md:grid-cols-2 gap-8 mb-16">
-          {MODELS.map((model) => {
-            const IconComp = model.icon;
-            return (
-              <div
-                key={model.title}
-                className="bg-white rounded-3xl p-8 md:p-10 border border-slate-200 shadow-premium flex flex-col"
-              >
-                <div className="w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6">
-                  <IconComp className="w-7 h-7" />
-                </div>
-                <h2 className="text-2xl font-bold text-slate-900 mb-3">{model.title}</h2>
-                <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                  <strong className="text-slate-900">Best For:</strong> {model.idealFor}
-                </p>
-                <ul className="space-y-3 mt-auto pt-4 border-t border-slate-100">
-                  {model.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2.5 text-sm font-medium text-slate-700">
-                      <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="bg-white rounded-3xl p-10 border border-slate-200 text-center max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-slate-900 mb-4">
-            Not Sure Which Model Fits Your Roadmap?
-          </h2>
-          <p className="text-slate-600 mb-8 max-w-2xl mx-auto">
-            Answer 4 quick questions in our Project Analysis Wizard and receive a tailored staffing and platform recommendation.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Button asChild size="lg" className="bg-primary text-white hover:bg-primary/90 font-bold rounded-xl px-8 py-6 h-auto">
-              <Link to="/project-analysis">
-                Start Free QE Assessment <ArrowRight className="w-4 h-4 ml-2" />
-              </Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="rounded-xl px-8 py-6 h-auto font-bold">
-              <Link to="/engagement-model-comparison">View Detailed Comparison Matrix</Link>
-            </Button>
-          </div>
-        </div>
-      </div>
+      <CTABand
+        title="Not sure which engagement model fits best?"
+        description="Book a 30-minute call and we’ll recommend the lightest team shape for your target timeline."
+        primaryLabel="Book a Consultation"
+        primaryTo="/contact#book"
+        secondaryLabel="View Comparison Matrix"
+        secondaryTo="/engagement-model-comparison"
+      />
     </div>
   );
 }

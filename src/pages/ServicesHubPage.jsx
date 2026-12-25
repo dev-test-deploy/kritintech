@@ -59,7 +59,7 @@ export function ServicesHubPage() {
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 mb-2">
             {sectionLabel}
           </p>
-          <h2 className="text-2xl md:text-3xl font-display font-bold text-slate-950 mb-0">
+          <h2 className="text-2xl md:text-3xl font-display font-bold text-slate-950 dark:text-white mb-0">
             {sectionTitle}
           </h2>
         </div>
@@ -75,7 +75,7 @@ export function ServicesHubPage() {
             <Link
               key={service.slug}
               to={`/services/${service.slug}`}
-              className="group bg-white rounded-2xl border border-slate-200/80 p-8 hover:border-slate-300 hover:shadow-elevated transition-all duration-300 flex flex-col h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+              className="group bg-white dark:bg-[#090E1A] rounded-2xl border border-slate-200/80 dark:border-white/10 p-8 hover:border-slate-300 dark:hover:border-white/25 hover:shadow-elevated transition-all duration-300 flex flex-col h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
             >
               <div
                 className="w-11 h-11 rounded-2xl bg-slate-50 border border-slate-200/80 text-slate-900 flex items-center justify-center mb-6 group-hover:bg-slate-950 group-hover:text-white group-hover:border-slate-950 transition-colors duration-300"
@@ -84,10 +84,10 @@ export function ServicesHubPage() {
                 <IconComponent className="w-5 h-5" />
               </div>
 
-              <h3 className="text-xl font-display font-bold mb-3 text-slate-950 group-hover:text-blue-600 transition-colors">
+              <h3 className="text-xl font-display font-bold mb-3 text-slate-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-sky-400 transition-colors">
                 {service.title}
               </h3>
-              <p className="text-sm md:text-[0.95rem] text-slate-600 mb-6 flex-grow leading-relaxed">
+              <p className="text-sm md:text-[0.95rem] text-slate-600 dark:text-slate-400 mb-6 flex-grow leading-relaxed">
                 {service.shortDesc || service.description}
               </p>
 
@@ -117,11 +117,11 @@ export function ServicesHubPage() {
   );
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white dark:bg-[#090E1A]">
       <SEO {...seo} />
 
       {/* Calm Luminous Hero */}
-      <section className="relative pt-16 pb-14 md:pt-20 md:pb-16 hero-canvas-light overflow-hidden border-b border-slate-200/70">
+      <section className="relative pt-16 pb-14 md:pt-20 md:pb-16 hero-canvas-light overflow-hidden border-b border-slate-200/70 dark:border-white/10">
         <div
           className="absolute inset-0 hero-grid-hairline pointer-events-none"
           aria-hidden="true"
@@ -141,7 +141,7 @@ export function ServicesHubPage() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.05 }}
-            className="hero-display font-display font-extrabold text-slate-950 mb-6"
+            className="hero-display font-display font-extrabold text-slate-950 dark:text-white mb-6"
           >
             Services built for production AI and zero-defect software
           </motion.h1>
@@ -150,7 +150,7 @@ export function ServicesHubPage() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.12 }}
-            className="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed"
+            className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed"
           >
             From AI Assurance, Harness &amp; Context Engineering, and Ontology Creation to full-stack test automation and living-room OTT device labs.
           </motion.p>
@@ -179,7 +179,7 @@ export function ServicesHubPage() {
       </section>
 
       {/* Filter Tabs + Grouped Services Catalog */}
-      <section className="py-16 md:py-24 bg-alabaster border-b border-slate-200/70">
+      <section className="py-16 md:py-24 bg-alabaster border-b border-slate-200/70 dark:border-white/10">
         <div className="container mx-auto px-6">
           {/* Category Tabs */}
           <div className="flex flex-wrap items-center gap-2 mb-14" role="tablist" aria-label="Service categories">
@@ -223,13 +223,13 @@ export function ServicesHubPage() {
       </section>
 
       {/* Related Solutions */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-white dark:bg-[#090E1A]">
         <div className="container mx-auto px-6">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 mb-2">
               Related Solutions
             </p>
-            <h2 className="text-2xl md:text-3xl font-display font-bold text-slate-950 mb-0">
+            <h2 className="text-2xl md:text-3xl font-display font-bold text-slate-950 dark:text-white mb-0">
               Explore specialized AI delivery &amp; engagement models
             </h2>
           </div>
@@ -258,7 +258,7 @@ export function ServicesHubPage() {
       </section>
 
       {/* Inset Obsidian Closing Consultation CTA */}
-      <section className="pb-20 md:pb-24 bg-white">
+      <section className="pb-20 md:pb-24 bg-white dark:bg-[#090E1A]">
         <div className="container mx-auto px-6">
           <div className="rounded-[2rem] bg-obsidian text-white px-8 py-14 md:px-16 md:py-20 text-center relative overflow-hidden border border-white/10">
             <div

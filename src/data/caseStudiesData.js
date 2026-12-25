@@ -22,7 +22,7 @@ export const caseStudiesData = [
     testimonial: {
       quote:
         'StreamAssure™ reduced our living-room device certification time by 60%. We now handle 20M+ concurrent live viewers with broadcast-grade confidence.',
-      author: 'John Smith',
+      author: 'VP of Quality Engineering (NDA)',
       title: 'VP of Quality Engineering, Global Sports Network',
     },
   },
@@ -49,7 +49,7 @@ export const caseStudiesData = [
     testimonial: {
       quote:
         'Kritin Tech’s AI security testing identified subtle business-logic and API vulnerabilities that manual penetration audits missed. We achieved compliance effortlessly.',
-      author: 'Sarah Johnson',
+      author: 'Chief Technology Officer (NDA)',
       title: 'CTO, Enterprise FinTech Platform',
     },
   },
@@ -76,7 +76,7 @@ export const caseStudiesData = [
     testimonial: {
       quote:
         'Kritin Tech made our complex national telehealth platform 99.99% reliable and fully WCAG 2.1 AA certified in record time.',
-      author: 'Michael Chen',
+      author: 'VP of Digital Health Product (NDA)',
       title: 'VP of Digital Health Product',
     },
   },
@@ -103,7 +103,7 @@ export const caseStudiesData = [
     testimonial: {
       quote:
         'Testing across 2,000+ physical IoT and mobile permutations seemed impossible until we partnered with Kritin Tech’s automated device lab.',
-      author: 'Emily Rodriguez',
+      author: 'VP of Hardware & Firmware (NDA)',
       title: 'VP of Hardware & Firmware Engineering',
     },
   },
@@ -130,7 +130,7 @@ export const caseStudiesData = [
     testimonial: {
       quote:
         'AutoMagiQ™ self-healing tests reduced our script maintenance overhead by an astonishing 80% while giving leadership real-time release visibility.',
-      author: 'David Park',
+      author: 'Director of Enterprise Quality (NDA)',
       title: 'Enterprise QA Director',
     },
   },
@@ -157,7 +157,7 @@ export const caseStudiesData = [
     testimonial: {
       quote:
         'AgentGuard™ gave us the empirical safety benchmarks required to deploy our autonomous support and billing agents to enterprise customers.',
-      author: 'Lisa Wang',
+      author: 'Chief AI Officer (NDA)',
       title: 'Founder & Chief AI Officer',
     },
   },
