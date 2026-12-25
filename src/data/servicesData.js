@@ -10,6 +10,10 @@ import {
   Workflow,
   Eye,
   Gauge,
+  ShieldCheck,
+  Terminal,
+  Layers,
+  Network,
 } from 'lucide-react';
 
 export const servicesData = [
@@ -38,6 +42,20 @@ export const servicesData = [
         'Unified real-time reporting and flake analytics dashboard',
       ],
     },
+    faqs: [
+      {
+        q: 'How does AI-powered test automation reduce maintenance?',
+        a: 'Self-healing locators combine DOM graph structure, ARIA roles, and visual anchors so minor UI refactors no longer break nightly CI/CD regression suites, typically cutting selector maintenance effort by up to 70%.',
+      },
+      {
+        q: 'Which test automation frameworks do you support?',
+        a: 'We engineer and migrate enterprise suites across Playwright, Cypress, Selenium WebDriver, Appium 2.0, Postman, and Pact contract testing with native GitHub Actions, GitLab CI, and Jenkins gates.',
+      },
+      {
+        q: 'Can you integrate AI testing into our existing CI/CD pipeline?',
+        a: 'Yes. We embed parallel smoke, regression, API contract, and AI eval suites directly into pull requests with automated flake triage and release readiness thresholds.',
+      },
+    ],
   },
   {
     slug: 'mobile-testing',
@@ -221,6 +239,20 @@ export const servicesData = [
         'Token latency and cost-per-task optimization benchmarks',
       ],
     },
+    faqs: [
+      {
+        q: 'Why is Agentic AI testing different from traditional QA?',
+        a: 'Autonomous agents produce non-deterministic, multi-step trajectories across external tools and APIs. Traditional exact-match assertions fail; testing requires semantic trajectory scoring, RAG groundedness checks, and adversarial red-teaming.',
+      },
+      {
+        q: 'How do you prevent prompt injection and unsafe tool calls?',
+        a: 'We combine deterministic JSON-schema and RBAC permission gates before every tool execution with automated adversarial simulations covering indirect prompt injection, PII exfiltration, and policy bypass attacks.',
+      },
+      {
+        q: 'Can Agentic AI tests run on every pull request?',
+        a: 'Yes. We package golden datasets and LLM-as-judge evaluators into deterministic CI/CD harnesses so prompt, model, or retrieval regressions block merges automatically.',
+      },
+    ],
   },
   {
     slug: 'ai-agentic-workflows',
@@ -301,6 +333,202 @@ export const servicesData = [
         'Database slow-query and microservice latency flamegraphs',
       ],
     },
+  },
+  {
+    slug: 'ai-assurance',
+    iconName: 'ShieldCheck',
+    Icon: ShieldCheck,
+    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995',
+    title: 'AI Assurance & Governance',
+    shortDesc:
+      'End-to-end AI Assurance combining continuous evaluation, bias and hallucination auditing, red-teaming, and ISO/IEC 42001 / EU AI Act readiness.',
+    description:
+      'Prove that every model, RAG pipeline, and autonomous AI agent in your enterprise is safe, grounded, compliant, and continuously monitored in production.',
+    features: [
+      'ISO/IEC 42001 & EU AI Act Readiness',
+      'NIST AI RMF & Risk Classification',
+      'Continuous Hallucination & Bias Auditing',
+      'Production Guardrails & Audit Trails',
+    ],
+    details:
+      'Shipping enterprise AI without independent assurance exposes organizations to silent hallucinations, regulatory penalties, and brand risk. Kritin Tech delivers a practical AI Assurance program that translates governance policies into executable technical controls—covering model cards, golden-set risk scoring, OWASP LLM Top 10 red-teaming, and real-time production observability.',
+    inHouseProduct: {
+      name: 'AgentGuard™ Assurance',
+      slug: 'agentguard',
+      description:
+        'Automated AI Assurance control plane generating audit-ready evidence across safety, groundedness, fairness, and regulatory compliance.',
+      features: [
+        'Continuous policy compliance dashboards mapped to NIST AI RMF & ISO 42001',
+        'Automated red-team campaigns for prompt injection, toxicity, and PII leakage',
+        'Versioned evaluation snapshots for every model, prompt, and RAG index release',
+        'Executive risk scorecards and exportable regulatory audit packets',
+      ],
+    },
+    faqs: [
+      {
+        q: 'What is enterprise AI Assurance?',
+        a: 'AI Assurance is the continuous practice of verifying, validating, and auditing AI systems against technical safety, accuracy, fairness, security, and regulatory requirements—from pre-deployment testing through live production monitoring.',
+      },
+      {
+        q: 'Which standards and frameworks do your AI Assurance audits cover?',
+        a: 'We align technical controls and audit documentation with ISO/IEC 42001, the EU AI Act, NIST AI RMF, OWASP Top 10 for LLM Applications, SOC 2 Type II, HIPAA, and PCI-DSS 4.0.',
+      },
+      {
+        q: 'How long does an initial AI Assurance readiness audit take?',
+        a: 'A focused baseline assurance audit covering architecture risk mapping, golden dataset design, adversarial red-teaming, and a prioritized remediation roadmap typically completes in 2 to 4 weeks.',
+      },
+      {
+        q: 'How is AI Assurance different from traditional software QA?',
+        a: 'Traditional QA verifies deterministic code paths against fixed assertions. AI Assurance evaluates probabilistic model behavior, retrieval groundedness, multi-step tool safety, drift over time, and regulatory explainability.',
+      },
+    ],
+  },
+  {
+    slug: 'harness-engineering',
+    iconName: 'Terminal',
+    Icon: Terminal,
+    image: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb',
+    title: 'Harness Engineering',
+    shortDesc:
+      'Build deterministic evaluation harnesses, trajectory replay sandboxes, golden datasets, and automated CI/CD release gates for AI and coding agents.',
+    description:
+      'Replace ad-hoc prompt tweaking with reproducible Harness Engineering—isolated execution sandboxes, tool mocks, trace assertions, and regression gates built for production AI.',
+    features: [
+      'Deterministic Agent Eval Harnesses',
+      'Tool-Call Mocks & Replay Sandboxes',
+      'Curated Golden Dataset Engineering',
+      'CI/CD Model & Prompt Regression Gates',
+    ],
+    details:
+      'The difference between an impressive AI demo and a reliable production agent is the harness around it. Kritin Tech architects custom evaluation and execution harnesses that capture full agent trajectories, stub non-deterministic external APIs, score reasoning and output quality across hundreds of curated edge cases, and block regressions before any prompt, context, or model upgrade reaches users.',
+    inHouseProduct: {
+      name: 'AgentGuard™ Harness',
+      slug: 'agentguard',
+      description:
+        'Reproducible CI/CD evaluation harness engineered for multi-agent workflows, RAG systems, and enterprise coding assistants.',
+      features: [
+        'Zero-flake sandbox replay for external APIs, databases, and MCP tools',
+        'Multi-metric rubric scoring combining deterministic checks and calibrated LLM judges',
+        'Side-by-side model upgrade diffs (latency, cost per task, accuracy, failure modes)',
+        'Native GitHub Actions, GitLab CI, and OpenTelemetry trace integration',
+      ],
+    },
+    faqs: [
+      {
+        q: 'What is Harness Engineering for AI agents?',
+        a: 'Harness Engineering is the discipline of designing the execution environment, tool interfaces, mock sandboxes, retry policies, and automated evaluation suites surrounding an AI model so its behavior is reproducible, observable, and safe to ship.',
+      },
+      {
+        q: 'Why do teams need a custom eval harness instead of manual spot-checks?',
+        a: 'Manual vibe-checking misses silent regressions when prompts, retrieved documents, or model weights change. A harness runs hundreds of realistic trajectories in CI/CD so you get objective pass/fail quality gates before deploying.',
+      },
+      {
+        q: 'Which frameworks and models do your harnesses support?',
+        a: 'We build framework-agnostic harnesses compatible with LangGraph, AutoGen, CrewAI, Vercel AI SDK, MCP servers, OpenAI, Anthropic Claude, Google Gemini, and self-hosted open-weight models.',
+      },
+      {
+        q: 'Can you build a harness around an existing agent in production?',
+        a: 'Yes. We turn sanitized production traces and failed edge cases into versioned regression scenarios, immediately closing coverage gaps without rewriting your core agent logic.',
+      },
+    ],
+  },
+  {
+    slug: 'context-engineering',
+    iconName: 'Layers',
+    Icon: Layers,
+    image: 'https://images.unsplash.com/photo-1678995635432-d9e89c7a8fc5',
+    title: 'Context Engineering',
+    shortDesc:
+      'Design high-precision dynamic context assembly, enterprise RAG pipelines, semantic memory, and MCP tool schemas that maximize agent accuracy.',
+    description:
+      'Move beyond fragile prompt templates with principled Context Engineering—delivering the exact right facts, rules, tools, and memory into every model call.',
+    features: [
+      'Dynamic Context Window Architecture',
+      'Hybrid RAG (BM25 + Dense + Reranking)',
+      'MCP Tool & Schema Engineering',
+      'Short- & Long-Term Agent Memory',
+    ],
+    details:
+      'Most AI hallucinations are not model failures—they are context failures caused by noisy retrieval, bloated prompts, ambiguous tool schemas, or missing domain rules. Kritin Tech designs end-to-end Context Engineering architectures covering intelligent chunking, metadata-filtered hybrid retrieval, reranking, progressive tool disclosure, context compression, and automated groundedness testing.',
+    inHouseProduct: {
+      name: 'AgentGuard™ Context Lab',
+      slug: 'agentguard',
+      description:
+        'Benchmarking and optimization toolkit measuring context precision, recall, token efficiency, and faithfulness across every RAG and agent step.',
+      features: [
+        'Automated retrieval recall@k, MRR, and context-noise diagnostics',
+        'Token budget optimization cutting inference spend without accuracy loss',
+        'RBAC-enforced retrieval trimming so agents only see authorized enterprise data',
+        'Continuous drift alerts when source documents or embeddings go stale',
+      ],
+    },
+    faqs: [
+      {
+        q: 'How is Context Engineering different from prompt engineering?',
+        a: 'Prompt engineering focuses on wording a single instruction. Context Engineering architects the entire runtime information system fed to the model—system rules, dynamic RAG retrieval, memory, tool definitions, permissions, and compaction across multi-turn workflows.',
+      },
+      {
+        q: 'How does Context Engineering reduce hallucinations and costs?',
+        a: 'By filtering irrelevant chunks, ranking authoritative sources first, and defining unambiguous tool contracts, models receive concise high-signal context—simultaneously improving groundedness and lowering token usage.',
+      },
+      {
+        q: 'Do you enforce enterprise data permissions inside RAG context?',
+        a: 'Yes. We enforce document-level ACLs and RBAC filtering at retrieval time so autonomous agents and copilots never surface unauthorized records in a user’s context window.',
+      },
+      {
+        q: 'Can you audit and improve our existing RAG pipeline?',
+        a: 'Absolutely. We profile chunking strategies, embedding quality, hybrid reranking, and context assembly against a curated evaluation set to deliver measurable accuracy and latency improvements.',
+      },
+    ],
+  },
+  {
+    slug: 'ontology-engineering',
+    iconName: 'Network',
+    Icon: Network,
+    image: 'https://images.unsplash.com/photo-1625296276703-3fbc924f07b5',
+    title: 'Ontology Creation & Knowledge Graphs',
+    shortDesc:
+      'Model domain entities, relationships, taxonomies, and business rules into enterprise ontologies and knowledge graphs that ground Agentic AI reasoning.',
+    description:
+      'Give your AI agents a shared, unambiguous source of truth with enterprise Ontology Creation, semantic modeling, and GraphRAG knowledge architectures.',
+    features: [
+      'Domain Ontology & Taxonomy Design',
+      'RDF / OWL / SHACL & Neo4j Graphs',
+      'GraphRAG for Multi-Hop Reasoning',
+      'Business-Rule & Policy Grounding',
+    ],
+    details:
+      'Vector search alone struggles with structured business relationships, temporal rules, hierarchies, and regulatory constraints. Kritin Tech partners with your domain experts to design clean enterprise ontologies—linking entities, attributes, ownership, and invariants inside Neo4j, RDF/OWL, or property graphs—so AI agents execute reliable multi-hop reasoning and policy-compliant decisions.',
+    inHouseProduct: {
+      name: 'AgentGuard™ Semantic Layer',
+      slug: 'agentguard',
+      description:
+        'Ontology validation and GraphRAG verification suite ensuring entity integrity, constraint compliance, and accurate multi-hop agent grounding.',
+      features: [
+        'Automated SHACL / schema constraint validation on ingested enterprise data',
+        'Entity resolution and deduplication pipelines across ERP, CRM, and docs',
+        'Side-by-side accuracy benchmarking: vector-only RAG vs. ontology-backed GraphRAG',
+        'Lineage and provenance tracking for auditable enterprise AI answers',
+      ],
+    },
+    faqs: [
+      {
+        q: 'Why do AI agents need an enterprise ontology?',
+        a: 'An ontology explicitly defines what business terms mean, how entities relate, and which rules govern valid actions. Without it, LLMs guess relationships between siloed systems, causing inconsistent metrics and incorrect tool decisions.',
+      },
+      {
+        q: 'How does Ontology Creation improve RAG accuracy?',
+        a: 'Pairing an ontology with vector retrieval (GraphRAG) lets agents answer multi-hop, aggregation, and policy questions accurately—connecting contracts, products, permissions, and exceptions that flat text chunks miss.',
+      },
+      {
+        q: 'Which graph and ontology standards do you work with?',
+        a: 'We model with RDF/OWL, SKOS, SHACL, JSON-LD, Neo4j (Cypher), Amazon Neptune, and hybrid PostgreSQL + graph semantic layers depending on your team’s stack and scale.',
+      },
+      {
+        q: 'How do we start without boiling the ocean?',
+        a: 'We recommend a thin-slice domain ontology covering one high-value workflow (20–50 core entities and rules) in 3–4 weeks, proving accuracy lift with an eval harness before expanding across departments.',
+      },
+    ],
   },
 ];
 

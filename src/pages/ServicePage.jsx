@@ -33,6 +33,22 @@ export function ServicePage() {
     areaServed: 'Global',
   };
 
+  const faqSchema =
+    Array.isArray(service.faqs) && service.faqs.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: service.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.a,
+            },
+          })),
+        }
+      : null;
+
   const relatedServices = servicesData.filter((s) => s.slug !== service.slug).slice(0, 3);
 
   return (
@@ -42,7 +58,7 @@ export function ServicePage() {
         description={`${service.description} Discover how Kritin Tech’s ${service.title} and ${service.inHouseProduct.name} accelerate enterprise delivery.`}
         path={canonicalPath}
         image={service.image}
-        schema={serviceSchema}
+        schema={faqSchema ? [serviceSchema, faqSchema] : serviceSchema}
       />
 
       {/* Hero Section */}
@@ -119,6 +135,27 @@ export function ServicePage() {
                 ))}
               </div>
             </section>
+
+            {Array.isArray(service.faqs) && service.faqs.length > 0 && (
+              <section className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-slate-100">
+                <h2 className="text-2xl md:text-3xl font-bold mb-6 text-slate-900">
+                  Frequently Asked Questions
+                </h2>
+                <div className="divide-y divide-slate-200 border-y border-slate-200">
+                  {service.faqs.map((faq) => (
+                    <details key={faq.q} className="group py-4">
+                      <summary className="flex items-center justify-between cursor-pointer list-none font-semibold text-slate-900 hover:text-primary transition-colors">
+                        <span>{faq.q}</span>
+                        <span className="ml-4 text-slate-400 group-open:rotate-45 transition-transform text-xl leading-none" aria-hidden="true">
+                          +
+                        </span>
+                      </summary>
+                      <p className="mt-3 text-slate-600 leading-relaxed">{faq.a}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* Related Services */}
             <section className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-slate-100">

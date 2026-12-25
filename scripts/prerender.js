@@ -68,9 +68,9 @@ function buildHeadBlock({ title, description, routePath, ogType = 'website', ima
 const staticRoutes = [
   {
     routePath: '/',
-    title: 'Kritin Technologies | Agentic AI, Software Development & Quality Engineering',
+    title: 'AI Assurance, AI Testing, Harness & Context Engineering | Kritin Tech',
     description:
-      'Kritin Technologies delivers autonomous Agentic AI systems, cloud-native software engineering, and zero-defect Quality Engineering (OTT, Web, Mobile & Security QA) for global enterprises.',
+      'Kritin Tech delivers AI Assurance, AI Testing, Harness Engineering, Context Engineering, Ontology Creation, and enterprise Quality Engineering (OTT, Web, Mobile & Security) for production AI systems.',
   },
   {
     routePath: '/services',
@@ -211,23 +211,44 @@ const staticRoutes = [
 const dynamicRoutes = [
   ...Object.values(servicesData)
     .filter((s) => !s.isAlias)
-    .map((s) => ({
-      routePath: `/services/${s.slug}`,
-      title: `${s.title} Services | Kritin Technologies`,
-      description: s.shortDesc || s.description,
-      jsonLd: {
+    .map((s) => {
+      const serviceSchema = {
         '@context': 'https://schema.org',
         '@type': 'Service',
         name: s.title,
         description: s.shortDesc || s.description,
         provider: {
           '@type': 'Organization',
-          name: 'Kritin Technologies',
+          name: 'Kritin Tech',
           url: SITE_URL,
         },
         url: `${SITE_URL}/services/${s.slug}`,
-      },
-    })),
+      };
+      const jsonLd =
+        Array.isArray(s.faqs) && s.faqs.length > 0
+          ? [
+              serviceSchema,
+              {
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: s.faqs.map((faq) => ({
+                  '@type': 'Question',
+                  name: faq.q,
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: faq.a,
+                  },
+                })),
+              },
+            ]
+          : serviceSchema;
+      return {
+        routePath: `/services/${s.slug}`,
+        title: `${s.title} Services | Kritin Tech`,
+        description: s.shortDesc || s.description,
+        jsonLd,
+      };
+    }),
   ...Object.values(productsData).map((p) => ({
     routePath: `/products/${p.slug}`,
     title: `${p.title} - ${p.tagline}`,

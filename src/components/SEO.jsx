@@ -21,11 +21,11 @@ export const buildCanonicalUrl = (path = '/') => {
 
 export const PAGE_SEO_PRESETS = {
   home: {
-    title: 'QA Services & Agentic AI Solutions | Kritin Tech',
+    title: 'AI Assurance, AI Testing, Harness & Context Engineering | Kritin Tech',
     description:
-      'Kritin Tech delivers enterprise QA services, test automation, OTT & device testing, and agentic AI solutions that automate complex business processes with confidence and reliability.',
+      'Kritin Tech delivers AI Assurance, AI Testing, Harness Engineering, Context Engineering, Ontology Creation, and enterprise Quality Engineering (OTT, Web, Mobile & Security) for production AI systems.',
     keywords:
-      'QA services, software testing, test automation, agentic AI solutions, AI agent development, OTT testing, business process automation, Kritin Tech',
+      'AI assurance, AI testing, harness engineering, context engineering, ontology creation, knowledge graphs, agentic AI testing, RAG evaluation, quality engineering, test automation, Kritin Tech',
     path: '/',
     type: 'website',
   },

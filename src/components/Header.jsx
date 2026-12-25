@@ -9,7 +9,9 @@ import { BrandLogo } from '@/components/BrandLogo';
 
 const NAV_MENUS = {
   services: [
-    { title: 'All QA & Testing Services', path: '/services' },
+    { title: 'All QA & AI Services', path: '/services' },
+    { title: 'AI Assurance & Governance', path: '/services/ai-assurance' },
+    { title: 'Harness Engineering', path: '/services/harness-engineering' },
     { title: 'Test Automation', path: '/services/test-automation' },
     { title: 'OTT Platform Testing', path: '/services/ott-testing' },
     { title: 'Mobile App Testing', path: '/services/mobile-testing' },
@@ -21,6 +23,10 @@ const NAV_MENUS = {
     { title: 'Cloud Resilience Testing', path: '/services/cloud-testing' },
   ],
   solutions: [
+    { title: 'AI Assurance & Governance', path: '/services/ai-assurance' },
+    { title: 'Harness Engineering & Evals', path: '/services/harness-engineering' },
+    { title: 'Context Engineering & RAG', path: '/services/context-engineering' },
+    { title: 'Ontology Creation & Graphs', path: '/services/ontology-engineering' },
     { title: 'Agentic AI Solutions', path: '/agentic-ai-solutions' },
     { title: 'AI Business Process Automation', path: '/ai-automation' },
     { title: 'AI Integration Services', path: '/ai-integration-services' },

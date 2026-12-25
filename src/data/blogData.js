@@ -486,4 +486,164 @@ export const blogData = [
     ctaText: 'Discover AgentGuard™ — the future of Agentic AI testing',
     ctaLink: '/products/agentguard',
   },
+  {
+    slug: 'harness-engineering-for-ai-agents',
+    title: 'Harness Engineering Explained: Building Deterministic Eval Harnesses for AI Agents',
+    excerpt:
+      'A practical blueprint for designing sandboxed execution harnesses, tool mocks, golden datasets, and CI/CD release gates for autonomous AI and coding agents.',
+    category: 'Harness Engineering',
+    author: 'Kritin Tech Architecture Team',
+    authorRole: 'Principal AI & Quality Architects',
+    date: 'Dec 24, 2026',
+    isoDate: '2026-12-24',
+    readTime: '9 min read',
+    image: 'https://images.unsplash.com/photo-1555949963-ff9fe0c870eb',
+    sections: [
+      { id: 'what-is-harness-engineering', label: '1. Why Models Fail Without a Harness' },
+      { id: 'core-harness-layers', label: '2. The Four Layers of a Production AI Harness' },
+      { id: 'replay-and-golden-sets', label: '3. Trajectory Replay & Golden Datasets' },
+      { id: 'ci-cd-release-gates', label: '4. Turning Evals into CI/CD Release Gates' },
+    ],
+    content: `
+      <h2 id="what-is-harness-engineering">1. Why Models Fail Without a Harness</h2>
+      <p>Two engineering teams can run the exact same frontier LLM and get wildly different production reliability. The gap is rarely the model—it is <strong>Harness Engineering</strong>: the runtime loop, tool-execution sandbox, context hygiene, retry boundaries, and automated evaluation suite wrapping the model.</p>
+      <p>Without a deterministic harness, every prompt edit, RAG re-index, or minor model upgrade turns into guesswork. Teams ship regressions silently because manual spot-checks cannot cover multi-step tool trajectories.</p>
+
+      <h2 id="core-harness-layers">2. The Four Layers of a Production AI Harness</h2>
+      <ul>
+        <li><strong>Isolated Tool Sandbox:</strong> Stub external APIs, SQL databases, and MCP servers with deterministic fixtures so tests never mutate production state or flake on network latency.</li>
+        <li><strong>Trajectory Telemetry:</strong> Capture every system prompt snapshot, retrieved chunk, reasoning step, tool argument, and error code using OpenTelemetry-compatible traces.</li>
+        <li><strong>Layered Scorers:</strong> Pair fast deterministic assertions (JSON schema validity, RBAC policy checks, step budget, latency) with calibrated rubric-based LLM judges for semantic quality.</li>
+        <li><strong>Regression Diff Engine:</strong> Compare candidate runs side-by-side against your baseline on accuracy, hallucination rate, token spend, and failure categories.</li>
+      </ul>
+
+      <h2 id="replay-and-golden-sets">3. Trajectory Replay &amp; Golden Datasets</h2>
+      <p>Start with 50 to 100 real, anonymized scenarios covering happy paths, ambiguous inputs, tool timeouts, and adversarial attempts. Every time a user hits a real failure in production, sanitize the trace and promote it directly into your versioned golden dataset—ensuring the same class of failure never ships twice.</p>
+
+      <h2 id="ci-cd-release-gates">4. Turning Evals into CI/CD Release Gates</h2>
+      <p>Run a fast core suite on every pull request touching prompts, schemas, or retrieval logic, and run the full adversarial &amp; multi-turn suite nightly. Publish threshold gates (for example: 100% tool-schema compliance, &ge; 95% faithfulness, 0 policy violations) so AI changes earn the same engineering rigor as production backend code.</p>
+    `,
+    ctaText: 'Explore our Harness Engineering practice',
+    ctaLink: '/services/harness-engineering',
+  },
+  {
+    slug: 'context-engineering-vs-prompt-engineering',
+    title: 'Context Engineering vs. Prompt Engineering: An Enterprise Architecture Blueprint',
+    excerpt:
+      'Why static prompt templates break at scale and how dynamic context assembly, hybrid RAG, MCP schemas, and semantic memory power accurate enterprise agents.',
+    category: 'Context Engineering',
+    author: 'Kritin Tech Architecture Team',
+    authorRole: 'Principal AI & Quality Architects',
+    date: 'Dec 22, 2026',
+    isoDate: '2026-12-22',
+    readTime: '8 min read',
+    image: 'https://images.unsplash.com/photo-1678995635432-d9e89c7a8fc5',
+    sections: [
+      { id: 'beyond-prompts', label: '1. Moving Beyond Single-Shot Prompts' },
+      { id: 'context-assembly-pipeline', label: '2. Anatomy of a Context Assembly Pipeline' },
+      { id: 'mcp-and-tool-design', label: '3. Tool-Schema Hygiene & Progressive Disclosure' },
+      { id: 'measuring-context-quality', label: '4. Benchmarking Precision, Recall & Noise' },
+    ],
+    content: `
+      <h2 id="beyond-prompts">1. Moving Beyond Single-Shot Prompts</h2>
+      <p>Prompt engineering optimizes phrasing inside a single instruction box. <strong>Context Engineering</strong> architects the entire information pipeline that determines <em>what</em> the model sees at inference time—system policies, live retrieval results, user permissions, memory summaries, and tool contracts.</p>
+      <p>In enterprise audits, the majority of hallucinations stem from missing context, conflicting policy snippets, or bloated context windows where high-value facts get buried in noise.</p>
+
+      <h2 id="context-assembly-pipeline">2. Anatomy of a Context Assembly Pipeline</h2>
+      <ol>
+        <li><strong>Hybrid Retrieval:</strong> Combine keyword precision (BM25) with dense vector search and cross-encoder reranking to surface authoritative sources first.</li>
+        <li><strong>ACL &amp; RBAC Trimming:</strong> Filter documents by caller identity <em>before</em> chunks ever enter the prompt to guarantee zero unauthorized data leakage.</li>
+        <li><strong>Temporal &amp; Source Prioritization:</strong> Tag each chunk with document version, effective date, and provenance so agents prefer current policy over archived drafts.</li>
+        <li><strong>Adaptive Compaction:</strong> Summarize stale conversation turns and large tool outputs so reasoning budgets stay focused on decision-critical facts.</li>
+      </ol>
+
+      <h2 id="mcp-and-tool-design">3. Tool-Schema Hygiene &amp; Progressive Disclosure</h2>
+      <p>Exposing 40 overlapping API tools confuses agent planners and inflates token costs. Group tools by domain, enforce strict typed descriptions via Model Context Protocol (MCP) schemas, return structured error hints that help agents self-recover, and reveal specialized tools only when a workflow enters that phase.</p>
+
+      <h2 id="measuring-context-quality">4. Benchmarking Precision, Recall &amp; Noise</h2>
+      <p>Measure retrieval independently from generation: track <em>Recall@k</em>, <em>Context Precision</em>, <em>Groundedness</em>, and <em>Token-to-Answer Ratio</em> inside your CI eval harness so improvements stay objective and cost-effective.</p>
+    `,
+    ctaText: 'Explore our Context Engineering practice',
+    ctaLink: '/services/context-engineering',
+  },
+  {
+    slug: 'ontology-creation-for-agentic-ai',
+    title: 'Ontology Creation for Agentic AI: How Semantic Knowledge Graphs Stop Hallucinations',
+    excerpt:
+      'Learn how modeling domain entities, taxonomies, and business rules into RDF/OWL and Neo4j ontologies grounds multi-hop reasoning for enterprise AI agents.',
+    category: 'Ontology Creation',
+    author: 'Kritin Tech Architecture Team',
+    authorRole: 'Principal AI & Quality Architects',
+    date: 'Dec 21, 2026',
+    isoDate: '2026-12-21',
+    readTime: '9 min read',
+    image: 'https://images.unsplash.com/photo-1625296276703-3fbc924f07b5',
+    sections: [
+      { id: 'limits-of-vector-only-rag', label: '1. Where Vector-Only RAG Breaks Down' },
+      { id: 'ontology-building-blocks', label: '2. Core Building Blocks of an Enterprise Ontology' },
+      { id: 'graphrag-architecture', label: '3. Pairing Ontologies with Agents (GraphRAG)' },
+      { id: 'thin-slice-rollout', label: '4. Launching a Thin-Slice Ontology in 4 Weeks' },
+    ],
+    content: `
+      <h2 id="limits-of-vector-only-rag">1. Where Vector-Only RAG Breaks Down</h2>
+      <p>Similarity search excels at finding paragraphs that sound like a question—but it cannot reliably enforce strict business logic, resolve synonyms across legacy ERPs, or traverse multi-hop relationships such as <em>"Which enterprise contracts renew within 60 days and include custom SLA penalties under Region EU?"</em></p>
+      <p>When flat vector chunks miss structural relationships, LLMs fill the gap with plausible-sounding guesses. <strong>Ontology Creation</strong> gives agents an explicit, machine-readable map of the business.</p>
+
+      <h2 id="ontology-building-blocks">2. Core Building Blocks of an Enterprise Ontology</h2>
+      <ul>
+        <li><strong>Canonical Entities &amp; Identifiers:</strong> Single definitions for core concepts (Customer, Entitlement, Policy, Claim, SKU) mapped across source systems.</li>
+        <li><strong>Typed Relationships:</strong> Explicit directional edges (<em>OWNS</em>, <em>DEPENDS_ON</em>, <em>SUPERSEDES</em>, <em>RESTRICTED_BY</em>) with cardinality and temporal validity.</li>
+        <li><strong>Constraints &amp; Business Rules:</strong> Validated with SHACL or schema invariants so bad upstream data is flagged during ingestion rather than poisoning agent decisions.</li>
+        <li><strong>Lineage &amp; Provenance:</strong> Every derived fact links back to its authoritative system of record for transparent auditability.</li>
+      </ul>
+
+      <h2 id="graphrag-architecture">3. Pairing Ontologies with Agents (GraphRAG)</h2>
+      <p>In a GraphRAG architecture, the ontology acts as both a retrieval planner and a guardrail: the agent queries structured facts via deterministic graph lookups (Neo4j/Cypher, SPARQL, or SQL views), enriches answers with unstructured policy text via vector search, and verifies proposed tool actions against ontology constraints before executing.</p>
+
+      <h2 id="thin-slice-rollout">4. Launching a Thin-Slice Ontology in 4 Weeks</h2>
+      <p>Avoid multi-year enterprise data modeling programs. Scope 20 to 50 high-value entities for one critical workflow, benchmark vector-only RAG against ontology-backed GraphRAG using your eval harness, and expand only after proving measurable accuracy lift.</p>
+    `,
+    ctaText: 'Explore our Ontology Creation & Knowledge Graph service',
+    ctaLink: '/services/ontology-engineering',
+  },
+  {
+    slug: 'enterprise-ai-assurance-framework-2026',
+    title: 'Enterprise AI Assurance in 2026: From Red-Teaming to ISO 42001 & EU AI Act Readiness',
+    excerpt:
+      'How engineering and risk leaders turn AI governance into continuous technical assurance covering groundedness, security red-teaming, and regulatory evidence.',
+    category: 'AI Assurance',
+    author: 'Kritin Tech Architecture Team',
+    authorRole: 'Principal AI & Quality Architects',
+    date: 'Dec 20, 2026',
+    isoDate: '2026-12-20',
+    readTime: '10 min read',
+    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995',
+    sections: [
+      { id: 'why-policy-pdfs-fail', label: '1. Why Static Policy PDFs Are Not Assurance' },
+      { id: 'five-pillars-of-ai-assurance', label: '2. The Five Pillars of Technical AI Assurance' },
+      { id: 'regulatory-mapping', label: '3. Mapping Controls to ISO 42001, EU AI Act & NIST' },
+      { id: 'continuous-production-monitoring', label: '4. Continuous Assurance After Launch' },
+    ],
+    content: `
+      <h2 id="why-policy-pdfs-fail">1. Why Static Policy PDFs Are Not Assurance</h2>
+      <p>Writing an acceptable-use policy is not enough to keep enterprise AI safe. Real <strong>AI Assurance</strong> bridges governance and engineering by proving—with continuous, reproducible test evidence—that every model, RAG pipeline, and autonomous agent behaves safely under real-world and adversarial conditions.</p>
+
+      <h2 id="five-pillars-of-ai-assurance">2. The Five Pillars of Technical AI Assurance</h2>
+      <ol>
+        <li><strong>Accuracy &amp; Groundedness:</strong> Automated golden-set evaluation verifying factual faithfulness, citation precision, and absence of hallucinations.</li>
+        <li><strong>Safety &amp; Security Red-Teaming:</strong> Continuous adversarial testing aligned with OWASP Top 10 for LLM Applications (prompt injection, sensitive data leakage, excessive agency).</li>
+        <li><strong>Reliability &amp; Harness Rigor:</strong> Deterministic sandbox replay, fallback policies, and rate/cost circuit breakers for every agent loop.</li>
+        <li><strong>Fairness &amp; Accessibility:</strong> Bias auditing across representative user cohorts plus WCAG 2.2 accessibility validation for AI-powered UIs.</li>
+        <li><strong>Transparency &amp; Auditability:</strong> Immutable versioning of prompts, context indexes, ontologies, model versions, and evaluation reports.</li>
+      </ol>
+
+      <h2 id="regulatory-mapping">3. Mapping Controls to ISO 42001, EU AI Act &amp; NIST</h2>
+      <p>Rather than treating each regulation as a separate audit project, map one unified control plane—risk classification, human-in-the-loop checkpoints, automated eval snapshots, and incident runbooks—simultaneously to ISO/IEC 42001, NIST AI RMF, the EU AI Act, SOC 2 Type II, and sector mandates like HIPAA and PCI-DSS 4.0.</p>
+
+      <h2 id="continuous-production-monitoring">4. Continuous Assurance After Launch</h2>
+      <p>Models, embeddings, and user queries drift continuously. Pair pre-release CI gates with live production sampling, groundedness alerts, and quarterly red-team refresh cycles so assurance stays continuously green as your AI portfolio scales.</p>
+    `,
+    ctaText: 'Explore our AI Assurance & Governance practice',
+    ctaLink: '/services/ai-assurance',
+  },
 ];

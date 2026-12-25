@@ -222,6 +222,42 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
+                  to="/services/ai-assurance"
+                  onClick={() => handleLinkClick('AI Assurance')}
+                  className="hover:text-primary transition-colors"
+                >
+                  AI Assurance &amp; Governance
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/services/harness-engineering"
+                  onClick={() => handleLinkClick('Harness Engineering')}
+                  className="hover:text-primary transition-colors"
+                >
+                  Harness Engineering
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/services/context-engineering"
+                  onClick={() => handleLinkClick('Context Engineering')}
+                  className="hover:text-primary transition-colors"
+                >
+                  Context Engineering &amp; RAG
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/services/ontology-engineering"
+                  onClick={() => handleLinkClick('Ontology Creation')}
+                  className="hover:text-primary transition-colors"
+                >
+                  Ontology Creation
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/agentic-ai-solutions"
                   onClick={() => handleLinkClick('Agentic AI Solutions')}
                   className="hover:text-primary transition-colors"
@@ -552,7 +588,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-slate-800 mt-14 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+        <div className="border-t border-slate-800 mt-14 pt-8 lg:pr-20 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
           <p>© {new Date().getFullYear()} Kritin Tech. All rights reserved. Enterprise Quality Engineering &amp; Agentic AI.</p>
           <div className="flex items-center gap-6">
             <Link to="/privacy-policy" className="hover:text-white transition-colors">
