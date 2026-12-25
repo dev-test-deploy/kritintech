@@ -19,7 +19,7 @@ export function AIIntegrationServicesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#090E1A]">
+    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
       <SEO
         title="Enterprise AI Integration Services | Kritin Tech"
         description="Integrate LLMs, vector search, MCP tooling, and AI copilots into your software stack with enterprise security, low latency, and QA validation."
@@ -43,7 +43,7 @@ export function AIIntegrationServicesPage() {
 
       <section className="py-16 md:py-24 bg-alabaster border-b border-slate-200/70 dark:border-white/10">
         <div className="container mx-auto px-6 space-y-10">
-          <div className="bg-white dark:bg-[#0D1322] rounded-3xl border border-slate-200/80 dark:border-white/10 p-6 sm:p-10">
+          <div className="bg-white dark:bg-[#11141B] rounded-3xl border border-slate-200/80 dark:border-white/10 p-6 sm:p-10">
             <ContextPipelineDiagram />
           </div>
 
@@ -56,7 +56,7 @@ export function AIIntegrationServicesPage() {
             ].map((card) => {
               const IconComp = card.icon;
               return (
-                <div key={card.title} className="bg-white dark:bg-[#0D1322] p-8 rounded-3xl border border-slate-200/80 dark:border-white/10">
+                <div key={card.title} className="bg-white dark:bg-[#11141B] p-8 rounded-3xl border border-slate-200/80 dark:border-white/10">
                   <div className="w-11 h-11 rounded-2xl bg-slate-50 dark:bg-white/10 border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center mb-5">
                     <IconComp className="w-5 h-5" aria-hidden="true" />
                   </div>
@@ -67,7 +67,7 @@ export function AIIntegrationServicesPage() {
             })}
           </div>
 
-          <div className="bg-white dark:bg-[#0D1322] rounded-3xl p-8 border border-slate-200/80 dark:border-white/10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="bg-white dark:bg-[#11141B] rounded-3xl p-8 border border-slate-200/80 dark:border-white/10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
               'Vendor-neutral multi-LLM routing',
               'Latency & load benchmarking via PerfScale™',

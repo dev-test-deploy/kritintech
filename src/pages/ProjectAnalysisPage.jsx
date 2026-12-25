@@ -197,7 +197,7 @@ export function ProjectAnalysisPage() {
           ))}
         </div>
 
-        <div className="bg-white dark:bg-[#0D1322] rounded-3xl shadow-soft p-8 md:p-12 border border-slate-200/80 dark:border-white/10">
+        <div className="bg-white dark:bg-[#11141B] rounded-3xl shadow-soft p-8 md:p-12 border border-slate-200/80 dark:border-white/10">
           <AnimatePresence mode="wait">
             {step === 1 && (
               <motion.div
@@ -345,10 +345,10 @@ export function ProjectAnalysisPage() {
                           key={plat}
                           type="button"
                           onClick={() => toggleMultiSelect('platforms', plat)}
-                          className={`px-4 py-2 rounded-full border text-xs font-bold transition-all ${
+                          className={`px-4 py-2 rounded-[4px] border text-xs font-semibold transition-colors ${
                             selected
-                              ? 'bg-slate-900 text-white border-slate-900'
-                              : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'
+                              ? 'bg-[#111317] text-white border-[#111317] dark:bg-white dark:text-[#0A0C10] dark:border-white'
+                              : 'bg-white dark:bg-white/5 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-white/15 hover:border-slate-400'
                           }`}
                         >
                           {plat}

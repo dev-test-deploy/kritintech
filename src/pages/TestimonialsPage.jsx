@@ -64,7 +64,7 @@ const CLIENT_FEEDBACK = [
 
 export function TestimonialsPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-[#090E1A]">
+    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
       <SEO
         title="Client Feedback & NDA-Protected Outcomes | Kritin Tech"
         description="Outcomes and feedback from CTOs, VPs of Engineering, and QA Directors who partner with Kritin Tech under NDA for AI assurance and quality engineering."
@@ -79,7 +79,7 @@ export function TestimonialsPage() {
 
       <section className="py-16 md:py-24 bg-alabaster border-b border-slate-200/70 dark:border-white/10">
         <div className="container mx-auto px-6">
-          <div className="mb-10 flex items-start gap-3 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#0D1322] p-5 max-w-3xl">
+          <div className="mb-10 flex items-start gap-3 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#11141B] p-5 max-w-3xl">
             <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               We do not publish unverified stock portraits or fabricated client names. Below are anonymized summaries from enterprise engagements; direct reference calls are arranged under NDA.
@@ -90,7 +90,7 @@ export function TestimonialsPage() {
             {CLIENT_FEEDBACK.map((item) => (
               <article
                 key={item.code}
-                className="bg-white dark:bg-[#0D1322] rounded-3xl border border-slate-200/80 dark:border-white/10 p-8 flex flex-col justify-between"
+                className="bg-white dark:bg-[#11141B] rounded-3xl border border-slate-200/80 dark:border-white/10 p-8 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-6">

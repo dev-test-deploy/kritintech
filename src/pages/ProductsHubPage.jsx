@@ -12,7 +12,7 @@ export function ProductsHubPage() {
   const seo = getSEOConfig('products');
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#090E1A]">
+    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
       <SEO {...seo} />
 
       <PageHero
@@ -26,7 +26,7 @@ export function ProductsHubPage() {
           {productsList.map((product, index) => (
             <article
               key={product.slug}
-              className="bg-white dark:bg-[#0D1322] rounded-3xl border border-slate-200/80 dark:border-white/10 overflow-hidden grid lg:grid-cols-12 gap-0"
+              className="bg-white dark:bg-[#11141B] rounded-3xl border border-slate-200/80 dark:border-white/10 overflow-hidden grid lg:grid-cols-12 gap-0"
             >
               <div
                 className={`lg:col-span-5 p-6 sm:p-8 flex flex-col justify-center bg-[#FAFAF9] dark:bg-white/[0.02] border-b lg:border-b-0 ${

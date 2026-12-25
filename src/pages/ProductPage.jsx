@@ -40,7 +40,7 @@ export function ProductPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#090E1A]">
+    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
       <SEO
         title={`${product.title} — ${product.badge} | Kritin Tech`}
         description={`${product.hero}. ${product.shortDesc}`}
@@ -71,7 +71,7 @@ export function ProductPage() {
         <div className="container mx-auto px-6">
           <div className="grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-7 space-y-8">
-              <div className="bg-white dark:bg-[#0D1322] rounded-3xl border border-slate-200/80 dark:border-white/10 p-8">
+              <div className="bg-white dark:bg-[#11141B] rounded-3xl border border-slate-200/80 dark:border-white/10 p-8">
                 <h2 className="text-2xl md:text-3xl font-display font-bold mb-4 text-slate-950 dark:text-white">
                   What is {product.title}?
                 </h2>
@@ -81,7 +81,7 @@ export function ProductPage() {
                 <ServiceDiagram slug={product.slug} />
               </div>
 
-              <div className="bg-white dark:bg-[#0D1322] rounded-3xl border border-slate-200/80 dark:border-white/10 p-8">
+              <div className="bg-white dark:bg-[#11141B] rounded-3xl border border-slate-200/80 dark:border-white/10 p-8">
                 <h3 className="text-xl font-display font-bold mb-4 text-slate-950 dark:text-white">
                   How {product.title} compares
                 </h3>
@@ -91,7 +91,7 @@ export function ProductPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-white dark:bg-[#0D1322] rounded-3xl p-8 border border-slate-200/80 dark:border-white/10 sticky top-28">
+            <div className="lg:col-span-5 bg-white dark:bg-[#11141B] rounded-3xl p-8 border border-slate-200/80 dark:border-white/10 sticky top-28">
               <h3 className="text-2xl font-display font-bold mb-6 text-slate-950 dark:text-white">
                 Key capabilities
               </h3>
@@ -131,7 +131,7 @@ export function ProductPage() {
         </div>
       </section>
 
-      <section id="pricing" className="py-20 md:py-24 bg-white dark:bg-[#090E1A] scroll-mt-20">
+      <section id="pricing" className="py-20 md:py-24 bg-white dark:bg-[#0A0C10] scroll-mt-20">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 mb-3">
@@ -149,43 +149,34 @@ export function ProductPage() {
             {product.pricing.map((plan) => (
               <div
                 key={plan.tier}
-                className={`rounded-3xl p-8 border flex flex-col ${
+                className={`rounded-[4px] p-8 border flex flex-col bg-[#F6F6F4] dark:bg-[#11141B] ${
                   plan.recommended
-                    ? 'bg-[#090E1A] text-white border-white/15 shadow-elevated'
-                    : 'bg-[#FAFAF9] dark:bg-[#0D1322] border-slate-200/80 dark:border-white/10'
+                    ? 'border-2 border-[#111317] dark:border-white'
+                    : 'border-slate-200 dark:border-white/10'
                 }`}
               >
                 <div className="mb-6">
                   {plan.recommended && (
-                    <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-sky-300 mb-2">
-                      Most Popular
+                    <span className="inline-block font-mono text-[11px] uppercase tracking-[0.14em] text-blue-700 dark:text-sky-400 mb-2">
+                      Recommended
                     </span>
                   )}
-                  <h3 className={`text-xl font-display font-bold mb-2 ${plan.recommended ? 'text-white' : 'text-slate-950 dark:text-white'}`}>
+                  <h3 className="text-xl font-display font-semibold mb-2 text-[#111317] dark:text-white">
                     {plan.tier}
                   </h3>
-                  <div className={`text-3xl font-display font-extrabold ${plan.recommended ? 'text-white' : 'text-slate-950 dark:text-white'}`}>
+                  <div className="text-3xl font-display font-semibold text-[#111317] dark:text-white tabular-nums">
                     {plan.price}
                   </div>
                 </div>
                 <ul className="space-y-3 mb-8 flex-grow">
                   {plan.features.map((feat) => (
-                    <li
-                      key={feat}
-                      className={`flex items-start gap-2.5 text-sm ${
-                        plan.recommended ? 'text-slate-200' : 'text-slate-700 dark:text-slate-300'
-                      }`}
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" aria-hidden="true" />
+                    <li key={feat} className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{feat}</span>
                     </li>
                   ))}
                 </ul>
-                <Button
-                  asChild
-                  size="lg"
-                  className={plan.recommended ? 'w-full bg-white text-slate-950 hover:bg-slate-100 border-0' : 'w-full'}
-                >
+                <Button asChild size="lg" variant={plan.recommended ? 'default' : 'outline'} className="w-full">
                   <Link to="/contact#book">{plan.cta}</Link>
                 </Button>
               </div>

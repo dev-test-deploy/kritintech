@@ -1,25 +1,29 @@
 import React from 'react';
 
-export function SectionHeader({ eyebrow, title, description, rightSlot, className = 'mb-12 md:mb-14' }) {
+export function SectionHeader({ index, eyebrow, title, description, rightSlot, className = 'mb-10 md:mb-12' }) {
   return (
-    <div className={`flex flex-col lg:flex-row lg:items-end justify-between gap-6 ${className}`}>
-      <div className="max-w-2xl">
-        {eyebrow && (
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 mb-3">
-            {eyebrow}
+    <div className={`grid lg:grid-cols-12 gap-6 lg:items-end ${className}`}>
+      <div className="lg:col-span-7">
+        {(index || eyebrow) && (
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mb-3">
+            {index ? `${index}` : ''}
+            {index && eyebrow ? '  —  ' : ''}
+            {eyebrow || ''}
           </p>
         )}
-        <h2 className="section-heading font-display font-bold text-slate-950 dark:text-white mb-0">
+        <h2 className="section-heading font-display text-[#111317] dark:text-white mb-0">
           {title}
         </h2>
       </div>
-      {description ? (
-        <p className="text-slate-600 dark:text-slate-400 max-w-md leading-relaxed lg:text-right">
-          {description}
-        </p>
-      ) : (
-        rightSlot || null
-      )}
+      <div className="lg:col-span-5 lg:text-right">
+        {description ? (
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-md lg:ml-auto leading-relaxed">
+            {description}
+          </p>
+        ) : (
+          rightSlot || null
+        )}
+      </div>
     </div>
   );
 }

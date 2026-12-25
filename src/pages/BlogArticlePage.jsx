@@ -57,7 +57,7 @@ export function BlogArticlePage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#090E1A]">
+    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
       <SEO
         title={article.title}
         description={article.excerpt}
@@ -114,7 +114,7 @@ export function BlogArticlePage() {
         <div className="grid md:grid-cols-4 gap-10 lg:gap-14">
           <aside className="md:col-span-1 hidden md:block">
             <div className="sticky top-28 space-y-6">
-              <div className="bg-[#FAFAF9] dark:bg-[#0D1322] p-5 rounded-2xl border border-slate-200/80 dark:border-white/10">
+              <div className="bg-[#FAFAF9] dark:bg-[#11141B] p-5 rounded-2xl border border-slate-200/80 dark:border-white/10">
                 <h2 className="font-semibold text-slate-900 dark:text-white mb-3 uppercase text-[11px] tracking-[0.14em]">
                   Contents
                 </h2>
@@ -132,16 +132,16 @@ export function BlogArticlePage() {
                 </ul>
               </div>
 
-              <div className="bg-[#090E1A] text-white p-5 rounded-2xl border border-white/10">
-                <p className="text-xs font-semibold text-sky-300 uppercase tracking-wider mb-2">
-                  Need help?
+              <div className="bg-[#F6F6F4] dark:bg-[#11141B] text-[#111317] dark:text-white p-5 rounded-[4px] border border-slate-200 dark:border-white/15">
+                <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+                  / Need help?
                 </p>
-                <p className="text-xs text-slate-300 leading-relaxed mb-4">
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
                   Talk to the architects who build these systems in production.
                 </p>
                 <Link
                   to="/contact#book"
-                  className="inline-flex items-center justify-center w-full rounded-full bg-white text-slate-950 text-xs font-semibold py-2.5 min-h-[38px] hover:bg-slate-100"
+                  className="inline-flex items-center justify-center w-full rounded-[4px] bg-[#111317] dark:bg-white text-white dark:text-[#0A0C10] text-xs font-medium py-2.5 min-h-[38px] hover:bg-[#262B35] dark:hover:bg-slate-200 transition-colors"
                 >
                   Book a 30-min call
                 </Link>
@@ -156,7 +156,7 @@ export function BlogArticlePage() {
             />
 
             {/* In-article consultation box */}
-            <div className="mt-12 rounded-3xl bg-[#FAFAF9] dark:bg-[#0D1322] border border-slate-200/80 dark:border-white/10 p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="mt-12 rounded-3xl bg-[#FAFAF9] dark:bg-[#11141B] border border-slate-200/80 dark:border-white/10 p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div>
                 <h3 className="text-lg font-display font-bold text-slate-950 dark:text-white mb-1">
                   {article.ctaText || 'Implementing this architecture?'}
@@ -186,7 +186,7 @@ export function BlogArticlePage() {
               <Link
                 key={post.slug}
                 to={`/blog/${post.slug}`}
-                className="group bg-white dark:bg-[#0D1322] rounded-2xl border border-slate-200/80 dark:border-white/10 p-6 hover:border-slate-300 transition-all flex flex-col"
+                className="group bg-white dark:bg-[#11141B] rounded-2xl border border-slate-200/80 dark:border-white/10 p-6 hover:border-slate-300 transition-all flex flex-col"
               >
                 <span className="text-xs font-semibold text-blue-600 dark:text-sky-400 mb-2">
                   {post.category} • {post.readTime}

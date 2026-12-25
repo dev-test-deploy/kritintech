@@ -282,47 +282,47 @@ export function ROICalculatorPage() {
 
           {/* Right: Live Financial Results & Email Download */}
           <div className="lg:col-span-5 space-y-6 sticky top-28">
-            <div className="bg-slate-900 text-white rounded-3xl p-8 shadow-2xl border border-slate-800 space-y-6">
+            <div className="bg-white dark:bg-[#11141B] text-[#111317] dark:text-white rounded-[4px] p-8 border-2 border-[#111317] dark:border-white space-y-6">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-blue-400 block mb-1">
-                  Estimated Net Annual Savings
+                <span className="font-mono text-xs uppercase tracking-[0.14em] text-blue-700 dark:text-sky-400 block mb-1">
+                  / Estimated Net Annual Savings
                 </span>
-                <div className="text-4xl md:text-5xl font-black text-white flex items-baseline gap-2">
+                <div className="text-4xl md:text-5xl font-display font-semibold text-[#111317] dark:text-white flex items-baseline gap-2 tabular-nums">
                   <span>${netAnnualSavings.toLocaleString()}</span>
-                  <span className="text-sm font-semibold text-green-400">/ year</span>
+                  <span className="text-sm font-medium text-emerald-700 dark:text-emerald-400">/ year</span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800">
-                <div className="bg-white/5 rounded-2xl p-4">
-                  <Clock className="w-5 h-5 text-blue-400 mb-1.5" />
-                  <div className="text-xl font-extrabold text-white">
+              <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-200 dark:border-white/10">
+                <div className="bg-[#F6F6F4] dark:bg-white/5 rounded-[4px] p-4 border border-slate-200 dark:border-white/10">
+                  <Clock className="w-4 h-4 text-blue-700 dark:text-sky-400 mb-1.5" />
+                  <div className="text-xl font-display font-semibold text-[#111317] dark:text-white tabular-nums">
                     {hoursSavedAnnually.toLocaleString()}
                   </div>
-                  <div className="text-xs text-slate-400">Hours Saved / Yr</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400">Hours / Yr</div>
                 </div>
-                <div className="bg-white/5 rounded-2xl p-4">
-                  <TrendingUp className="w-5 h-5 text-green-400 mb-1.5" />
-                  <div className="text-xl font-extrabold text-green-400">{roiPercentage}%</div>
-                  <div className="text-xs text-slate-400">1st-Year ROI</div>
+                <div className="bg-[#F6F6F4] dark:bg-white/5 rounded-[4px] p-4 border border-slate-200 dark:border-white/10">
+                  <TrendingUp className="w-4 h-4 text-emerald-700 dark:text-emerald-400 mb-1.5" />
+                  <div className="text-xl font-display font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">{roiPercentage}%</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400">1st-Yr ROI</div>
                 </div>
-                <div className="bg-white/5 rounded-2xl p-4">
-                  <DollarSign className="w-5 h-5 text-amber-400 mb-1.5" />
-                  <div className="text-xl font-extrabold text-white">{paybackMonths} mo</div>
-                  <div className="text-xs text-slate-400">Payback Period</div>
+                <div className="bg-[#F6F6F4] dark:bg-white/5 rounded-[4px] p-4 border border-slate-200 dark:border-white/10">
+                  <DollarSign className="w-4 h-4 text-slate-700 dark:text-slate-300 mb-1.5" />
+                  <div className="text-xl font-display font-semibold text-[#111317] dark:text-white tabular-nums">{paybackMonths} mo</div>
+                  <div className="text-xs text-slate-500 dark:text-slate-400">Payback</div>
                 </div>
               </div>
 
-              {/* Email & Download Report Form (Fixed!) */}
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-5 space-y-4">
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-blue-400" />
+              {/* Email & Download Report Form */}
+              <div className="bg-[#F6F6F4] dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-[4px] p-5 space-y-4">
+                <h3 className="text-base font-display font-semibold text-[#111317] dark:text-white flex items-center gap-2">
+                  <Mail className="w-4 h-4 text-blue-700 dark:text-sky-400" />
                   Download &amp; Email Custom ROI Report
                 </h3>
 
                 {reportDelivered ? (
                   <div className="space-y-3">
-                    <div className="flex items-center gap-2 text-xs text-green-400 font-semibold">
+                    <div className="flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-400 font-semibold">
                       <CheckCircle2 className="w-4 h-4 shrink-0" />
                       <span>Report downloaded &amp; logged for {reportEmail}!</span>
                     </div>
@@ -331,7 +331,7 @@ export function ROICalculatorPage() {
                       variant="outline"
                       size="sm"
                       onClick={() => downloadExecutiveReportFile(reportEmail)}
-                      className="w-full text-slate-900 bg-white hover:bg-slate-100 font-bold"
+                      className="w-full"
                     >
                       <Download className="w-4 h-4 mr-1.5" />
                       Download Report File Again
@@ -340,26 +340,32 @@ export function ROICalculatorPage() {
                 ) : (
                   <form onSubmit={handleRequestReport} className="space-y-3">
                     <Input
+                      id="roi-email"
+                      name="roiEmail"
                       type="email"
+                      autoComplete="email"
                       value={reportEmail}
                       onChange={(e) => setReportEmail(e.target.value)}
                       placeholder="Enter your work email *"
                       aria-label="Work email for ROI report"
                       required
-                      className="bg-slate-800 border-slate-700 text-white placeholder:text-slate-400"
+                      className="rounded-[4px] bg-white dark:bg-white/5 border-slate-300 dark:border-white/15 text-[#111317] dark:text-white placeholder:text-slate-400"
                     />
                     <Input
+                      id="roi-company"
+                      name="roiCompany"
                       type="text"
+                      autoComplete="organization"
                       value={companyName}
                       onChange={(e) => setCompanyName(e.target.value)}
                       placeholder="Company name (optional)"
                       aria-label="Company name"
-                      className="bg-slate-800 border-slate-700 text-white placeholder:text-slate-400"
+                      className="rounded-[4px] bg-white dark:bg-white/5 border-slate-300 dark:border-white/15 text-[#111317] dark:text-white placeholder:text-slate-400"
                     />
                     <Button
                       type="submit"
                       disabled={sendingReport}
-                      className="w-full bg-primary hover:bg-primary/90 text-white font-bold py-5 h-auto rounded-xl"
+                      className="w-full"
                     >
                       <Download className="w-4 h-4 mr-2" />
                       {sendingReport ? 'Generating Report...' : 'Download Full ROI Report'}
@@ -370,10 +376,10 @@ export function ROICalculatorPage() {
 
               <div className="pt-2 text-center">
                 <Link
-                  to="/project-analysis"
-                  className="inline-flex items-center text-sm font-bold text-blue-300 hover:text-white"
+                  to="/contact#book"
+                  className="inline-flex items-center text-sm font-medium text-[#111317] dark:text-white underline underline-offset-4 decoration-slate-400"
                 >
-                  Validate these numbers with a Principal Architect
+                  Validate these numbers with an engineer
                   <ArrowRight className="w-4 h-4 ml-1.5" />
                 </Link>
               </div>

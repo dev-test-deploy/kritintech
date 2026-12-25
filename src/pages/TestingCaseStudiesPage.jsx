@@ -8,7 +8,7 @@ import { caseStudiesData } from '@/data/caseStudiesData';
 
 export function TestingCaseStudiesPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-[#090E1A]">
+    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
       <SEO
         title="Testing & QA Engineering Benchmarks | Kritin Tech"
         description="Technical QA benchmarks across IoT device labs, OTT streaming, FinTech security compliance, and autonomous AI agent validation."
@@ -32,7 +32,7 @@ export function TestingCaseStudiesPage() {
             ].map((pillar) => {
               const IconComp = pillar.icon;
               return (
-                <div key={pillar.title} className="bg-white dark:bg-[#0D1322] rounded-2xl p-6 border border-slate-200/80 dark:border-white/10">
+                <div key={pillar.title} className="bg-white dark:bg-[#11141B] rounded-2xl p-6 border border-slate-200/80 dark:border-white/10">
                   <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-white/10 border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center mb-4">
                     <IconComp className="w-5 h-5" aria-hidden="true" />
                   </div>
@@ -48,7 +48,7 @@ export function TestingCaseStudiesPage() {
             {caseStudiesData.map((cs) => (
               <div
                 key={cs.slug}
-                className="bg-white dark:bg-[#0D1322] rounded-3xl p-8 md:p-10 border border-slate-200/80 dark:border-white/10 grid lg:grid-cols-12 gap-8 items-center"
+                className="bg-white dark:bg-[#11141B] rounded-3xl p-8 md:p-10 border border-slate-200/80 dark:border-white/10 grid lg:grid-cols-12 gap-8 items-center"
               >
                 <div className="lg:col-span-8">
                   <div className="flex flex-wrap items-center gap-3 mb-3 text-xs">

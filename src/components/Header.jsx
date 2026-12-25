@@ -178,7 +178,7 @@ export function Header() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.16 }}
-              className="absolute top-full left-0 w-[37rem] bg-white dark:bg-[#0D1322] border border-slate-200/80 dark:border-white/10 rounded-3xl shadow-elevated p-5 z-50 mt-0.5"
+              className="absolute top-full left-0 w-[37rem] bg-white dark:bg-[#0D1016] border border-slate-200 dark:border-white/15 rounded-[4px] shadow-soft p-5 z-50 mt-0.5"
               role="menu"
             >
               <div className="grid grid-cols-2 gap-6">
@@ -267,7 +267,7 @@ export function Header() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.16 }}
-              className="absolute top-full left-0 w-72 bg-white dark:bg-[#0D1322] border border-slate-200/80 dark:border-white/10 rounded-2xl shadow-elevated p-2 z-50 mt-0.5"
+              className="absolute top-full left-0 w-72 bg-white dark:bg-[#0D1016] border border-slate-200 dark:border-white/15 rounded-[4px] shadow-soft p-2 z-50 mt-0.5"
               role="menu"
             >
               {menu.items.map((item) => (
@@ -372,8 +372,8 @@ export function Header() {
       <header
         className={`fixed top-0 inset-x-0 border-b border-slate-200/70 dark:border-white/10 z-50 transition-colors ${
           mobileOpen
-            ? 'bg-white dark:bg-[#090E1A]'
-            : 'bg-white/90 dark:bg-[#090E1A]/90 backdrop-blur-md'
+            ? 'bg-white dark:bg-[#0A0C10]'
+            : 'bg-white/90 dark:bg-[#0A0C10]/90 backdrop-blur-md'
         }`}
         role="banner"
       >
@@ -400,9 +400,9 @@ export function Header() {
 
             <div className="hidden lg:flex items-center space-x-2.5 shrink-0">
               <ThemeToggle />
-              <Button asChild size="sm" className="min-h-[2.5rem] px-5 text-sm shadow-soft whitespace-nowrap">
-                <Link to="/contact#book" onClick={() => trackEvent('cta_click', 'Header', 'Book a Consultation')}>
-                  Book a Consultation
+              <Button asChild size="sm" className="min-h-[2.5rem] px-4 text-sm whitespace-nowrap">
+                <Link to="/contact#book" onClick={() => trackEvent('cta_click', 'Header', 'Speak with an engineer')}>
+                  Speak with an engineer
                   <ArrowRight className="w-3.5 h-3.5 ml-1.5" aria-hidden="true" />
                 </Link>
               </Button>
@@ -435,7 +435,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="lg:hidden fixed inset-x-0 top-16 md:top-[4.5rem] bottom-0 z-40 bg-white dark:bg-[#090E1A] border-t border-slate-100 dark:border-white/10 overflow-y-auto overscroll-contain shadow-2xl"
+            className="lg:hidden fixed inset-x-0 top-16 md:top-[4.5rem] bottom-0 z-40 bg-white dark:bg-[#0A0C10] border-t border-slate-100 dark:border-white/10 overflow-y-auto overscroll-contain shadow-2xl"
           >
             <nav className="container mx-auto flex flex-col px-6 py-4 pb-16" aria-label="Mobile Navigation">
               {renderMobileGroup('Services', 'mob-services', MEGA_MENUS.services.columns, MEGA_MENUS.services.footer)}
@@ -447,7 +447,7 @@ export function Header() {
               <div className="pt-6 flex flex-col gap-3">
                 <Button asChild size="lg" className="w-full">
                   <Link to="/contact#book" onClick={() => setMobileOpen(false)}>
-                    Book a Consultation
+                    Speak with an engineer
                     <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
                   </Link>
                 </Button>

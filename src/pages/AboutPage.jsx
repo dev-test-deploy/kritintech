@@ -56,7 +56,7 @@ export function AboutPage() {
   const seo = getSEOConfig('about');
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#090E1A]">
+    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
       <SEO {...seo} />
 
       <PageHero
@@ -104,7 +104,7 @@ export function AboutPage() {
       </section>
 
       {/* Principles */}
-      <section className="py-16 md:py-24 bg-white dark:bg-[#090E1A]">
+      <section className="py-16 md:py-24 bg-white dark:bg-[#0A0C10]">
         <div className="container mx-auto px-6">
           <SectionHeader
             eyebrow="Principles"
@@ -116,7 +116,7 @@ export function AboutPage() {
               return (
                 <div
                   key={val.title}
-                  className="bg-[#FAFAF9] dark:bg-[#0D1322] p-7 rounded-2xl border border-slate-200/80 dark:border-white/10"
+                  className="bg-[#FAFAF9] dark:bg-[#11141B] p-7 rounded-2xl border border-slate-200/80 dark:border-white/10"
                 >
                   <div className="w-11 h-11 rounded-2xl bg-white dark:bg-white/10 border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center mb-5">
                     <IconComp className="w-5 h-5" aria-hidden="true" />
@@ -147,7 +147,7 @@ export function AboutPage() {
             {PRACTICE_LEADS.map((lead) => (
               <div
                 key={lead.title}
-                className="bg-white dark:bg-[#0D1322] rounded-3xl border border-slate-200/80 dark:border-white/10 p-8"
+                className="bg-white dark:bg-[#11141B] rounded-3xl border border-slate-200/80 dark:border-white/10 p-8"
               >
                 <div className="w-12 h-12 rounded-2xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 font-mono text-sm font-bold flex items-center justify-center mb-5">
                   {lead.monogram}
@@ -166,7 +166,7 @@ export function AboutPage() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="flex items-start gap-4 bg-white dark:bg-[#0D1322] rounded-2xl border border-slate-200/80 dark:border-white/10 p-6">
+            <div className="flex items-start gap-4 bg-white dark:bg-[#11141B] rounded-2xl border border-slate-200/80 dark:border-white/10 p-6">
               <Lock className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
               <div>
                 <h3 className="text-base font-display font-bold text-slate-950 dark:text-white mb-1">
@@ -177,7 +177,7 @@ export function AboutPage() {
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-4 bg-white dark:bg-[#0D1322] rounded-2xl border border-slate-200/80 dark:border-white/10 p-6">
+            <div className="flex items-start gap-4 bg-white dark:bg-[#11141B] rounded-2xl border border-slate-200/80 dark:border-white/10 p-6">
               <FileCheck2 className="w-5 h-5 text-blue-600 dark:text-sky-400 shrink-0 mt-0.5" aria-hidden="true" />
               <div>
                 <h3 className="text-base font-display font-bold text-slate-950 dark:text-white mb-1">

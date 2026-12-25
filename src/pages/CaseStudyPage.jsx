@@ -27,7 +27,7 @@ export function CaseStudyPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#090E1A]">
+    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
       <SEO
         title={`${study.title} | ${study.industry} Case Study | Kritin Tech`}
         description={`${study.client}: ${study.results}`}
@@ -47,7 +47,7 @@ export function CaseStudyPage() {
         <div className="container mx-auto px-6 max-w-5xl">
           <div className="grid lg:grid-cols-12 gap-10">
             <div className="lg:col-span-8 space-y-6">
-              <div className="bg-white dark:bg-[#0D1322] p-8 rounded-3xl border border-slate-200/80 dark:border-white/10">
+              <div className="bg-white dark:bg-[#11141B] p-8 rounded-3xl border border-slate-200/80 dark:border-white/10">
                 <p className="font-mono text-xs text-slate-400 mb-2">01 • CHALLENGE</p>
                 <h2 className="text-2xl font-display font-bold text-slate-950 dark:text-white mb-4">
                   The problem to solve
@@ -57,7 +57,7 @@ export function CaseStudyPage() {
                 </p>
               </div>
 
-              <div className="bg-white dark:bg-[#0D1322] p-8 rounded-3xl border border-slate-200/80 dark:border-white/10">
+              <div className="bg-white dark:bg-[#11141B] p-8 rounded-3xl border border-slate-200/80 dark:border-white/10">
                 <p className="font-mono text-xs text-slate-400 mb-2">02 • APPROACH</p>
                 <h2 className="text-2xl font-display font-bold text-slate-950 dark:text-white mb-4">
                   What we engineered
@@ -85,7 +85,7 @@ export function CaseStudyPage() {
                 )}
               </div>
 
-              <div className="bg-white dark:bg-[#0D1322] p-8 rounded-3xl border border-slate-200/80 dark:border-white/10">
+              <div className="bg-white dark:bg-[#11141B] p-8 rounded-3xl border border-slate-200/80 dark:border-white/10">
                 <p className="font-mono text-xs text-emerald-600 dark:text-emerald-400 mb-2">03 • OUTCOME</p>
                 <h2 className="text-2xl font-display font-bold text-slate-950 dark:text-white mb-4">
                   Measured production results
@@ -99,15 +99,15 @@ export function CaseStudyPage() {
               </div>
 
               {study.testimonial && (
-                <blockquote className="bg-[#090E1A] text-white p-8 md:p-10 rounded-3xl border border-white/10">
-                  <p className="text-lg sm:text-xl text-slate-100 leading-relaxed mb-6">
+                <blockquote className="bg-[#F6F6F4] dark:bg-[#11141B] text-[#111317] dark:text-white p-8 md:p-10 rounded-[4px] border-l-2 border-[#111317] dark:border-white border-y border-r border-y-slate-200 border-r-slate-200 dark:border-y-white/10 dark:border-r-white/10">
+                  <p className="text-lg sm:text-xl text-[#111317] dark:text-slate-100 leading-relaxed mb-6">
                     “{study.testimonial.quote}”
                   </p>
                   <footer className="flex items-center gap-3 text-sm">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                    <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" aria-hidden="true" />
                     <div>
-                      <div className="font-semibold text-white">{study.testimonial.author}</div>
-                      <div className="text-xs text-slate-400">{study.testimonial.title}</div>
+                      <div className="font-semibold text-[#111317] dark:text-white">{study.testimonial.author}</div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400">{study.testimonial.title}</div>
                     </div>
                   </footer>
                 </blockquote>
@@ -115,7 +115,7 @@ export function CaseStudyPage() {
             </div>
 
             <aside className="lg:col-span-4 space-y-6">
-              <div className="bg-white dark:bg-[#0D1322] p-7 rounded-3xl border border-slate-200/80 dark:border-white/10 sticky top-28 space-y-5">
+              <div className="bg-white dark:bg-[#11141B] p-7 rounded-3xl border border-slate-200/80 dark:border-white/10 sticky top-28 space-y-5">
                 <h3 className="text-lg font-display font-bold text-slate-950 dark:text-white mb-0">
                   Facing a similar challenge?
                 </h3>
@@ -135,7 +135,7 @@ export function CaseStudyPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-white dark:bg-[#090E1A]">
+      <section className="py-16 bg-white dark:bg-[#0A0C10]">
         <div className="container mx-auto px-6 max-w-5xl">
           <h2 className="text-2xl font-display font-bold text-slate-950 dark:text-white mb-6">
             More client case studies
@@ -145,7 +145,7 @@ export function CaseStudyPage() {
               <Link
                 key={item.slug}
                 to={`/case-studies/${item.slug}`}
-                className="group p-7 rounded-2xl bg-[#FAFAF9] dark:bg-[#0D1322] border border-slate-200/80 dark:border-white/10 hover:border-slate-300 transition-all"
+                className="group p-7 rounded-2xl bg-[#FAFAF9] dark:bg-[#11141B] border border-slate-200/80 dark:border-white/10 hover:border-slate-300 transition-all"
               >
                 <span className="text-xs font-semibold text-blue-600 dark:text-sky-400">
                   {item.industry}

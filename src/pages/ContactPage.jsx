@@ -157,7 +157,7 @@ export function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#090E1A]">
+    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
       <SEO {...seo} />
 
       <PageHero
@@ -170,7 +170,7 @@ export function ContactPage() {
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             {/* Left: Streamlined 3-Field Form */}
-            <div className="lg:col-span-7 bg-white dark:bg-[#0D1322] rounded-3xl border border-slate-200/80 dark:border-white/10 p-7 sm:p-10 shadow-soft">
+            <div className="lg:col-span-7 bg-white dark:bg-[#0A0C10] rounded-[4px] border border-slate-200 dark:border-white/10 p-7 sm:p-10">
               <div className="mb-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 mb-2">
                   Option 01 • Fast Brief
@@ -353,39 +353,39 @@ export function ContactPage() {
 
             {/* Right: 30-Min Call Scheduler (#book) + Direct Info */}
             <div id="book" className="lg:col-span-5 space-y-6 scroll-mt-28">
-              <div className="bg-[#090E1A] text-white rounded-3xl border border-white/10 p-7 sm:p-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-300 mb-2 flex items-center gap-2">
+              <div className="bg-[#F6F6F4] dark:bg-[#11141B] text-[#111317] dark:text-white rounded-[4px] border border-slate-300 dark:border-white/15 p-7 sm:p-8">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-2">
                   <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
-                  Option 02 • 30-Min Call
+                  Option 02 · 30-Min Call
                 </p>
-                <h2 className="text-2xl font-display font-bold text-white mb-2">
+                <h2 className="text-2xl font-display font-semibold text-[#111317] dark:text-white mb-2">
                   Book a 30-min architecture call
                 </h2>
-                <p className="text-sm text-slate-400 mb-6">
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
                   Pick a preferred window and we’ll send a calendar invite directly from a principal architect.
                 </p>
 
                 {bookingUrl ? (
                   <div className="space-y-4">
-                    <Button asChild size="lg" className="w-full bg-white text-slate-950 hover:bg-slate-100">
+                    <Button asChild size="lg" className="w-full">
                       <a href={bookingUrl} target="_blank" rel="noopener noreferrer">
                         Open Live Calendar <ArrowRight className="w-4 h-4 ml-2" />
                       </a>
                     </Button>
                   </div>
                 ) : bookedRef ? (
-                  <div className="rounded-2xl bg-emerald-500/10 border border-emerald-400/30 p-5 space-y-2">
-                    <div className="flex items-center gap-2 text-emerald-300 font-semibold text-sm">
+                  <div className="rounded-[4px] bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-400/30 p-5 space-y-2">
+                    <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-semibold text-sm">
                       <CheckCircle2 className="w-4 h-4" />
                       Call slot requested ({bookedRef})
                     </div>
-                    <p className="text-xs text-slate-300">
+                    <p className="text-xs text-slate-700 dark:text-slate-300">
                       We’ll email your calendar invite for {selectedDay} around {selectedSlot} shortly.
                     </p>
                     <button
                       type="button"
                       onClick={() => setBookedRef(null)}
-                      className="text-xs font-semibold text-sky-300 hover:underline pt-1"
+                      className="text-xs font-semibold text-blue-700 dark:text-sky-300 hover:underline pt-1"
                     >
                       Pick another slot
                     </button>
@@ -393,7 +393,7 @@ export function ContactPage() {
                 ) : (
                   <form onSubmit={handleBookCall} className="space-y-4">
                     <div>
-                      <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                      <span className="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                         Window
                       </span>
                       <div className="flex flex-wrap gap-2">
@@ -402,10 +402,10 @@ export function ContactPage() {
                             key={d}
                             type="button"
                             onClick={() => setSelectedDay(d)}
-                            className={`px-3.5 py-2 rounded-full text-xs font-semibold min-h-[36px] transition-colors ${
+                            className={`px-3.5 py-2 rounded-[4px] text-xs font-medium min-h-[36px] transition-colors border ${
                               selectedDay === d
-                                ? 'bg-white text-slate-950'
-                                : 'bg-white/5 text-slate-300 border border-white/15 hover:bg-white/10'
+                                ? 'bg-[#111317] text-white border-[#111317] dark:bg-white dark:text-[#0A0C10] dark:border-white'
+                                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 dark:bg-white/5 dark:text-slate-300 dark:border-white/15 dark:hover:bg-white/10'
                             }`}
                           >
                             {d}
@@ -415,7 +415,7 @@ export function ContactPage() {
                     </div>
 
                     <div>
-                      <span className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                      <span className="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
                         Preferred Time (PT)
                       </span>
                       <div className="flex flex-wrap gap-2">
@@ -424,10 +424,10 @@ export function ContactPage() {
                             key={s}
                             type="button"
                             onClick={() => setSelectedSlot(s)}
-                            className={`px-3 py-1.5 rounded-full text-xs font-medium min-h-[36px] transition-colors ${
+                            className={`px-3 py-1.5 rounded-[4px] text-xs font-medium min-h-[36px] transition-colors border ${
                               selectedSlot === s
-                                ? 'bg-blue-600 text-white'
-                                : 'bg-white/5 text-slate-300 border border-white/10 hover:bg-white/10'
+                                ? 'bg-blue-600 text-white border-blue-600'
+                                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 dark:bg-white/5 dark:text-slate-300 dark:border-white/15 dark:hover:bg-white/10'
                             }`}
                           >
                             {s}
@@ -438,41 +438,43 @@ export function ContactPage() {
 
                     <div className="grid sm:grid-cols-2 gap-3 pt-1">
                       <Input
+                        id="call-name"
+                        name="callName"
+                        autoComplete="name"
                         value={callName}
                         onChange={(e) => setCallName(e.target.value)}
                         placeholder="Your name"
                         aria-label="Your name for call"
                         required
-                        className="h-10 bg-white/5 border-white/15 text-white placeholder:text-slate-400"
+                        className="h-10 rounded-[4px] bg-white dark:bg-white/5 border-slate-300 dark:border-white/15 text-[#111317] dark:text-white placeholder:text-slate-400"
                       />
                       <Input
+                        id="call-email"
+                        name="callEmail"
                         type="email"
+                        autoComplete="email"
                         value={callEmail}
                         onChange={(e) => setCallEmail(e.target.value)}
                         placeholder="Work email"
                         aria-label="Work email for call"
                         required
-                        className="h-10 bg-white/5 border-white/15 text-white placeholder:text-slate-400"
+                        className="h-10 rounded-[4px] bg-white dark:bg-white/5 border-slate-300 dark:border-white/15 text-[#111317] dark:text-white placeholder:text-slate-400"
                       />
                     </div>
 
-                    <Button
-                      type="submit"
-                      disabled={bookingBusy}
-                      className="w-full bg-white text-slate-950 hover:bg-slate-100"
-                    >
+                    <Button type="submit" disabled={bookingBusy} className="w-full">
                       {bookingBusy ? (
                         <Loader2 className="w-4 h-4 mr-2 animate-spin" />
                       ) : (
                         <Calendar className="w-4 h-4 mr-2" />
                       )}
-                      Request {selectedDay} • {selectedSlot}
+                      Request {selectedDay} · {selectedSlot}
                     </Button>
                   </form>
                 )}
               </div>
 
-              <div className="bg-white dark:bg-[#0D1322] rounded-3xl border border-slate-200/80 dark:border-white/10 p-7 space-y-4">
+              <div className="bg-white dark:bg-[#0A0C10] rounded-[4px] border border-slate-200 dark:border-white/10 p-7 space-y-4">
                 <a
                   href="mailto:sales@kritintech.com"
                   className="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-sky-400 min-h-[40px]"

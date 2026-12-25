@@ -83,7 +83,7 @@ export function ServicePage() {
       : null;
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#090E1A] pb-20 lg:pb-0">
+    <div className="min-h-screen bg-white dark:bg-[#0A0C10] pb-20 lg:pb-0">
       <SEO
         title={`${service.title} Services | Kritin Tech`}
         description={`${service.description} Discover how Kritin Tech’s ${service.title} and ${service.inHouseProduct.name} accelerate enterprise delivery.`}
@@ -117,7 +117,7 @@ export function ServicePage() {
           <div className="grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-8 space-y-10">
               {/* 2. The Problem & Reference Architecture */}
-              <section className="bg-white dark:bg-[#0D1322] p-7 sm:p-10 rounded-3xl border border-slate-200/80 dark:border-white/10">
+              <section className="bg-white dark:bg-[#11141B] p-7 sm:p-10 rounded-[4px] border border-slate-200 dark:border-white/10">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 mb-2">
                   The Challenge &amp; Architecture
                 </p>
@@ -131,7 +131,7 @@ export function ServicePage() {
               </section>
 
               {/* 3. What You Deliver */}
-              <section className="bg-white dark:bg-[#0D1322] p-7 sm:p-10 rounded-3xl border border-slate-200/80 dark:border-white/10">
+              <section className="bg-white dark:bg-[#11141B] p-7 sm:p-10 rounded-[4px] border border-slate-200 dark:border-white/10">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 mb-2">
                   Deliverables
                 </p>
@@ -154,7 +154,7 @@ export function ServicePage() {
               </section>
 
               {/* 4. Engagement Timeline */}
-              <section className="bg-white dark:bg-[#0D1322] p-7 sm:p-10 rounded-3xl border border-slate-200/80 dark:border-white/10">
+              <section className="bg-white dark:bg-[#11141B] p-7 sm:p-10 rounded-[4px] border border-slate-200 dark:border-white/10">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 mb-2">
                   How We Deliver
                 </p>
@@ -185,7 +185,7 @@ export function ServicePage() {
 
               {/* 5. Proof: Matched Case Study */}
               {proofCase && (
-                <section className="bg-white dark:bg-[#0D1322] p-7 sm:p-10 rounded-3xl border border-slate-200/80 dark:border-white/10">
+                <section className="bg-white dark:bg-[#11141B] p-7 sm:p-10 rounded-[4px] border border-slate-200 dark:border-white/10">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 mb-2">
                     Representative Proof
                   </p>
@@ -227,7 +227,7 @@ export function ServicePage() {
 
               {/* 6. FAQs */}
               {Array.isArray(service.faqs) && service.faqs.length > 0 && (
-                <section className="bg-white dark:bg-[#0D1322] p-7 sm:p-10 rounded-3xl border border-slate-200/80 dark:border-white/10">
+                <section className="bg-white dark:bg-[#11141B] p-7 sm:p-10 rounded-[4px] border border-slate-200 dark:border-white/10">
                   <h2 className="text-2xl md:text-3xl font-display font-bold mb-6 text-slate-950 dark:text-white">
                     Frequently Asked Questions
                   </h2>
@@ -253,44 +253,39 @@ export function ServicePage() {
               )}
             </div>
 
-            {/* Sticky Sidebar: Proprietary Accelerator */}
+            {/* Sticky Sidebar: Proprietary Accelerator (Theme-Reactive) */}
             <aside className="lg:col-span-4">
-              <div className="bg-[#090E1A] text-white p-8 rounded-3xl border border-white/10 sticky top-28">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 text-sky-300 border border-white/15 rounded-full text-xs font-semibold tracking-wider uppercase mb-6">
+              <div className="bg-white dark:bg-[#11141B] text-[#111317] dark:text-white p-8 rounded-[4px] border border-slate-300 dark:border-white/15 sticky top-28">
+                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-blue-700 dark:text-sky-300 mb-5">
                   <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                   Included Accelerator
                 </div>
-                <h3 className="text-2xl font-display font-bold mb-3 text-white">
+                <h3 className="text-2xl font-display font-semibold mb-3 text-[#111317] dark:text-white">
                   {service.inHouseProduct.name}
                 </h3>
-                <p className="text-slate-400 mb-6 text-sm leading-relaxed">
+                <p className="text-slate-600 dark:text-slate-400 mb-6 text-sm leading-relaxed">
                   {service.inHouseProduct.description}
                 </p>
-                <ul className="space-y-3 mb-8">
+                <ul className="space-y-3 mb-8 border-t border-slate-200 dark:border-white/10 pt-5">
                   {service.inHouseProduct.features.map((feat) => (
-                    <li key={feat} className="flex items-start text-sm text-slate-200">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 mr-2.5 shrink-0" />
+                    <li key={feat} className="flex items-start text-sm text-slate-700 dark:text-slate-200">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 mt-2 mr-2.5 shrink-0" />
                       {feat}
                     </li>
                   ))}
                 </ul>
 
                 <div className="space-y-3">
-                  <Button asChild size="lg" className="w-full bg-white text-slate-950 hover:bg-slate-100 border-0">
+                  <Button asChild size="lg" className="w-full">
                     <Link to="/contact#book">
-                      Book a Consultation
+                      Scope this engagement
                       <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
                     </Link>
                   </Button>
                   {service.inHouseProduct.slug && (
-                    <Button
-                      asChild
-                      variant="outline"
-                      size="lg"
-                      className="w-full bg-transparent text-white border-white/20 hover:bg-white/10 hover:text-white dark:bg-transparent dark:text-white dark:border-white/20"
-                    >
+                    <Button asChild variant="outline" size="lg" className="w-full">
                       <Link to={`/products/${service.inHouseProduct.slug}`}>
-                        Explore {service.inHouseProduct.name}
+                        Inspect {service.inHouseProduct.name}
                       </Link>
                     </Button>
                   )}
@@ -302,7 +297,7 @@ export function ServicePage() {
       </div>
 
       {/* Related Services */}
-      <section className="py-16 md:py-20 bg-white dark:bg-[#090E1A]">
+      <section className="py-16 md:py-20 bg-white dark:bg-[#0A0C10]">
         <div className="container mx-auto px-6">
           <h2 className="text-2xl md:text-3xl font-display font-bold mb-8 text-slate-950 dark:text-white">
             Related services
@@ -312,7 +307,7 @@ export function ServicePage() {
               <Link
                 key={rel.slug}
                 to={`/services/${rel.slug}`}
-                className="group p-6 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#0D1322] hover:bg-white dark:hover:bg-white/5 hover:border-slate-300 transition-all"
+                className="group p-6 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#11141B] hover:bg-white dark:hover:bg-white/5 hover:border-slate-300 transition-all"
               >
                 <h3 className="font-display font-bold text-slate-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-sky-400 text-lg mb-2">
                   {rel.title}
@@ -332,7 +327,7 @@ export function ServicePage() {
       <CTABand />
 
       {/* Sticky Mobile Consultation Bar */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#090E1A]/95 backdrop-blur-md border-t border-slate-200 dark:border-white/10 px-4 py-3">
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#0A0C10]/95 backdrop-blur-md border-t border-slate-200 dark:border-white/10 px-4 py-3">
         <Button asChild className="w-full min-h-[44px]">
           <Link to="/contact#book">
             Book a Consultation

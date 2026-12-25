@@ -84,23 +84,23 @@ export function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.18 }}
-            className="absolute bottom-16 right-0 w-[calc(100vw-2.5rem)] max-w-sm bg-white dark:bg-[#0D1322] rounded-2xl shadow-elevated border border-slate-200 dark:border-white/15 overflow-hidden mb-3"
+            className="absolute bottom-16 right-0 w-[calc(100vw-2.5rem)] max-w-sm bg-white dark:bg-[#11141B] rounded-[4px] shadow-soft border border-slate-300 dark:border-white/15 overflow-hidden mb-3"
             role="dialog"
             aria-label="Talk to a Kritin Tech Architect"
           >
-            <div className="bg-[#090E1A] p-4 flex justify-between items-start text-white">
+            <div className="bg-[#F6F6F4] dark:bg-[#0A0C10] p-4 flex justify-between items-start text-[#111317] dark:text-white border-b border-slate-200 dark:border-white/10">
               <div>
-                <h2 className="font-display font-bold text-base text-white mb-0.5">
-                  Talk to an Architect
+                <h2 className="font-display font-semibold text-base text-[#111317] dark:text-white mb-0.5">
+                  Speak with an engineer
                 </h2>
-                <p className="text-xs text-slate-400">
-                  Direct to our engineering leads — no bots. Reply within 1 business day.
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Direct to our architecture leads — reply within 1 business day.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="text-slate-400 hover:text-white transition-colors p-1.5 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full"
+                className="text-slate-500 hover:text-[#111317] dark:text-slate-400 dark:hover:text-white transition-colors p-1.5 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-[4px]"
                 aria-label="Close architect inquiry panel"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
@@ -194,7 +194,7 @@ export function ChatWidget() {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="h-12 px-4 sm:h-12 bg-slate-950 dark:bg-white text-white dark:text-slate-950 rounded-full flex items-center gap-2 shadow-elevated ring-1 ring-white/15 hover:bg-slate-800 dark:hover:bg-slate-200 transition-all text-sm font-semibold"
+        className="h-11 px-4 bg-[#111317] dark:bg-[#F3F4F6] text-white dark:text-[#0A0C10] rounded-[4px] flex items-center gap-2 border border-transparent hover:bg-[#262B35] dark:hover:bg-white transition-colors text-xs sm:text-sm font-medium"
         aria-label={isOpen ? 'Close architect inquiry panel' : 'Talk to an architect'}
       >
         {isOpen ? (

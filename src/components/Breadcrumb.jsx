@@ -90,7 +90,7 @@ export function Breadcrumb() {
       </Helmet>
       <nav
         aria-label="Breadcrumb"
-        className="bg-slate-50 dark:bg-[#0D1322] py-3 px-6 border-b border-slate-200/80 dark:border-white/10 mt-16 md:mt-[4.5rem]"
+        className="bg-slate-50 dark:bg-[#11141B] py-3 px-6 border-b border-slate-200/80 dark:border-white/10 mt-16 md:mt-[4.5rem]"
       >
         <div className="container mx-auto">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-slate-500">

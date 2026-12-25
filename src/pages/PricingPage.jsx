@@ -89,7 +89,7 @@ export function PricingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#090E1A]">
+    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
       <SEO
         title="Transparent QA Services & AI Engineering Pricing | Kritin Tech"
         description="Flexible Quality Engineering engagement models and AI assurance pricing. Compare Project-Based Audits, Dedicated Pods, and Enterprise Managed CoE."
@@ -119,31 +119,31 @@ export function PricingPage() {
             {ENGAGEMENT_TIERS.map((tier) => (
               <div
                 key={tier.name}
-                className={`rounded-3xl p-8 md:p-9 border flex flex-col ${
+                className={`rounded-[4px] p-8 md:p-9 border flex flex-col bg-white dark:bg-[#0A0C10] ${
                   tier.recommended
-                    ? 'bg-[#090E1A] text-white border-white/15 shadow-elevated'
-                    : 'bg-white dark:bg-[#0D1322] border-slate-200/80 dark:border-white/10'
+                    ? 'border-2 border-[#111317] dark:border-white'
+                    : 'border-slate-200 dark:border-white/10'
                 }`}
               >
                 <div className="mb-6">
                   {tier.recommended && (
-                    <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-sky-300 mb-2">
+                    <span className="inline-block font-mono text-[11px] uppercase tracking-[0.14em] text-blue-700 dark:text-sky-400 mb-2">
                       Most Common Model
                     </span>
                   )}
-                  <h2 className={`text-2xl font-display font-bold mb-2 ${tier.recommended ? 'text-white' : 'text-slate-950 dark:text-white'}`}>
+                  <h2 className="text-2xl font-display font-semibold mb-2 text-[#111317] dark:text-white">
                     {tier.name}
                   </h2>
-                  <p className={`text-sm leading-relaxed ${tier.recommended ? 'text-slate-400' : 'text-slate-600 dark:text-slate-400'}`}>
+                  <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                     {tier.description}
                   </p>
                 </div>
 
-                <div className={`mb-7 pb-6 border-b ${tier.recommended ? 'border-white/10' : 'border-slate-100 dark:border-white/10'}`}>
-                  <span className={`text-4xl font-display font-extrabold ${tier.recommended ? 'text-white' : 'text-slate-950 dark:text-white'}`}>
+                <div className="mb-7 pb-6 border-b border-slate-200 dark:border-white/10">
+                  <span className="text-4xl font-display font-semibold text-[#111317] dark:text-white tabular-nums">
                     {tier.price}
                   </span>
-                  <span className={`text-sm ml-2 ${tier.recommended ? 'text-slate-400' : 'text-slate-500'}`}>
+                  <span className="text-sm ml-2 text-slate-500 dark:text-slate-400">
                     {tier.unit}
                   </span>
                 </div>
@@ -152,11 +152,9 @@ export function PricingPage() {
                   {tier.features.map((feat) => (
                     <li
                       key={feat}
-                      className={`flex items-start gap-2.5 text-sm ${
-                        tier.recommended ? 'text-slate-200' : 'text-slate-700 dark:text-slate-300'
-                      }`}
+                      className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" aria-hidden="true" />
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -165,7 +163,8 @@ export function PricingPage() {
                 <Button
                   asChild
                   size="lg"
-                  className={tier.recommended ? 'w-full bg-white text-slate-950 hover:bg-slate-100 border-0' : 'w-full'}
+                  variant={tier.recommended ? 'default' : 'outline'}
+                  className="w-full"
                 >
                   <Link to={tier.link}>
                     {tier.cta} <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
@@ -175,7 +174,7 @@ export function PricingPage() {
             ))}
           </div>
 
-          <div className="max-w-6xl mx-auto mt-10 bg-white dark:bg-[#0D1322] border border-slate-200/80 dark:border-white/10 rounded-3xl p-7 md:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="max-w-6xl mx-auto mt-10 bg-white dark:bg-[#11141B] border border-slate-200/80 dark:border-white/10 rounded-3xl p-7 md:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="flex items-start gap-4">
               <div className="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white flex items-center justify-center shrink-0">
                 <Calculator className="w-5 h-5" aria-hidden="true" />
@@ -196,7 +195,7 @@ export function PricingPage() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-white dark:bg-[#090E1A]">
+      <section className="py-16 md:py-24 bg-white dark:bg-[#0A0C10]">
         <div className="container mx-auto px-6 max-w-4xl">
           <h2 className="text-2xl md:text-3xl font-display font-bold text-slate-950 dark:text-white mb-8 text-center">
             Pricing &amp; engagement FAQs

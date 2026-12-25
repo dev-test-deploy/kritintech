@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SEO, getSEOConfig } from '@/components/SEO';
+import { PageHero } from '@/components/site/PageHero';
+import { CTABand } from '@/components/site/CTABand';
 import { servicesData } from '@/data/servicesData';
 
 const AI_PRACTICE_SLUGS = [
@@ -75,7 +77,7 @@ export function ServicesHubPage() {
             <Link
               key={service.slug}
               to={`/services/${service.slug}`}
-              className="group bg-white dark:bg-[#090E1A] rounded-2xl border border-slate-200/80 dark:border-white/10 p-8 hover:border-slate-300 dark:hover:border-white/25 hover:shadow-elevated transition-all duration-300 flex flex-col h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+              className="group bg-white dark:bg-[#0A0C10] rounded-2xl border border-slate-200/80 dark:border-white/10 p-8 hover:border-slate-300 dark:hover:border-white/25 hover:shadow-elevated transition-all duration-300 flex flex-col h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
             >
               <div
                 className="w-11 h-11 rounded-2xl bg-slate-50 border border-slate-200/80 text-slate-900 flex items-center justify-center mb-6 group-hover:bg-slate-950 group-hover:text-white group-hover:border-slate-950 transition-colors duration-300"
@@ -117,66 +119,27 @@ export function ServicesHubPage() {
   );
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#090E1A]">
+    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
       <SEO {...seo} />
 
-      {/* Calm Luminous Hero */}
-      <section className="relative pt-16 pb-14 md:pt-20 md:pb-16 hero-canvas-light overflow-hidden border-b border-slate-200/70 dark:border-white/10">
-        <div
-          className="absolute inset-0 hero-grid-hairline pointer-events-none"
-          aria-hidden="true"
-        />
-        <div className="container relative z-10 mx-auto px-6 text-center max-w-4xl">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/90 px-4 py-1.5 text-xs font-medium text-slate-600 shadow-soft mb-7"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-blue-600" aria-hidden="true" />
-            <span>AI Engineering &amp; Enterprise Quality Assurance</span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.05 }}
-            className="hero-display font-display font-extrabold text-slate-950 dark:text-white mb-6"
-          >
-            Services built for production AI and zero-defect software
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.12 }}
-            className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed"
-          >
-            From AI Assurance, Harness &amp; Context Engineering, and Ontology Creation to full-stack test automation and living-room OTT device labs.
-          </motion.p>
-
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-3.5">
-            <Button
-              asChild
-              size="lg"
-              className="w-full sm:w-auto bg-slate-950 text-white hover:bg-slate-800 rounded-full px-7 py-3.5 min-h-[3.125rem] h-auto text-sm sm:text-base font-semibold shadow-soft"
-            >
-              <Link to="/project-analysis">
-                Book a Consultation
+      <PageHero
+        eyebrow="SERVICE PRACTICES"
+        title="Services built for production AI and zero-defect software"
+        description="From AI Assurance, Harness & Context Engineering, and Ontology Creation to full-stack test automation and living-room OTT device labs."
+        actions={
+          <>
+            <Button asChild size="lg">
+              <Link to="/contact#book">
+                Speak with an engineer
                 <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
               </Link>
             </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="w-full sm:w-auto bg-white text-slate-900 border-slate-200 hover:border-slate-300 hover:bg-slate-50 rounded-full px-7 py-3.5 min-h-[3.125rem] h-auto text-sm sm:text-base font-semibold"
-            >
-              <Link to="/services-and-engagement-pricing">View Pricing Matrix</Link>
+            <Button asChild size="lg" variant="outline">
+              <Link to="/services-and-engagement-pricing">Inspect rate card</Link>
             </Button>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+      />
 
       {/* Filter Tabs + Grouped Services Catalog */}
       <section className="py-16 md:py-24 bg-alabaster border-b border-slate-200/70 dark:border-white/10">
@@ -192,10 +155,10 @@ export function ServicesHubPage() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`rounded-full px-5 py-2.5 text-sm font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 ${
+                  className={`rounded-[4px] px-4 py-2.5 text-sm font-medium transition-colors border min-h-[40px] ${
                     isSelected
-                      ? 'bg-slate-950 text-white shadow-soft'
-                      : 'bg-white text-slate-600 border border-slate-200/80 hover:border-slate-300 hover:text-slate-950'
+                      ? 'bg-[#111317] text-white border-[#111317] dark:bg-white dark:text-[#0A0C10] dark:border-white'
+                      : 'bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-white/15 hover:text-[#111317] dark:hover:text-white'
                   }`}
                 >
                   {tab.label}
@@ -223,7 +186,7 @@ export function ServicesHubPage() {
       </section>
 
       {/* Related Solutions */}
-      <section className="py-20 bg-white dark:bg-[#090E1A]">
+      <section className="py-20 bg-white dark:bg-[#0A0C10]">
         <div className="container mx-auto px-6">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 mb-2">
@@ -257,38 +220,12 @@ export function ServicesHubPage() {
         </div>
       </section>
 
-      {/* Inset Obsidian Closing Consultation CTA */}
-      <section className="pb-20 md:pb-24 bg-white dark:bg-[#090E1A]">
-        <div className="container mx-auto px-6">
-          <div className="rounded-[2rem] bg-obsidian text-white px-8 py-14 md:px-16 md:py-20 text-center relative overflow-hidden border border-white/10">
-            <div
-              className="absolute -top-24 left-1/2 -translate-x-1/2 w-[36rem] h-[18rem] rounded-full bg-blue-600/15 blur-[120px] pointer-events-none"
-              aria-hidden="true"
-            />
-            <div className="relative z-10 max-w-2xl mx-auto">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-300 mb-4">
-                Get Started
-              </p>
-              <h2 className="section-heading font-display font-bold text-white mb-5">
-                Ready to streamline your AI &amp; Quality Engineering?
-              </h2>
-              <p className="text-base sm:text-lg text-slate-400 mb-10 leading-relaxed">
-                Speak with a Kritin Tech Principal Architect to benchmark your current coverage and build a practical automation and assurance roadmap.
-              </p>
-              <Button
-                asChild
-                size="lg"
-                className="bg-white text-slate-950 hover:bg-slate-100 border-0 font-semibold px-7 py-3.5 min-h-[3.125rem] h-auto rounded-full text-sm sm:text-base"
-              >
-                <Link to="/contact">
-                  Request a Consultation
-                  <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <CTABand
+        title="Need help scoping your AI & Quality Engineering roadmap?"
+        description="Speak directly with a principal architect to benchmark coverage and identify the fastest wins."
+        primaryLabel="Speak with an engineer"
+        primaryTo="/contact#book"
+      />
     </div>
   );
 }

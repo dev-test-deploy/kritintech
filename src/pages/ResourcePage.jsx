@@ -234,9 +234,9 @@ export function ResourcePage() {
                       {matchedLevel.name}
                     </h2>
                   </div>
-                  <div className="bg-[#090E1A] text-white px-6 py-4 rounded-2xl text-center">
-                    <div className="text-3xl font-black text-blue-400">{totalScore} / 25</div>
-                    <div className="text-xs text-slate-300">Maturity Index</div>
+                  <div className="bg-[#F6F6F4] dark:bg-[#11141B] text-[#111317] dark:text-white px-6 py-4 rounded-[4px] border border-slate-300 dark:border-white/15 text-center">
+                    <div className="text-3xl font-display font-semibold text-blue-700 dark:text-sky-400 tabular-nums">{totalScore} / 25</div>
+                    <div className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Maturity Index</div>
                   </div>
                 </div>
 
@@ -308,9 +308,9 @@ export function ResourcePage() {
                     <RotateCcw className="w-4 h-4 mr-1.5" />
                     Retake Assessment
                   </button>
-                  <Button asChild className="bg-slate-900 text-white hover:bg-slate-800 rounded-xl px-6">
-                    <Link to="/project-analysis">
-                      Book 1-on-1 Architecture Review <ArrowRight className="w-4 h-4 ml-2" />
+                  <Button asChild>
+                    <Link to="/contact#book">
+                      Speak with an engineer <ArrowRight className="w-4 h-4 ml-2" />
                     </Link>
                   </Button>
                 </div>

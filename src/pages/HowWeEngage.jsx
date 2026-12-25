@@ -51,7 +51,7 @@ const MODELS = [
 
 export function HowWeEngage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-[#090E1A]">
+    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
       <SEO
         title="How We Engage | Flexible QA & AI Delivery Models | Kritin Tech"
         description="Explore Kritin Tech’s four enterprise engagement models: Project-Based, Dedicated Pods, Managed CoE, and AI Outcome-Based partnerships."
@@ -80,7 +80,7 @@ export function HowWeEngage() {
               return (
                 <div
                   key={model.title}
-                  className="bg-white dark:bg-[#0D1322] rounded-3xl p-8 md:p-10 border border-slate-200/80 dark:border-white/10 flex flex-col"
+                  className="bg-white dark:bg-[#11141B] rounded-3xl p-8 md:p-10 border border-slate-200/80 dark:border-white/10 flex flex-col"
                 >
                   <div className="w-11 h-11 rounded-2xl bg-slate-50 dark:bg-white/10 border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center mb-6">
                     <IconComp className="w-5 h-5" aria-hidden="true" />

@@ -29,7 +29,7 @@ export function ProjectAnalysisSuccessPage() {
         noindex={true}
       />
 
-      <div className="bg-white dark:bg-[#0D1322] rounded-3xl shadow-elevated p-8 md:p-12 max-w-2xl w-full text-center border border-slate-200/80 dark:border-white/10">
+      <div className="bg-white dark:bg-[#11141B] rounded-3xl shadow-elevated p-8 md:p-12 max-w-2xl w-full text-center border border-slate-200/80 dark:border-white/10">
         <div className="w-16 h-16 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-6">
           <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
         </div>
