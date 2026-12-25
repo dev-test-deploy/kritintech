@@ -86,18 +86,18 @@ export function ChatWidget() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-5 right-5 z-50">
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="absolute bottom-16 right-0 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden mb-4 flex flex-col"
+            className="absolute bottom-16 right-0 w-80 sm:w-96 bg-white rounded-2xl shadow-elevated border border-slate-200 overflow-hidden mb-3 flex flex-col"
             role="dialog"
             aria-label="Kritin Tech Support Chat"
           >
-            <div className="bg-slate-900 p-4 flex justify-between items-center text-white shrink-0">
+            <div className="bg-[#090E1A] p-4 flex justify-between items-center text-white shrink-0">
               <div>
                 <h4 className="font-bold text-base text-white mb-0.5">Kritin Tech Solutions Desk</h4>
                 <p className="text-xs text-slate-300 flex items-center">
@@ -214,7 +214,7 @@ export function ChatWidget() {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="w-14 h-14 bg-primary text-white rounded-full flex items-center justify-center shadow-lg hover:bg-primary/90 hover:scale-105 transition-all"
+        className="w-12 h-12 sm:w-14 sm:h-14 bg-slate-950 text-white rounded-full flex items-center justify-center shadow-elevated ring-1 ring-white/15 hover:bg-slate-800 hover:scale-105 transition-all"
         aria-label={isOpen ? 'Close support chat' : 'Open support chat'}
       >
         {isOpen ? (

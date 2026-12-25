@@ -76,18 +76,18 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-slate-900 text-slate-300 py-16 border-t border-slate-800" role="contentinfo">
+    <footer className="bg-[#090E1A] text-slate-400 py-16 md:py-20 border-t border-white/10" role="contentinfo">
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Column 1: QA & AI Services */}
           <nav aria-label="Footer Services Navigation">
-            <span className="block text-white text-lg font-bold mb-5">QA &amp; AI Services</span>
+            <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-slate-300 mb-5">QA &amp; AI Services</span>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
                   to="/services/test-automation"
                   onClick={() => handleLinkClick('Test Automation')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Test Automation
                 </Link>
@@ -96,7 +96,7 @@ export function Footer() {
                 <Link
                   to="/services/ott-testing"
                   onClick={() => handleLinkClick('OTT Platform Testing')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   OTT Platform Testing
                 </Link>
@@ -105,7 +105,7 @@ export function Footer() {
                 <Link
                   to="/services/mobile-testing"
                   onClick={() => handleLinkClick('Mobile Testing')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Mobile App Testing
                 </Link>
@@ -114,7 +114,7 @@ export function Footer() {
                 <Link
                   to="/services/device-testing"
                   onClick={() => handleLinkClick('Device & Firmware Testing')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Device &amp; Firmware Testing
                 </Link>
@@ -123,7 +123,7 @@ export function Footer() {
                 <Link
                   to="/services/cloud-testing"
                   onClick={() => handleLinkClick('Cloud Testing')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Cloud Testing
                 </Link>
@@ -132,7 +132,7 @@ export function Footer() {
                 <Link
                   to="/services/ai-security-testing"
                   onClick={() => handleLinkClick('AI & Security Testing')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   AI &amp; Security Testing
                 </Link>
@@ -141,7 +141,7 @@ export function Footer() {
                 <Link
                   to="/services/agentic-ai-testing"
                   onClick={() => handleLinkClick('Agentic AI Testing')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Agentic AI Testing
                 </Link>
@@ -150,7 +150,7 @@ export function Footer() {
                 <Link
                   to="/services/performance-testing"
                   onClick={() => handleLinkClick('Performance Testing')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Performance &amp; Load Testing
                 </Link>
@@ -159,7 +159,7 @@ export function Footer() {
                 <Link
                   to="/services/accessibility-testing"
                   onClick={() => handleLinkClick('Accessibility Testing')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Accessibility Testing (WCAG)
                 </Link>
@@ -169,13 +169,13 @@ export function Footer() {
 
           {/* Column 2: AI Products & Solutions */}
           <nav aria-label="Footer Products and AI Solutions Navigation">
-            <span className="block text-white text-lg font-bold mb-5">AI Testing Products</span>
+            <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-slate-300 mb-5">AI Testing Products</span>
             <ul className="space-y-2.5 text-sm mb-7">
               <li>
                 <Link
                   to="/products/automagiq"
                   onClick={() => handleLinkClick('AutoMagiQ Solutions')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   AutoMagiQ™ Automation
                 </Link>
@@ -184,7 +184,7 @@ export function Footer() {
                 <Link
                   to="/products/streamassure"
                   onClick={() => handleLinkClick('StreamAssure Testing')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   StreamAssure™ OTT Suite
                 </Link>
@@ -193,7 +193,7 @@ export function Footer() {
                 <Link
                   to="/products/agentguard"
                   onClick={() => handleLinkClick('AgentGuard AI Safety')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   AgentGuard™ AI Validation
                 </Link>
@@ -202,7 +202,7 @@ export function Footer() {
                 <Link
                   to="/products/perfscale"
                   onClick={() => handleLinkClick('PerfScale Load Testing')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   PerfScale™ Load &amp; Chaos
                 </Link>
@@ -211,20 +211,20 @@ export function Footer() {
                 <Link
                   to="/products/qacentral"
                   onClick={() => handleLinkClick('QACentral Platform')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   QACentral™ Intelligence
                 </Link>
               </li>
             </ul>
 
-            <span className="block text-white text-lg font-bold mb-4">AI Solutions</span>
+            <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-slate-300 mb-4">AI Solutions</span>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
                   to="/services/ai-assurance"
                   onClick={() => handleLinkClick('AI Assurance')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   AI Assurance &amp; Governance
                 </Link>
@@ -233,7 +233,7 @@ export function Footer() {
                 <Link
                   to="/services/harness-engineering"
                   onClick={() => handleLinkClick('Harness Engineering')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Harness Engineering
                 </Link>
@@ -242,7 +242,7 @@ export function Footer() {
                 <Link
                   to="/services/context-engineering"
                   onClick={() => handleLinkClick('Context Engineering')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Context Engineering &amp; RAG
                 </Link>
@@ -251,7 +251,7 @@ export function Footer() {
                 <Link
                   to="/services/ontology-engineering"
                   onClick={() => handleLinkClick('Ontology Creation')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Ontology Creation
                 </Link>
@@ -260,7 +260,7 @@ export function Footer() {
                 <Link
                   to="/agentic-ai-solutions"
                   onClick={() => handleLinkClick('Agentic AI Solutions')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Agentic AI Solutions
                 </Link>
@@ -269,7 +269,7 @@ export function Footer() {
                 <Link
                   to="/ai-automation"
                   onClick={() => handleLinkClick('AI Automation')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   AI Process Automation
                 </Link>
@@ -278,7 +278,7 @@ export function Footer() {
                 <Link
                   to="/ai-integration-services"
                   onClick={() => handleLinkClick('AI Integration Services')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   AI Integration Services
                 </Link>
@@ -288,13 +288,13 @@ export function Footer() {
 
           {/* Column 3: Resources, Tools & Industries */}
           <nav aria-label="Footer Resources and Industries Navigation">
-            <span className="block text-white text-lg font-bold mb-5">Resources &amp; Tools</span>
+            <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-slate-300 mb-5">Resources &amp; Tools</span>
             <ul className="space-y-2.5 text-sm mb-7">
               <li>
                 <Link
                   to="/roi-calculator"
                   onClick={() => handleLinkClick('ROI Calculator')}
-                  className="hover:text-primary transition-colors font-medium text-blue-300"
+                  className="hover:text-white transition-colors font-medium text-blue-300"
                 >
                   QA Automation ROI Calculator
                 </Link>
@@ -303,7 +303,7 @@ export function Footer() {
                 <Link
                   to="/resources/qe-maturity-assessment"
                   onClick={() => handleLinkClick('QE Maturity Quiz')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   QE Maturity Assessment Quiz
                 </Link>
@@ -312,7 +312,7 @@ export function Footer() {
                 <Link
                   to="/resources/ott-testing-checklist"
                   onClick={() => handleLinkClick('OTT Checklist')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   OTT Streaming QA Checklist
                 </Link>
@@ -321,7 +321,7 @@ export function Footer() {
                 <Link
                   to="/case-studies"
                   onClick={() => handleLinkClick('Client Case Studies')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Client Case Studies
                 </Link>
@@ -330,7 +330,7 @@ export function Footer() {
                 <Link
                   to="/testing-case-studies"
                   onClick={() => handleLinkClick('Testing Case Studies')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Testing &amp; QA Benchmarks
                 </Link>
@@ -339,20 +339,20 @@ export function Footer() {
                 <Link
                   to="/blog"
                   onClick={() => handleLinkClick('Tech Blog & Insights')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Engineering Blog &amp; Guides
                 </Link>
               </li>
             </ul>
 
-            <span className="block text-white text-lg font-bold mb-4">Key Industries</span>
+            <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-slate-300 mb-4">Key Industries</span>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
                   to="/industries/ott-media"
                   onClick={() => handleLinkClick('OTT & Media Tech')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   OTT &amp; Media Streaming
                 </Link>
@@ -361,7 +361,7 @@ export function Footer() {
                 <Link
                   to="/industries/fintech"
                   onClick={() => handleLinkClick('FinTech Innovation')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   FinTech &amp; Digital Banking
                 </Link>
@@ -370,7 +370,7 @@ export function Footer() {
                 <Link
                   to="/industries/healthcare"
                   onClick={() => handleLinkClick('Healthcare IT')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Healthcare &amp; Telehealth
                 </Link>
@@ -379,7 +379,7 @@ export function Footer() {
                 <Link
                   to="/industries/iot-devices"
                   onClick={() => handleLinkClick('IoT & Devices')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   IoT &amp; Connected Hardware
                 </Link>
@@ -389,13 +389,13 @@ export function Footer() {
 
           {/* Column 4: Company & Engagement */}
           <nav aria-label="Footer Company Navigation">
-            <span className="block text-white text-lg font-bold mb-5">Company &amp; Pricing</span>
+            <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-slate-300 mb-5">Company &amp; Pricing</span>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link
                   to="/about"
                   onClick={() => handleLinkClick('About Us')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   About Kritin Tech
                 </Link>
@@ -404,7 +404,7 @@ export function Footer() {
                 <Link
                   to="/how-we-engage"
                   onClick={() => handleLinkClick('How We Engage')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   How We Engage
                 </Link>
@@ -413,7 +413,7 @@ export function Footer() {
                 <Link
                   to="/engagement-model-comparison"
                   onClick={() => handleLinkClick('Engagement Model Comparison')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Engagement Model Matrix
                 </Link>
@@ -422,7 +422,7 @@ export function Footer() {
                 <Link
                   to="/pricing"
                   onClick={() => handleLinkClick('Pricing')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Pricing &amp; Packages
                 </Link>
@@ -431,7 +431,7 @@ export function Footer() {
                 <Link
                   to="/services-and-engagement-pricing"
                   onClick={() => handleLinkClick('Services Pricing')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Service-by-Service Pricing
                 </Link>
@@ -440,7 +440,7 @@ export function Footer() {
                 <Link
                   to="/testimonials"
                   onClick={() => handleLinkClick('Testimonials')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Client Testimonials
                 </Link>
@@ -449,7 +449,7 @@ export function Footer() {
                 <Link
                   to="/project-analysis"
                   onClick={() => handleLinkClick('Free QE Assessment')}
-                  className="hover:text-primary transition-colors font-medium text-blue-300"
+                  className="hover:text-white transition-colors font-medium text-blue-300"
                 >
                   Free IT &amp; QE Assessment
                 </Link>
@@ -458,7 +458,7 @@ export function Footer() {
                 <Link
                   to="/contact"
                   onClick={() => handleLinkClick('Contact')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Contact Sales
                 </Link>
@@ -467,7 +467,7 @@ export function Footer() {
                 <Link
                   to="/privacy-policy"
                   onClick={() => handleLinkClick('Privacy Policy')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Privacy Policy
                 </Link>
@@ -476,7 +476,7 @@ export function Footer() {
                 <Link
                   to="/terms-of-service"
                   onClick={() => handleLinkClick('Terms of Service')}
-                  className="hover:text-primary transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Terms of Service
                 </Link>
@@ -588,7 +588,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-slate-800 mt-14 pt-8 lg:pr-20 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+        <div className="border-t border-white/10 mt-14 pt-8 lg:pr-20 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
           <p>© {new Date().getFullYear()} Kritin Tech. All rights reserved. Enterprise Quality Engineering &amp; Agentic AI.</p>
           <div className="flex items-center gap-6">
             <Link to="/privacy-policy" className="hover:text-white transition-colors">

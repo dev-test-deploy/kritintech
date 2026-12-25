@@ -1,596 +1,622 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { motion } from 'framer-motion';
+import {
+  ArrowRight,
+  ShieldCheck,
+  GitBranch,
+  Layers,
+  Network,
+  Cpu,
+  Workflow,
+  Tv,
+  Lock,
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SEO, getSEOConfig } from '@/components/SEO';
 import { useAnalytics } from '@/utils/analytics';
 import { productsList } from '@/data/productsData';
+import { blogData } from '@/data/blogData';
 
-const HARNESS_SCENARIOS = {
-  fintech: {
-    label: 'FinTech Agent',
-    pipeline: 'agentguard-ci • fintech-ledger',
-    duration: '14.2s',
-    summary: '4/4 release gates passed',
-    checks: [
-      { name: 'Harness Trajectory Replay', detail: '142/142 golden flows', status: 'PASS' },
-      { name: 'Ontology Policy Check', detail: 'SHACL + PCI-DSS 4.0', status: 'PASS' },
-      { name: 'Context Groundedness', detail: 'Faithfulness 99.4%', status: 'PASS' },
-      { name: 'Adversarial Red-Team', detail: '0 prompt-injection leaks', status: 'PASS' },
-    ],
-    footer: 'Baseline diff: +3.1% accuracy • -18% token cost',
-  },
-  rag: {
-    label: 'Enterprise RAG',
-    pipeline: 'agentguard-ci • policy-rag',
-    duration: '9.8s',
-    summary: '4/4 release gates passed',
-    checks: [
-      { name: 'Hybrid Retrieval Recall@10', detail: 'BM25 + Dense 96.8%', status: 'PASS' },
-      { name: 'Context RBAC Trimming', detail: '0 cross-tenant leaks', status: 'PASS' },
-      { name: 'Knowledge Graph Grounding', detail: 'Neo4j multi-hop 98.1%', status: 'PASS' },
-      { name: 'Citation Verification', detail: '218/220 exact spans', status: 'PASS' },
-    ],
-    footer: 'Baseline diff: -42% hallucination rate • 410ms p95',
-  },
-  ott: {
-    label: 'OTT Streaming',
-    pipeline: 'streamassure • living-room',
-    duration: '38.6s',
-    summary: '4/4 release gates passed',
-    checks: [
-      { name: 'Smart TV & Console Matrix', detail: 'Tizen, webOS, Roku, tvOS', status: 'PASS' },
-      { name: 'Perceptual Quality (VMAF)', detail: 'Score 94.2 / 100', status: 'PASS' },
-      { name: 'ABR & DRM Handshake', detail: 'Widevine + FairPlay', status: 'PASS' },
-      { name: 'SSAI Ad-Insertion Continuity', detail: '0 frame drops on switch', status: 'PASS' },
-    ],
-    footer: 'Baseline diff: -40% rebuffering • 60% faster cert',
-  },
-};
-
-const CORE_PRACTICES = [
+const HERO_METRICS = [
   {
-    title: 'AI Assurance & Governance',
-    tag: 'ISO 42001 • EU AI Act',
-    summary:
-      'Continuous model evaluation, bias and hallucination auditing, OWASP LLM red-teaming, and audit-ready controls mapped to ISO/IEC 42001, NIST AI RMF, and EU AI Act requirements.',
-    to: '/services/ai-assurance',
+    value: '70%',
+    label: 'Faster regression and release certification cycles',
   },
   {
-    title: 'Harness Engineering',
-    tag: 'Eval pipelines • CI/CD',
-    summary:
-      'Deterministic evaluation harnesses, isolated tool-call sandboxes, golden datasets, and trajectory replay pipelines that gate every prompt, context, and model upgrade before production.',
-    to: '/services/harness-engineering',
+    value: '2,000+',
+    label: 'Physical mobile, OTT, and IoT test devices in our labs',
   },
   {
-    title: 'Context Engineering & RAG',
-    tag: 'Hybrid RAG • MCP',
-    summary:
-      'Dynamic context window assembly, BM25 + dense hybrid retrieval, RBAC-trimmed knowledge access, semantic memory, and clean Model Context Protocol (MCP) tool schemas.',
-    to: '/services/context-engineering',
+    value: '99.99%',
+    label: 'Production SLA uptime across enterprise client platforms',
   },
   {
-    title: 'Ontology Creation & Knowledge Graphs',
-    tag: 'RDF / OWL • GraphRAG',
-    summary:
-      'Model domain entities, relationships, taxonomies, and business rules into Neo4j or RDF/OWL knowledge graphs so AI agents perform accurate multi-hop reasoning without guessing.',
-    to: '/services/ontology-engineering',
-  },
-  {
-    title: 'AI Testing & Enterprise Quality Engineering',
-    tag: 'Playwright • OTT • Security',
-    summary:
-      'Self-healing Web, Mobile, and API automation, 2,000+ real-device OTT streaming labs, distributed load testing, WCAG 2.2 accessibility audits, and continuous DevSecOps verification.',
-    to: '/services',
+    value: 'ISO 42001',
+    label: 'Aligned with NIST AI RMF, OWASP LLM & WCAG 2.2 AA',
   },
 ];
 
-// Plain-language summaries for the homepage product list. Kept separate from
-// productsData so product detail pages keep their full marketing copy.
-const PRODUCT_COPY = {
-  automagiq: {
-    category: 'Test automation',
+const SECTORS = [
+  'FinTech & Banking',
+  'OTT & Media Streaming',
+  'Healthcare & Life Sciences',
+  'Enterprise SaaS',
+  'IoT & Connected Hardware',
+];
+
+const AI_ENGINEERING_PRACTICES = [
+  {
+    num: '01',
+    title: 'AI Assurance & Governance',
     summary:
-      'Keeps your Playwright, Cypress and Appium suites running when the UI changes, so your team stops spending the day after every release fixing broken selectors.',
+      'Continuous model evaluation, bias and hallucination auditing, OWASP LLM red-teaming, and audit-ready controls mapped to ISO/IEC 42001, NIST AI RMF, and EU AI Act obligations.',
+    tags: ['ISO 42001', 'EU AI Act', 'Red-Teaming'],
+    to: '/services/ai-assurance',
+    Icon: ShieldCheck,
+  },
+  {
+    num: '02',
+    title: 'Harness Engineering',
+    summary:
+      'Deterministic evaluation harnesses, isolated tool-call sandboxes, golden datasets, and trajectory replay pipelines that gate every prompt, context, and model change before release.',
+    tags: ['Eval Pipelines', 'Golden Flows', 'CI/CD Gates'],
+    to: '/services/harness-engineering',
+    Icon: GitBranch,
+  },
+  {
+    num: '03',
+    title: 'Context Engineering & RAG',
+    summary:
+      'Dynamic context-window assembly, hybrid BM25 and dense retrieval, RBAC-trimmed knowledge access, semantic memory, and clean Model Context Protocol (MCP) tool schemas.',
+    tags: ['Hybrid RAG', 'MCP Tooling', 'RBAC Trimming'],
+    to: '/services/context-engineering',
+    Icon: Layers,
+  },
+  {
+    num: '04',
+    title: 'Ontology Creation & Knowledge Graphs',
+    summary:
+      'Structured domain entities, relationships, taxonomies, and validation rules modeled in Neo4j or RDF/OWL knowledge graphs so agents reason accurately across multi-hop enterprise data.',
+    tags: ['RDF / OWL', 'Neo4j GraphRAG', 'SHACL Rules'],
+    to: '/services/ontology-engineering',
+    Icon: Network,
+  },
+];
+
+const QE_TESTING_PRACTICES = [
+  {
+    title: 'AI & Agentic Testing',
+    summary:
+      'Trajectory validation, hallucination detection, and multi-turn adversarial testing for production LLM workflows.',
+    to: '/services/agentic-ai-testing',
+    Icon: Cpu,
+  },
+  {
+    title: 'Test Automation',
+    summary:
+      'Self-healing Playwright, Cypress, and Appium pipelines that eliminate flaky selectors across web, mobile, and APIs.',
+    to: '/services/test-automation',
+    Icon: Workflow,
+  },
+  {
+    title: 'OTT, Mobile & Device Labs',
+    summary:
+      'Real-device validation across 2,000+ Smart TVs, consoles, and phones for VMAF, ABR, DRM, and SSAI reliability.',
+    to: '/services/ott-testing',
+    Icon: Tv,
+  },
+  {
+    title: 'Security, Load & WCAG',
+    summary:
+      'Continuous DevSecOps, distributed load and chaos engineering, and WCAG 2.2 AA accessibility compliance.',
+    to: '/services/ai-security-testing',
+    Icon: Lock,
+  },
+];
+
+const ENGAGEMENT_STEPS = [
+  {
+    step: '01 • Weeks 1–2',
+    title: 'Architecture & Risk Audit',
+    summary:
+      'We baseline your AI agents, RAG pipelines, test suites, and compliance posture—delivering a prioritized roadmap, risk matrix, and ROI forecast.',
+    active: true,
+  },
+  {
+    step: '02 • Weeks 3–8',
+    title: 'Embedded Engineering Pod',
+    summary:
+      'Senior AI and Quality Engineering architects embed directly inside your repositories and CI/CD to ship eval harnesses, ontologies, and automated coverage.',
+    active: false,
+  },
+  {
+    step: '03 • Ongoing',
+    title: 'Continuous Verification & Handover',
+    summary:
+      'Operate with SLA-backed release gates and executive quality telemetry, or transition smoothly to your internal engineering organization with full documentation.',
+    active: false,
+  },
+];
+
+const ACCELERATOR_COPY = {
+  automagiq: {
+    category: 'Self-Healing Test Automation',
+    summary:
+      'Keeps Playwright, Cypress, and Appium suites green as your UI evolves—cutting post-release maintenance across web, mobile, and API layers.',
   },
   streamassure: {
-    category: 'OTT & streaming',
+    category: 'OTT & Streaming Quality',
     summary:
-      'Runs playback checks on real Smart TVs, consoles and phones — start-up time, buffering, DRM and ad breaks — before your viewers notice the problem.',
+      'Automates playback, startup time, VMAF perceptual video quality, DRM, and ad-break validation on real Smart TVs, consoles, and mobile devices.',
   },
   agentguard: {
-    category: 'AI assurance & harness',
+    category: 'AI Assurance & Eval Harness',
     summary:
-      'Tests LLM agents, RAG pipelines, and ontology rules against your own golden scenarios: wrong tool calls, hallucinations, prompt injection and policy slips.',
+      'Replays LLM agents, RAG pipelines, and ontology rules against curated golden scenarios to catch tool errors, hallucinations, and policy slips.',
   },
   perfscale: {
-    category: 'Load & resilience',
+    category: 'Cloud Load & Chaos Engineering',
     summary:
-      'Generates realistic traffic from several regions and breaks things on purpose, so you find out where the system gives way before launch day does.',
+      'Simulates multi-region production traffic and injects controlled faults so bottlenecks surface weeks before peak launch events.',
   },
   qacentral: {
-    category: 'QA reporting',
+    category: 'Unified Quality Intelligence',
     summary:
-      'Pulls results from every test framework and tracker into one view, with a straight answer to the question everyone asks on release day: are we ready?',
+      'Brings telemetry from every test framework, pipeline, and defect tracker into one calm executive view of release readiness.',
   },
 };
-
-const STACK_LAYERS = [
-  {
-    layer: '01',
-    title: 'AI Assurance & Harness',
-    description: 'Deterministic evaluation, red-teaming, and governance controls.',
-    items: [
-      'AgentGuard™',
-      'DeepEval & Promptfoo',
-      'RAGAS Benchmarking',
-      'OWASP LLM Top 10',
-      'ISO 42001 & NIST AI RMF',
-      'OpenTelemetry Traces',
-    ],
-  },
-  {
-    layer: '02',
-    title: 'Context & Ontology',
-    description: 'Semantic grounding, retrieval precision, and knowledge graphs.',
-    items: [
-      'LangGraph & AutoGen',
-      'Model Context Protocol (MCP)',
-      'Neo4j & RDF / OWL / SHACL',
-      'pgvector & Qdrant',
-      'Hybrid BM25 + Reranking',
-      'OpenAI • Claude • Gemini',
-    ],
-  },
-  {
-    layer: '03',
-    title: 'AI Testing & Automation',
-    description: 'Full-stack regression, living-room OTT, and load engineering.',
-    items: [
-      'Playwright & Cypress',
-      'AutoMagiQ™ Self-Healing',
-      'Appium 2.0 (iOS / Android / TV)',
-      'StreamAssure™ VMAF Suite',
-      'k6, Gatling & PerfScale™',
-      'axe-core WCAG 2.2 AA',
-    ],
-  },
-  {
-    layer: '04',
-    title: 'Cloud & Delivery',
-    description: 'Zero-touch CI/CD pipelines and enterprise security telemetry.',
-    items: [
-      'AWS • Azure • GCP',
-      'Docker & Kubernetes',
-      'GitHub Actions & GitLab CI',
-      'Terraform & IaC',
-      'Datadog & Grafana',
-      'Snyk & OWASP ZAP',
-    ],
-  },
-];
 
 const ENTERPRISE_OUTCOMES = [
   {
     metric: '60%',
-    metricLabel: 'faster release certification',
-    role: 'VP of Quality Engineering • Tier-1 Sports Streaming Platform',
+    metricLabel: 'Faster release certification',
     summary:
-      'Replaced manual living-room checks with StreamAssure™ across Smart TVs, consoles, and mobile—cutting live broadcast rebuffering by 40% for 20M+ concurrent viewers.',
+      'Replaced manual living-room checks with automated validation across Smart TVs, consoles, and mobile—cutting live broadcast rebuffering by 40% for 20M+ concurrent viewers.',
+    role: 'VP of Quality Engineering • Tier-1 Sports Streaming',
     to: '/case-studies/ott-platform-optimization',
   },
   {
     metric: '100%',
     metricLabel: 'PCI-DSS 4.0 compliance pass',
-    role: 'CTO • Enterprise FinTech Platform',
     summary:
-      'Embedded automated API fuzzing, ledger reconciliation checks, and AgentGuard™ LLM red-teaming directly into CI/CD with zero critical production security escapes.',
+      'Embedded automated API fuzzing, ledger reconciliation checks, and LLM red-teaming directly into CI/CD with zero critical production security escapes.',
+    role: 'CTO • Enterprise FinTech Platform',
     to: '/case-studies/fintech-security-testing',
   },
   {
     metric: '99.99%',
-    metricLabel: 'patient portal uptime',
-    role: 'VP of Digital Health Product • Healthcare Platform',
+    metricLabel: 'Patient portal uptime',
     summary:
       'Validated HL7/FHIR interoperability, high-concurrency telehealth loads, and WCAG 2.2 AA accessibility across web and mobile patient workflows.',
+    role: 'VP of Digital Health Product • Healthcare Platform',
     to: '/case-studies/healthcare-system-reliability',
   },
+];
+
+const FEATURED_GUIDE_SLUGS = [
+  'harness-engineering-for-ai-agents',
+  'context-engineering-vs-prompt-engineering',
+  'ontology-creation-for-agentic-ai',
 ];
 
 export function HomePage() {
   const seo = getSEOConfig('home');
   const { trackEvent } = useAnalytics();
-  const [scenarioKey, setScenarioKey] = useState('fintech');
 
-  const activeScenario = HARNESS_SCENARIOS[scenarioKey];
+  const featuredGuides = FEATURED_GUIDE_SLUGS.map((slug) =>
+    blogData.find((post) => post.slug === slug)
+  ).filter(Boolean);
 
   return (
-    <div className="bg-background min-h-screen">
+    <div className="bg-white min-h-screen">
       <SEO {...seo} />
 
-      {/* 2-Column Hero with Live AI Assurance & Eval Harness Telemetry Panel */}
-      <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-brand-wash">
-        <div className="absolute inset-0 bg-grid-pattern opacity-[0.45] pointer-events-none" aria-hidden="true" />
+      {/* Section 1: Luminous, Spacious Editorial Hero */}
+      <section className="relative pt-28 pb-16 md:pt-36 md:pb-20 overflow-hidden hero-canvas-light">
         <div
-          className="absolute -top-24 -left-24 w-[34rem] h-[34rem] rounded-full bg-blue-600/20 blur-[120px] pointer-events-none"
+          className="absolute inset-0 hero-grid-hairline pointer-events-none"
           aria-hidden="true"
         />
-        <div
-          className="absolute top-1/4 right-0 w-[28rem] h-[28rem] rounded-full bg-emerald-500/10 blur-[120px] pointer-events-none"
-          aria-hidden="true"
-        />
-        <div className="absolute top-0 left-0 right-0 h-px accent-line opacity-70 pointer-events-none" aria-hidden="true" />
 
-        <div className="container mx-auto px-6 relative z-10 text-white">
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-            {/* Left Copy Column */}
-            <div className="lg:col-span-7">
-              <motion.p
-                initial={{ y: 14, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.45 }}
-                className="inline-flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-sky-300 mb-6"
-              >
-                <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
-                <span>AI Assurance</span>
-                <span className="text-slate-500">•</span>
-                <span>Harness &amp; Context Engineering</span>
-                <span className="text-slate-500">•</span>
-                <span>AI Testing</span>
-              </motion.p>
-
-              <motion.h1
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.55, delay: 0.06 }}
-                className="text-4xl sm:text-5xl xl:text-[3.75rem] font-extrabold mb-6 leading-[1.06] tracking-[-0.03em] text-left text-white"
-              >
-                AI Assurance, Testing &amp; Agentic Engineering for Production
-              </motion.h1>
-
-              <motion.p
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.55, delay: 0.14 }}
-                className="text-lg sm:text-xl text-slate-300 mb-9 leading-relaxed max-w-2xl font-normal"
-              >
-                Kritin Tech builds deterministic <strong className="text-white font-semibold">Harness Engineering</strong> pipelines, high-signal <strong className="text-white font-semibold">Context Engineering</strong>, enterprise <strong className="text-white font-semibold">Ontology Creation</strong>, and zero-defect <strong className="text-white font-semibold">AI Testing</strong> so your software and agents ship safely at scale.
-              </motion.p>
-
-              <motion.div
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.55, delay: 0.2 }}
-                className="flex flex-wrap items-center gap-4"
-              >
-                <Button
-                  asChild
-                  size="lg"
-                  className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold px-7 py-6 h-auto rounded-xl shadow-premium-lg border-0"
-                >
-                  <Link
-                    to="/project-analysis"
-                    onClick={() => trackEvent('cta_click', 'Hero', 'Start Free QE & AI Audit')}
-                  >
-                    Start Free QE &amp; AI Audit
-                    <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
-                  </Link>
-                </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="bg-white/5 text-white border-white/20 hover:bg-white/10 hover:text-white font-semibold px-7 py-6 h-auto rounded-xl"
-                >
-                  <Link
-                    to="/services"
-                    onClick={() => trackEvent('cta_click', 'Hero', 'Explore Practices')}
-                  >
-                    Explore Practices
-                  </Link>
-                </Button>
-              </motion.div>
-            </div>
-
-            {/* Right Interactive Telemetry Panel */}
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="max-w-5xl mx-auto text-center">
             <motion.div
-              initial={{ y: 24, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.18 }}
-              className="lg:col-span-5"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/90 px-4 py-1.5 text-xs font-medium text-slate-600 shadow-soft mb-7"
             >
-              <div className="rounded-2xl border border-white/15 bg-slate-950/75 backdrop-blur-xl shadow-2xl overflow-hidden">
-                <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-white/[0.03]">
-                  <div className="flex items-center gap-2 text-xs font-mono text-slate-300">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
-                    <span>{activeScenario.pipeline}</span>
-                  </div>
-                  <span className="text-[11px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 px-2.5 py-0.5 rounded-full">
-                    {activeScenario.duration}
-                  </span>
-                </div>
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span className="sm:hidden">AI Engineering &amp; Quality Assurance</span>
+              <span className="hidden sm:inline">Enterprise AI Engineering &amp; Quality Assurance Partner</span>
+            </motion.div>
 
-                {/* Scenario Switcher Tabs */}
-                <div
-                  className="flex gap-1.5 px-5 pt-4 pb-2"
-                  role="tablist"
-                  aria-label="Evaluation harness scenarios"
+            <motion.h1
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.05 }}
+              className="hero-display font-display font-extrabold text-slate-950 mb-6"
+            >
+              We engineer AI systems enterprises can trust in production.
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.12 }}
+              className="text-base sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-9 font-normal"
+            >
+              Kritin Tech partners with product and engineering leaders to deliver AI Assurance, Harness &amp; Context Engineering, Ontology Creation, and full-stack AI Testing—so your software and agents ship safely at scale.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.18 }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-3.5"
+            >
+              <Button
+                asChild
+                size="lg"
+                className="w-full sm:w-auto bg-slate-950 text-white hover:bg-slate-800 font-semibold px-7 py-3.5 min-h-[3.125rem] h-auto rounded-full shadow-soft border-0 text-sm sm:text-base transition-all"
+              >
+                <Link
+                  to="/project-analysis"
+                  onClick={() => trackEvent('cta_click', 'Hero', 'Book a Consultation')}
                 >
-                  {Object.entries(HARNESS_SCENARIOS).map(([key, item]) => {
-                    const active = scenarioKey === key;
-                    return (
-                      <button
-                        key={key}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => setScenarioKey(key)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                          active
-                            ? 'bg-blue-500/20 text-sky-200 border border-blue-400/40'
-                            : 'text-slate-400 hover:text-white border border-transparent hover:bg-white/5'
-                        }`}
-                      >
-                        {item.label}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={scenarioKey}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.18 }}
-                    className="p-5 pt-2"
-                  >
-                    <div className="divide-y divide-white/10">
-                      {activeScenario.checks.map((row) => (
-                        <div key={row.name} className="flex items-center justify-between gap-3 py-3">
-                          <div className="min-w-0">
-                            <p className="text-sm font-medium text-white truncate">{row.name}</p>
-                            <p className="text-xs text-slate-400 mt-0.5 font-mono truncate">{row.detail}</p>
-                          </div>
-                          <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 px-2 py-0.5 rounded shrink-0">
-                            <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
-                            {row.status}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
-                      <span className="text-emerald-300">{activeScenario.summary}</span>
-                      <span>{activeScenario.footer}</span>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
+                  Book a Consultation
+                  <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="w-full sm:w-auto bg-white text-slate-900 border-slate-200 hover:border-slate-300 hover:bg-slate-50 font-semibold px-7 py-3.5 min-h-[3.125rem] h-auto rounded-full text-sm sm:text-base transition-all"
+              >
+                <Link
+                  to="/services"
+                  onClick={() => trackEvent('cta_click', 'Hero', 'Explore Our Services')}
+                >
+                  Explore Our Services
+                </Link>
+              </Button>
             </motion.div>
           </div>
 
-          {/* Executive Proof Strip */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-10 border-t border-white/10">
-            <div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">70%</div>
-              <div className="text-xs sm:text-sm text-slate-300 mt-1">Faster Regression Cycles</div>
-            </div>
-            <div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-sky-400 tabular-nums">2,000+</div>
-              <div className="text-xs sm:text-sm text-slate-300 mt-1">Physical Mobile, OTT &amp; IoT Devices</div>
-            </div>
-            <div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400 tabular-nums">99.2%</div>
-              <div className="text-xs sm:text-sm text-slate-300 mt-1">Groundedness &amp; Eval Detection</div>
-            </div>
-            <div>
-              <div className="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">99.99%</div>
-              <div className="text-xs sm:text-sm text-slate-300 mt-1">Client Production SLA Uptime</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Consolidated Editorial Practices Section */}
-      <section className="section-y bg-white border-b border-slate-100">
-        <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
-            <div className="lg:col-span-4 lg:sticky lg:top-28 self-start">
-              <p className="text-sm font-semibold text-primary mb-3">Core practices</p>
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight mb-5">
-                From eval harnesses to ontology-grounded agents
-              </h2>
-              <p className="text-slate-600 leading-relaxed mb-7">
-                Shipping reliable AI takes more than a prompt and a demo. We engineer the assurance controls, harnesses, context pipelines, ontologies, and QA automation underneath your product.
-              </p>
-              <Link
-                to="/services"
-                className="inline-flex items-center text-sm font-semibold text-slate-900 underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900"
-              >
-                Browse all 15 services
-                <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
-              </Link>
-            </div>
-
-            <ol className="lg:col-span-8 border-t border-slate-200">
-              {CORE_PRACTICES.map((practice, index) => (
-                <li key={practice.to} className="border-b border-slate-200">
-                  <Link
-                    to={practice.to}
-                    onClick={() => trackEvent('card_click', 'Practices', practice.title)}
-                    className="group grid grid-cols-[2.5rem_1fr_auto] gap-x-4 md:gap-x-6 py-7 md:py-8 -mx-4 px-4 rounded-lg hover:bg-slate-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                  >
-                    <span className="text-sm tabular-nums text-slate-400 pt-1.5">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <div>
-                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
-                        <h3 className="text-xl md:text-2xl font-bold text-slate-900 group-hover:text-primary transition-colors mb-0">
-                          {practice.title}
-                        </h3>
-                        <span className="text-xs font-medium text-slate-500">{practice.tag}</span>
-                      </div>
-                      <p className="text-slate-600 leading-relaxed max-w-2xl">{practice.summary}</p>
-                    </div>
-                    <ArrowRight
-                      className="w-5 h-5 mt-2 text-slate-300 group-hover:text-slate-900 group-hover:translate-x-1 transition-all"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </li>
+          {/* Hairline Proof Metrics & Industry Context */}
+          <div className="max-w-5xl mx-auto mt-12 md:mt-16 pt-9 border-t border-slate-200/80">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 text-left">
+              {HERO_METRICS.map((item) => (
+                <div key={item.value}>
+                  <div className="font-display text-2xl sm:text-3xl font-bold text-slate-950 tracking-tight tabular-nums">
+                    {item.value}
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
+                    {item.label}
+                  </p>
+                </div>
               ))}
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      {/* Products: editorial list layout */}
-      <section className="section-y bg-slate-50 border-b border-slate-100">
-        <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16">
-            <div className="lg:col-span-4 lg:sticky lg:top-28 self-start">
-              <p className="text-sm font-semibold text-primary mb-3">Our products</p>
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight mb-5">
-                Tools we built after solving the same problems one too many times
-              </h2>
-              <p className="text-slate-600 leading-relaxed mb-8">
-                Each of these started as internal tooling on client projects. We now license them on their own, or
-                bring them into an engagement so your team starts from working code instead of a blank repo.
-              </p>
-              <div className="border-l-2 border-slate-900 pl-5">
-                <p className="text-slate-900 font-semibold mb-1">Not sure it pays off?</p>
-                <p className="text-sm text-slate-600 mb-3">
-                  Plug in your team size and release cadence and see the numbers for yourself.
-                </p>
-                <Link
-                  to="/roi-calculator"
-                  className="inline-flex items-center text-sm font-semibold text-slate-900 underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900"
-                >
-                  Open the ROI calculator
-                  <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
-                </Link>
-              </div>
             </div>
 
-            <ol className="lg:col-span-8 border-t border-slate-200">
-              {productsList.map((product, index) => {
-                const copy = PRODUCT_COPY[product.slug] || {
-                  category: product.badge,
-                  summary: product.shortDesc,
-                };
-                const [name] = product.title.split('™');
-                return (
-                  <li key={product.slug} className="border-b border-slate-200">
-                    <Link
-                      to={`/products/${product.slug}`}
-                      className="group grid grid-cols-[2.5rem_1fr_auto] gap-x-4 md:gap-x-6 py-7 md:py-8 -mx-4 px-4 rounded-lg hover:bg-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                    >
-                      <span className="text-sm tabular-nums text-slate-400 pt-1.5">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <div>
-                        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
-                          <h3 className="text-xl md:text-2xl font-bold text-slate-900 mb-0">
-                            {name}
-                            <sup className="text-[0.55em] font-medium text-slate-400 ml-0.5">™</sup>
-                          </h3>
-                          <span className="text-sm text-slate-500">{copy.category}</span>
-                        </div>
-                        <p className="text-slate-600 leading-relaxed max-w-xl">{copy.summary}</p>
-                        <p className="text-sm text-slate-500 mt-3">
-                          From <span className="font-semibold text-slate-800">{product.pricing[0].price}</span>
-                        </p>
-                      </div>
-                      <ArrowRight
-                        className="w-5 h-5 mt-2 text-slate-300 group-hover:text-slate-900 group-hover:translate-x-1 transition-all"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ol>
+            <div className="mt-10 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-slate-500">
+              <span className="text-slate-400">Trusted by engineering leaders across</span>
+              {SECTORS.map((sector, idx) => (
+                <React.Fragment key={sector}>
+                  {idx > 0 && (
+                    <span className="hidden sm:inline text-slate-300" aria-hidden="true">
+                      •
+                    </span>
+                  )}
+                  <span className="text-slate-600">{sector}</span>
+                </React.Fragment>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 4-Layer Architecture & Stack Matrix */}
-      <section className="py-24 bg-white border-b border-slate-100">
+      {/* Section 2: Flagship Practice — AI Engineering & Assurance (2x2 Editorial Grid) */}
+      <section className="py-24 md:py-32 bg-alabaster border-y border-slate-200/70">
         <div className="container mx-auto px-6">
-          <div className="max-w-3xl mb-14">
-            <p className="text-sm font-semibold text-primary mb-3">Architecture &amp; stack</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight mb-4">
-              Built on the stack your engineers already run
-            </h2>
-            <p className="text-lg text-slate-600 leading-relaxed">
-              Framework-agnostic harnesses, semantic graph layers, and battle-tested automation tooling that plug directly into your CI/CD pipelines.
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 mb-3">
+                AI Engineering &amp; Assurance
+              </p>
+              <h2 className="section-heading font-display font-bold text-slate-950 mb-0">
+                Production foundations for reliable enterprise AI
+              </h2>
+            </div>
+            <p className="text-slate-600 max-w-md leading-relaxed lg:text-right">
+              We design and build the deterministic guardrails, retrieval pipelines, and semantic models behind trustworthy AI agents.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-slate-200 rounded-2xl overflow-hidden">
-            {STACK_LAYERS.map((col) => (
-              <div
-                key={col.title}
-                className="p-7 border-r border-b border-slate-200 bg-white flex flex-col"
-              >
-                <span className="text-xs font-mono text-slate-400 mb-3">{col.layer}</span>
-                <h3 className="text-lg font-bold text-slate-900 mb-2">{col.title}</h3>
-                <p className="text-sm text-slate-600 mb-6 leading-relaxed">{col.description}</p>
-                <ul className="space-y-2 mt-auto">
-                  {col.items.map((item) => (
-                    <li
-                      key={item}
-                      className="text-sm font-medium text-slate-800 py-1.5 border-t border-slate-100 first:border-t-0"
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {AI_ENGINEERING_PRACTICES.map((practice) => {
+              const Icon = practice.Icon;
+              return (
+                <Link
+                  key={practice.to}
+                  to={practice.to}
+                  onClick={() => trackEvent('card_click', 'AI Practice', practice.title)}
+                  className="group bg-white rounded-3xl p-8 md:p-10 border border-slate-200/80 hover:border-slate-300 hover:shadow-elevated transition-all duration-300 flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+                >
+                  <div className="flex items-center justify-between gap-4">
+                    <div
+                      className="w-11 h-11 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-slate-900 group-hover:bg-slate-950 group-hover:text-white group-hover:border-slate-950 transition-colors duration-300"
+                      aria-hidden="true"
                     >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="font-mono text-xs text-slate-400 tabular-nums">
+                      {practice.num}
+                    </span>
+                  </div>
+
+                  <h3 className="text-xl md:text-2xl font-display font-bold text-slate-950 mt-6 mb-3">
+                    {practice.title}
+                  </h3>
+                  <p className="text-slate-600 leading-relaxed mb-7 flex-grow">
+                    {practice.summary}
+                  </p>
+
+                  <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4 mt-auto">
+                    <div className="flex flex-wrap gap-2">
+                      {practice.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-xs font-medium text-slate-600 bg-slate-100/80 px-2.5 py-1 rounded-full"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="inline-flex items-center text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors shrink-0">
+                      Explore
+                      <ArrowRight
+                        className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Verified Enterprise Outcomes */}
-      <section id="outcomes" className="section-y bg-slate-50">
+      {/* Section 3: Practice — Quality Engineering & AI Testing */}
+      <section className="py-24 md:py-32 bg-white">
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div className="max-w-2xl">
-              <p className="text-sm font-semibold text-primary mb-3">Client outcomes</p>
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight mb-0">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 mb-3">
+                Quality Engineering &amp; AI Testing
+              </p>
+              <h2 className="section-heading font-display font-bold text-slate-950 mb-0">
+                Full-stack verification across software, devices, and agents
+              </h2>
+            </div>
+            <Link
+              to="/services"
+              className="inline-flex items-center text-sm font-semibold text-slate-900 hover:text-blue-600 transition-colors shrink-0"
+            >
+              View all 15 services
+              <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {QE_TESTING_PRACTICES.map((item) => {
+              const Icon = item.Icon;
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => trackEvent('card_click', 'QE Practice', item.title)}
+                  className="group rounded-2xl border border-slate-200/80 bg-[#FAFAF9] hover:bg-white p-7 hover:border-slate-300 hover:shadow-elevated transition-all duration-300 flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+                >
+                  <div
+                    className="w-10 h-10 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-slate-800 mb-6 group-hover:bg-slate-950 group-hover:text-white group-hover:border-slate-950 transition-colors"
+                    aria-hidden="true"
+                  >
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-lg font-display font-bold text-slate-950 mb-2.5">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed mb-6 flex-grow">
+                    {item.summary}
+                  </p>
+                  <span className="inline-flex items-center text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors mt-auto">
+                    Learn more
+                    <ArrowRight
+                      className="w-3.5 h-3.5 ml-1.5 group-hover:translate-x-1 transition-transform"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 4: How We Partner With Your Team */}
+      <section className="py-24 md:py-28 bg-alabaster border-y border-slate-200/70">
+        <div className="container mx-auto px-6">
+          <div className="max-w-2xl mb-14">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 mb-3">
+              How We Partner
+            </p>
+            <h2 className="section-heading font-display font-bold text-slate-950 mb-4">
+              Senior delivery built around your release cadence
+            </h2>
+            <p className="text-slate-600 leading-relaxed">
+              No hand-offs to junior teams or bloated discovery decks. You work directly with principal AI and Quality Engineering architects from day one.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+            {ENGAGEMENT_STEPS.map((phase) => (
+              <div
+                key={phase.step}
+                className={`pt-6 border-t-2 ${
+                  phase.active ? 'border-slate-950' : 'border-slate-300'
+                }`}
+              >
+                <p className="font-mono text-xs text-slate-500 mb-3">{phase.step}</p>
+                <h3 className="text-xl font-display font-bold text-slate-950 mb-3">
+                  {phase.title}
+                </h3>
+                <p className="text-slate-600 leading-relaxed">{phase.summary}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12 pt-8 border-t border-slate-200/80 flex flex-wrap items-center gap-6">
+            <Link
+              to="/how-we-engage"
+              className="inline-flex items-center text-sm font-semibold text-slate-950 hover:text-blue-600 transition-colors"
+            >
+              How We Engage
+              <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
+            </Link>
+            <Link
+              to="/pricing"
+              className="inline-flex items-center text-sm font-medium text-slate-600 hover:text-slate-950 transition-colors"
+            >
+              View Engagement Models &amp; Pricing
+              <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 5: Proprietary Accelerators (One Intentional Obsidian Band) */}
+      <section className="py-24 md:py-32 bg-obsidian text-white relative overflow-hidden">
+        <div
+          className="absolute -top-32 left-1/4 w-[38rem] h-[28rem] rounded-full bg-blue-600/10 blur-[140px] pointer-events-none"
+          aria-hidden="true"
+        />
+
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="max-w-2xl mb-14">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-300 mb-3">
+              Engineering Accelerators
+            </p>
+            <h2 className="section-heading font-display font-bold text-white mb-4">
+              Start from working infrastructure, not a blank repository
+            </h2>
+            <p className="text-slate-400 leading-relaxed text-base sm:text-lg">
+              Built in-house to solve recurring enterprise bottlenecks, our five proprietary platforms are brought directly into client engagements—or licensed standalone by your engineering teams.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
+            {productsList.map((product, index) => {
+              const copy = ACCELERATOR_COPY[product.slug] || {
+                category: product.badge,
+                summary: product.shortDesc,
+              };
+              const [name] = product.title.split('™');
+              const spanClass = index < 3 ? 'lg:col-span-2' : 'lg:col-span-3';
+              return (
+                <Link
+                  key={product.slug}
+                  to={`/products/${product.slug}`}
+                  onClick={() => trackEvent('card_click', 'Accelerator', product.title)}
+                  className={`${spanClass} group rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] hover:border-white/20 p-7 md:p-8 transition-all duration-300 flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400`}
+                >
+                  <span className="text-xs font-medium text-sky-300 mb-4">{copy.category}</span>
+                  <h3 className="text-xl font-display font-bold text-white mb-3">
+                    {name}
+                    <sup className="text-[0.55em] font-medium text-slate-400 ml-0.5">™</sup>
+                  </h3>
+                  <p className="text-sm text-slate-400 leading-relaxed mb-6 flex-grow max-w-xl">
+                    {copy.summary}
+                  </p>
+                  <span className="inline-flex items-center text-sm font-semibold text-white/90 group-hover:text-sky-300 transition-colors mt-auto">
+                    Explore platform
+                    <ArrowRight
+                      className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="mt-10 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm">
+            <p className="text-slate-400">
+              Evaluating build vs. buy for test automation and AI assurance?
+            </p>
+            <div className="flex flex-wrap items-center gap-6">
+              <Link
+                to="/products"
+                className="inline-flex items-center font-semibold text-white hover:text-sky-300 transition-colors"
+              >
+                View all platforms &amp; licensing
+                <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/roi-calculator"
+                className="inline-flex items-center font-medium text-slate-300 hover:text-white transition-colors"
+              >
+                Open ROI Calculator
+                <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 6: Selected Client Outcomes */}
+      <section id="outcomes" className="py-24 md:py-32 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 mb-3">
+                Client Outcomes
+              </p>
+              <h2 className="section-heading font-display font-bold text-slate-950 mb-0">
                 Measured engineering impact across regulated industries
               </h2>
             </div>
             <Link
               to="/case-studies"
-              className="inline-flex items-center text-sm font-semibold text-slate-900 underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900 shrink-0"
+              className="inline-flex items-center text-sm font-semibold text-slate-900 hover:text-blue-600 transition-colors shrink-0"
             >
               View all case studies
               <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             {ENTERPRISE_OUTCOMES.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
-                className="group bg-white rounded-2xl p-8 border border-slate-200 hover:border-primary/30 hover:shadow-premium-lg transition-all duration-300 flex flex-col"
+                className="group rounded-3xl border border-slate-200/80 bg-[#FAFAF9] hover:bg-white p-8 hover:border-slate-300 hover:shadow-elevated transition-all duration-300 flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
               >
-                <div className="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight tabular-nums">
+                <div className="font-display text-4xl md:text-5xl font-extrabold text-slate-950 tracking-tight tabular-nums">
                   {item.metric}
                 </div>
-                <div className="text-sm font-semibold text-primary mt-1 mb-6">{item.metricLabel}</div>
+                <div className="text-sm font-semibold text-blue-600 mt-1.5 mb-6">
+                  {item.metricLabel}
+                </div>
                 <p className="text-slate-600 leading-relaxed mb-8 flex-grow">{item.summary}</p>
-                <div className="pt-5 border-t border-slate-100 flex items-center justify-between gap-3 mt-auto">
-                  <span className="text-xs font-medium text-slate-500 leading-snug">{item.role}</span>
+                <div className="pt-5 border-t border-slate-200/70 flex items-center justify-between gap-3 mt-auto">
+                  <span className="text-xs font-medium text-slate-500 leading-snug">
+                    {item.role}
+                  </span>
                   <ArrowRight
-                    className="w-4 h-4 text-slate-400 group-hover:text-primary group-hover:translate-x-1 transition-all shrink-0"
+                    className="w-4 h-4 text-slate-400 group-hover:text-slate-950 group-hover:translate-x-1 transition-all shrink-0"
                     aria-hidden="true"
                   />
                 </div>
@@ -600,38 +626,96 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Bottom CTA Banner */}
-      <section className="section-y bg-brand-wash text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid-pattern opacity-[0.4] pointer-events-none" aria-hidden="true" />
-        <div className="container mx-auto px-6 text-center relative z-10">
-          <div className="max-w-3xl mx-auto">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300 mb-4">
-              Get started
-            </p>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 leading-tight tracking-tight text-white">
-              Ready to ship AI and software you can prove works?
-            </h2>
-            <p className="text-lg md:text-xl mb-10 text-slate-300 leading-relaxed">
-              Book a free architecture review covering AI Assurance, Harness &amp; Context Engineering, Ontology Creation, and Quality Engineering tailored to your stack.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Button
-                asChild
-                size="lg"
-                className="bg-white text-slate-900 hover:bg-slate-100 font-semibold text-base px-8 py-6 h-auto rounded-xl shadow-premium-lg min-w-[240px]"
+      {/* Section 7: Engineering Perspectives (Featured Technical Guides) */}
+      <section className="py-24 md:py-28 bg-alabaster border-t border-slate-200/70">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 mb-3">
+                Engineering Perspectives
+              </p>
+              <h2 className="section-heading font-display font-bold text-slate-950 mb-0">
+                Deep dives on reliable AI systems
+              </h2>
+            </div>
+            <Link
+              to="/blog"
+              className="inline-flex items-center text-sm font-semibold text-slate-900 hover:text-blue-600 transition-colors shrink-0"
+            >
+              All engineering guides
+              <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {featuredGuides.map((post) => (
+              <Link
+                key={post.slug}
+                to={`/blog/${post.slug}`}
+                className="group bg-white rounded-2xl border border-slate-200/80 p-7 hover:border-slate-300 hover:shadow-elevated transition-all duration-300 flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
               >
-                <Link to="/project-analysis">
-                  Start Free QE &amp; AI Audit
-                  <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold text-base px-8 py-6 h-auto rounded-xl min-w-[240px] border-0"
-              >
-                <Link to="/contact">Talk to an Architect</Link>
-              </Button>
+                <div className="flex items-center gap-2 text-xs font-medium text-slate-500 mb-4">
+                  <span className="text-blue-600 font-semibold">{post.category}</span>
+                  <span aria-hidden="true">•</span>
+                  <span>{post.readTime}</span>
+                </div>
+                <h3 className="text-lg font-display font-bold text-slate-950 leading-snug mb-3 group-hover:text-blue-600 transition-colors">
+                  {post.title}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-6 flex-grow">
+                  {post.excerpt}
+                </p>
+                <span className="inline-flex items-center text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors mt-auto">
+                  Read guide
+                  <ArrowRight
+                    className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform"
+                    aria-hidden="true"
+                  />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 8: Refined Inset Closing Consultation CTA */}
+      <section className="py-20 md:py-24 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="rounded-[2rem] bg-obsidian text-white px-8 py-14 md:px-16 md:py-20 text-center relative overflow-hidden border border-white/10">
+            <div
+              className="absolute -top-24 left-1/2 -translate-x-1/2 w-[36rem] h-[18rem] rounded-full bg-blue-600/15 blur-[120px] pointer-events-none"
+              aria-hidden="true"
+            />
+            <div className="relative z-10 max-w-2xl mx-auto">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-300 mb-4">
+                Start a Conversation
+              </p>
+              <h2 className="section-heading font-display font-bold text-white mb-5">
+                Ready to ship AI and software you can prove works?
+              </h2>
+              <p className="text-base sm:text-lg text-slate-400 leading-relaxed mb-10">
+                Schedule a complimentary architecture review covering AI Assurance, Harness &amp; Context Engineering, Ontology Creation, and Quality Engineering tailored to your stack.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <Button
+                  asChild
+                  size="lg"
+                  className="w-full sm:w-auto bg-white text-slate-950 hover:bg-slate-100 font-semibold px-7 py-3.5 min-h-[3.125rem] h-auto rounded-full border-0 text-sm sm:text-base transition-all"
+                >
+                  <Link to="/project-analysis">
+                    Book a Free Consultation
+                    <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="w-full sm:w-auto bg-transparent text-white border-white/20 hover:bg-white/10 hover:text-white font-semibold px-7 py-3.5 min-h-[3.125rem] h-auto rounded-full text-sm sm:text-base transition-all"
+                >
+                  <Link to="/contact">Talk to an Architect</Link>
+                </Button>
+              </div>
             </div>
           </div>
         </div>

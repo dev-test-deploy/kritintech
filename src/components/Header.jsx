@@ -128,7 +128,7 @@ export function Header() {
     >
       <Link
         to={parentPath}
-        className="flex items-center space-x-1 text-gray-700 hover:text-primary font-medium py-2 whitespace-nowrap"
+        className="flex items-center gap-1 text-slate-600 hover:text-slate-950 font-medium py-2 whitespace-nowrap transition-colors"
         onClick={() => handleNavClick(label, 'Dropdown Parent')}
         aria-haspopup="true"
         aria-expanded={activeDropdown === key}
@@ -136,7 +136,7 @@ export function Header() {
         <span>{label}</span>
         <ChevronDown
           className={`w-3.5 h-3.5 transition-transform duration-200 ${
-            activeDropdown === key ? 'rotate-180 text-primary' : 'group-hover:rotate-180'
+            activeDropdown === key ? 'rotate-180 text-slate-950' : 'text-slate-400 group-hover:rotate-180 group-hover:text-slate-700'
           }`}
           aria-hidden="true"
         />
@@ -148,7 +148,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.16 }}
-            className="absolute top-full left-0 w-72 bg-white border border-slate-100 rounded-2xl shadow-xl py-2.5 z-50 mt-0.5"
+            className="absolute top-full left-0 w-72 bg-white border border-slate-200/80 rounded-2xl shadow-elevated p-2 z-50 mt-0.5"
             role="menu"
           >
             {items.map((item) => (
@@ -156,7 +156,7 @@ export function Header() {
                 <Link
                   role="menuitem"
                   to={item.path}
-                  className="block px-5 py-2 text-sm text-slate-600 hover:text-primary hover:bg-slate-50 font-medium transition-colors"
+                  className="block rounded-xl px-3.5 py-2 text-sm text-slate-600 hover:text-slate-950 hover:bg-slate-50 font-medium transition-colors"
                   onClick={() => handleNavClick(item.title, `Dropdown ${label}`)}
                 >
                   {item.title}
@@ -231,16 +231,16 @@ export function Header() {
       </a>
 
       <header
-        className={`fixed top-0 inset-x-0 border-b border-gray-100 z-50 ${
-          mobileOpen ? 'bg-white' : 'bg-white/95 backdrop-blur-md'
+        className={`fixed top-0 inset-x-0 border-b border-slate-200/70 z-50 ${
+          mobileOpen ? 'bg-white' : 'bg-white/90 backdrop-blur-md'
         }`}
         role="banner"
       >
         <div className="container mx-auto px-4 xl:px-6 relative">
-          <div className="flex items-center justify-between gap-3 xl:gap-4 h-16 md:h-20">
+          <div className="flex items-center justify-between gap-3 xl:gap-6 h-16 md:h-[4.5rem]">
             <Link
               to="/"
-              className="flex items-center shrink-0 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-lg"
+              className="flex items-center shrink-0 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2 rounded-lg"
               onClick={() => handleNavClick('Logo')}
               aria-label="Kritin Tech Home"
             >
@@ -248,7 +248,7 @@ export function Header() {
             </Link>
 
             <nav className="hidden lg:flex items-center h-full" aria-label="Primary Navigation">
-              <ul className="flex items-center space-x-3 xl:space-x-6 text-[13.5px] xl:text-[15px] h-full">
+              <ul className="flex items-center space-x-3.5 xl:space-x-6 text-[13.5px] xl:text-[14.5px] h-full">
                 {renderDesktopDropdown('Services', 'services', NAV_MENUS.services, '/services')}
                 {renderDesktopDropdown(
                   'AI Solutions',
@@ -263,7 +263,7 @@ export function Header() {
                   <Link
                     to="/pricing"
                     onClick={() => handleNavClick('Pricing')}
-                    className="text-gray-700 hover:text-primary font-medium whitespace-nowrap"
+                    className="text-slate-600 hover:text-slate-950 font-medium whitespace-nowrap transition-colors"
                   >
                     Pricing
                   </Link>
@@ -272,7 +272,7 @@ export function Header() {
                   <Link
                     to="/about"
                     onClick={() => handleNavClick('About')}
-                    className="text-gray-700 hover:text-primary font-medium whitespace-nowrap"
+                    className="text-slate-600 hover:text-slate-950 font-medium whitespace-nowrap transition-colors"
                   >
                     About
                   </Link>
@@ -280,27 +280,23 @@ export function Header() {
               </ul>
             </nav>
 
-            <div className="hidden lg:flex items-center space-x-2 xl:space-x-3 shrink-0">
-              <Button
-                asChild
-                variant="outline"
-                size="sm"
-                className="border-primary text-primary hover:bg-primary/10 h-9 px-3 xl:px-4 font-semibold whitespace-nowrap"
+            <div className="hidden lg:flex items-center space-x-1.5 xl:space-x-2.5 shrink-0">
+              <Link
+                to="/contact"
+                onClick={() => handleCtaClick('Contact Sales')}
+                className="text-sm font-medium text-slate-700 hover:text-slate-950 px-3 py-2 rounded-full hover:bg-slate-100/80 transition-colors whitespace-nowrap"
               >
-                <Link to="/contact" onClick={() => handleCtaClick('Contact Sales')}>
-                  <span className="xl:hidden">Contact</span>
-                  <span className="hidden xl:inline">Contact Sales</span>
-                </Link>
-              </Button>
+                Contact
+              </Link>
               <Button
                 asChild
                 size="sm"
-                className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-3.5 xl:px-5 h-9 shadow-sm transition-transform hover:-translate-y-0.5 font-semibold whitespace-nowrap"
+                className="bg-slate-950 text-white hover:bg-slate-800 rounded-full px-4 xl:px-5 min-h-[2.375rem] h-auto py-2 text-sm shadow-soft transition-all font-semibold whitespace-nowrap"
               >
-                <Link to="/project-analysis" onClick={() => handleCtaClick('Start Free Assessment')}>
-                  <span className="xl:hidden">Get Started</span>
-                  <span className="hidden xl:inline">Start Free QE Assessment</span>
-                  <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
+                <Link to="/project-analysis" onClick={() => handleCtaClick('Book a Consultation')}>
+                  <span className="xl:hidden">Book Audit</span>
+                  <span className="hidden xl:inline">Book a Consultation</span>
+                  <ArrowRight className="w-3.5 h-3.5 ml-1.5" aria-hidden="true" />
                 </Link>
               </Button>
             </div>
@@ -329,7 +325,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="lg:hidden fixed inset-x-0 top-16 md:top-20 bottom-0 z-40 bg-white border-t border-slate-100 overflow-y-auto overscroll-contain shadow-2xl"
+            className="lg:hidden fixed inset-x-0 top-16 md:top-[4.5rem] bottom-0 z-40 bg-white border-t border-slate-100 overflow-y-auto overscroll-contain shadow-2xl"
           >
             <nav className="container mx-auto flex flex-col px-6 py-5 space-y-2 pb-16" aria-label="Mobile Navigation">
                 <Link
@@ -401,23 +397,23 @@ export function Header() {
                 <div className="pt-4 flex flex-col gap-3">
                   <Button
                     asChild
-                    className="bg-primary text-primary-foreground py-6 text-base font-bold w-full shadow-md rounded-xl"
+                    className="bg-slate-950 hover:bg-slate-800 text-white py-3.5 min-h-[3rem] h-auto text-base font-semibold w-full shadow-soft rounded-full"
                   >
                     <Link
                       to="/project-analysis"
                       onClick={() => {
-                        handleCtaClick('Mobile Start Free Assessment');
+                        handleCtaClick('Mobile Book a Consultation');
                         setMobileOpen(false);
                       }}
                     >
-                      Start Free QE Assessment
-                      <ArrowRight className="w-5 h-5 ml-2" aria-hidden="true" />
+                      Book a Consultation
+                      <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
                     </Link>
                   </Button>
                   <Button
                     asChild
                     variant="outline"
-                    className="border-slate-300 text-slate-800 py-5 text-base font-semibold w-full rounded-xl"
+                    className="border-slate-200 text-slate-900 hover:bg-slate-50 py-3.5 min-h-[3rem] h-auto text-base font-semibold w-full rounded-full"
                   >
                     <Link
                       to="/roi-calculator"

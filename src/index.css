@@ -6,19 +6,19 @@
   :root {
     --background: 0 0% 100%;
     --foreground: 222 47% 11%;
-    --primary: 217 91% 60%;
+    --primary: 221 83% 53%;
     --primary-foreground: 0 0% 100%;
     --secondary: 210 20% 96%;
     --secondary-foreground: 210 100% 20%;
     --muted: 210 20% 96%;
     --muted-foreground: 215 25% 40%;
-    --accent: 217 91% 60%;
+    --accent: 221 83% 53%;
     --accent-foreground: 210 100% 30%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
     --border: 214 32% 91%;
     --input: 214 32% 91%;
-    --ring: 217 91% 60%;
+    --ring: 221 83% 53%;
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
@@ -40,16 +40,80 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    line-height: 1.6;
+    line-height: 1.65;
     letter-spacing: -0.011em;
+    overflow-wrap: break-word;
     text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-bold text-foreground;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
     margin-bottom: 0.75rem;
-    line-height: 1.15;
+    line-height: 1.12;
     letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  h1, h2 {
+    letter-spacing: -0.03em;
+  }
+
+  h3, h4 {
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Studio Editorial Typography & Surface Tokens */
+.hero-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: clamp(2.25rem, 1.5rem + 2.8vw, 4.125rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.section-heading {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.bg-alabaster {
+  background-color: #fafaf9;
+}
+
+.bg-obsidian {
+  background-color: #090e1a;
+}
+
+.hero-canvas-light {
+  background:
+    radial-gradient(60% 55% at 50% 0%, rgba(37, 99, 235, 0.085) 0%, rgba(14, 165, 233, 0.04) 42%, transparent 72%),
+    linear-gradient(180deg, #fafaf9 0%, #ffffff 68%, #ffffff 100%);
+}
+
+.hero-grid-hairline {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 15%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 15%, #000 35%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
