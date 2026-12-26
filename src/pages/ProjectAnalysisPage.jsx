@@ -197,7 +197,7 @@ export function ProjectAnalysisPage() {
           ))}
         </div>
 
-        <div className="bg-white dark:bg-[#11141B] rounded-[4px] p-8 md:p-12 border border-slate-200 dark:border-white/10">
+        <div className="bg-white dark:bg-[#161617] rounded-2xl p-8 md:p-12 border border-slate-200 dark:border-white/10">
           <AnimatePresence mode="wait">
             {step === 1 && (
               <motion.div
@@ -207,7 +207,7 @@ export function ProjectAnalysisPage() {
                 exit={{ opacity: 0, x: -20 }}
                 className="space-y-6"
               >
-                <h2 className="text-2xl font-bold text-[#111317] dark:text-white">Step 1: Contact Information</h2>
+                <h2 className="text-2xl font-bold text-[#1D1D1F] dark:text-white">Step 1: Contact Information</h2>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="wiz-name" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
@@ -299,7 +299,7 @@ export function ProjectAnalysisPage() {
                 className="space-y-6"
               >
                 <div>
-                  <h2 className="text-2xl font-bold text-[#111317] dark:text-white mb-1">
+                  <h2 className="text-2xl font-bold text-[#1D1D1F] dark:text-white mb-1">
                     Step 2: Select QA &amp; Agentic AI Services
                   </h2>
                   <p className="text-sm text-slate-500 dark:text-slate-400">Select all capabilities relevant to your project.</p>
@@ -322,7 +322,7 @@ export function ProjectAnalysisPage() {
                         onClick={() => toggleMultiSelect('services', srv)}
                         className={`text-left p-4 rounded-xl border-2 transition-all flex items-center justify-between gap-2 ${
                           selected
-                            ? 'border-primary bg-primary/5 font-bold text-[#111317] dark:text-white'
+                            ? 'border-primary bg-primary/5 font-bold text-[#1D1D1F] dark:text-white'
                             : 'border-slate-200 dark:border-white/10 hover:border-slate-300 text-slate-700 dark:text-slate-300'
                         }`}
                       >
@@ -334,7 +334,7 @@ export function ProjectAnalysisPage() {
                 </div>
 
                 <div className="pt-4">
-                  <h3 className="font-bold text-[#111317] dark:text-white mb-3 text-base">
+                  <h3 className="font-bold text-[#1D1D1F] dark:text-white mb-3 text-base">
                     Target Application Platforms (Optional)
                   </h3>
                   <div className="flex flex-wrap gap-2.5">
@@ -345,10 +345,10 @@ export function ProjectAnalysisPage() {
                           key={plat}
                           type="button"
                           onClick={() => toggleMultiSelect('platforms', plat)}
-                          className={`px-4 py-2 rounded-[4px] border text-xs font-semibold transition-colors ${
+                          className={`px-4 py-2 rounded-2xl border text-xs font-semibold transition-colors ${
                             selected
                               ? 'bg-[#111317] text-white border-[#111317] dark:bg-white dark:text-[#0A0C10] dark:border-white'
-                              : 'bg-white dark:bg-white dark:bg-[#0A0C10]/5 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-white/15 hover:border-slate-400'
+                              : 'bg-white dark:bg-white dark:bg-black/5 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-white/15 hover:border-slate-400'
                           }`}
                         >
                           {plat}
@@ -368,7 +368,7 @@ export function ProjectAnalysisPage() {
                 exit={{ opacity: 0, x: -20 }}
                 className="space-y-6"
               >
-                <h2 className="text-2xl font-bold text-[#111317] dark:text-white">Step 3: Project Scope &amp; Timeline</h2>
+                <h2 className="text-2xl font-bold text-[#1D1D1F] dark:text-white">Step 3: Project Scope &amp; Timeline</h2>
 
                 <div>
                   <label htmlFor="wiz-timeline" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
@@ -376,7 +376,7 @@ export function ProjectAnalysisPage() {
                   </label>
                   <select
                     id="wiz-timeline"
-                    className={`w-full h-11 rounded-md border border-input px-3 bg-white dark:bg-[#0A0C10] text-sm ${
+                    className={`w-full h-11 rounded-md border border-input px-3 bg-white dark:bg-black text-sm ${
                       errors.timeline ? 'input-error' : ''
                     }`}
                     value={formData.timeline}
@@ -403,7 +403,7 @@ export function ProjectAnalysisPage() {
                         onClick={() => setFormData({ ...formData, engagement: eng })}
                         className={`text-left p-4 rounded-xl border-2 text-sm font-medium transition-all ${
                           formData.engagement === eng
-                            ? 'border-primary bg-primary/5 font-bold text-[#111317] dark:text-white'
+                            ? 'border-primary bg-primary/5 font-bold text-[#1D1D1F] dark:text-white'
                             : 'border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300'
                         }`}
                       >
@@ -420,7 +420,7 @@ export function ProjectAnalysisPage() {
                   </label>
                   <select
                     id="wiz-budget"
-                    className="w-full h-11 rounded-md border border-input px-3 bg-white dark:bg-[#0A0C10] text-sm"
+                    className="w-full h-11 rounded-md border border-input px-3 bg-white dark:bg-black text-sm"
                     value={formData.budget}
                     onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                   >
@@ -443,7 +443,7 @@ export function ProjectAnalysisPage() {
                 exit={{ opacity: 0, x: -20 }}
                 className="space-y-6"
               >
-                <h2 className="text-2xl font-bold text-[#111317] dark:text-white">Step 4: Final Details &amp; Review</h2>
+                <h2 className="text-2xl font-bold text-[#1D1D1F] dark:text-white">Step 4: Final Details &amp; Review</h2>
                 <div>
                   <label htmlFor="wiz-details" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
                     Additional Technical Context or Pain Points
@@ -458,8 +458,8 @@ export function ProjectAnalysisPage() {
                   />
                 </div>
 
-                <div className="bg-[#F6F6F4] dark:bg-white/5 p-6 rounded-[4px] border border-slate-200 dark:border-white/10 space-y-2 text-sm">
-                  <h3 className="font-bold text-[#111317] dark:text-white mb-3 text-base">Assessment Summary</h3>
+                <div className="bg-[#F5F5F7] dark:bg-white/5 p-6 rounded-2xl border border-slate-200 dark:border-white/10 space-y-2 text-sm">
+                  <h3 className="font-bold text-[#1D1D1F] dark:text-white mb-3 text-base">Assessment Summary</h3>
                   <p>
                     <strong className="text-slate-800 dark:text-slate-200">Contact:</strong> {formData.name} ({formData.email}) —{' '}
                     {formData.company}

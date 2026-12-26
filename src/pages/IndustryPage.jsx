@@ -17,7 +17,7 @@ export function IndustryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
+    <div className="min-h-screen bg-white dark:bg-black">
       <SEO
         title={`Quality Engineering for ${industry.name} | Kritin Tech`}
         description={`${industry.hero}. ${industry.description}`}
@@ -53,7 +53,7 @@ export function IndustryPage() {
                   {industry.challenges.map((challenge) => (
                     <div
                       key={challenge}
-                      className="flex items-start gap-3 bg-white dark:bg-[#11141B] p-5 rounded-[4px] border border-slate-200/80 dark:border-white/10"
+                      className="flex items-start gap-3 bg-white dark:bg-[#161617] p-5 rounded-2xl border border-slate-200/80 dark:border-white/10"
                     >
                       <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" aria-hidden="true" />
                       <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -64,13 +64,13 @@ export function IndustryPage() {
                 </div>
               </div>
 
-              <div className="bg-white dark:bg-[#11141B] p-6 rounded-[4px] border border-slate-200/80 dark:border-white/10">
+              <div className="bg-white dark:bg-[#161617] p-6 rounded-2xl border border-slate-200/80 dark:border-white/10">
                 <QualityLabDiagram />
               </div>
             </div>
 
             <div className="lg:col-span-6 space-y-6 sticky top-28">
-              <div className="bg-white dark:bg-[#11141B] p-8 rounded-[4px] border border-slate-200/80 dark:border-white/10">
+              <div className="bg-white dark:bg-[#161617] p-8 rounded-2xl border border-slate-200/80 dark:border-white/10">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-600 dark:text-emerald-400 mb-2">
                   Our Approach
                 </p>
@@ -87,16 +87,16 @@ export function IndustryPage() {
                 </ul>
               </div>
 
-              <div className="bg-[#F6F6F4] dark:bg-[#11141B] text-[#111317] dark:text-white p-8 rounded-[4px] border-l-2 border-[#111317] dark:border-white border-y border-r border-y-slate-200 border-r-slate-200 dark:border-y-white/10 dark:border-r-white/10">
+              <div className="bg-[#F5F5F7] dark:bg-[#161617] text-[#1D1D1F] dark:text-white p-8 rounded-2xl border-l-2 border-[#111317] dark:border-white border-y border-r border-y-slate-200 border-r-slate-200 dark:border-y-white/10 dark:border-r-white/10">
                 <p className="font-mono text-xs uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mb-3">
                   / REPRESENTATIVE OUTCOME
                 </p>
-                <p className="text-base sm:text-lg text-[#111317] dark:text-slate-100 leading-relaxed mb-6">
+                <p className="text-base sm:text-lg text-[#1D1D1F] dark:text-slate-100 leading-relaxed mb-6">
                   “{industry.caseStudy}”
                 </p>
                 <Link
                   to={industry.caseStudySlug ? `/case-studies/${industry.caseStudySlug}` : '/case-studies'}
-                  className="inline-flex items-center text-sm font-medium text-[#111317] dark:text-white underline underline-offset-4 decoration-slate-400"
+                  className="inline-flex items-center text-sm font-medium text-[#1D1D1F] dark:text-white underline underline-offset-4 decoration-slate-400"
                 >
                   Read case study
                   <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />

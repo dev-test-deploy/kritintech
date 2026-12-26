@@ -78,7 +78,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#F6F6F4] dark:bg-[#0A0C10] text-slate-600 dark:text-slate-400 py-16 md:py-20 border-t border-slate-200 dark:border-white/10 transition-colors" role="contentinfo">
+    <footer className="bg-[#F5F5F7] dark:bg-black text-[#6E6E73] dark:text-[#A1A1A6] py-16 md:py-20 border-t border-black/[0.06] dark:border-white/[0.08] transition-colors" role="contentinfo">
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Column 1: QA & AI Services */}
@@ -501,19 +501,19 @@ export function Footer() {
               <a
                 href="tel:+19259685244"
                 onClick={() => trackEvent('contact_click', 'Footer', 'Phone')}
-                className="flex items-center hover:text-white transition-colors"
+                className="flex items-center hover:text-[#1D1D1F] dark:hover:text-white transition-colors"
                 aria-label="Call Kritin Tech Support at +1 (925) 968-5244"
               >
-                <Phone className="w-4 h-4 mr-2.5 text-primary shrink-0" aria-hidden="true" />
+                <Phone className="w-4 h-4 mr-2.5 text-[#0066CC] dark:text-[#2997FF] shrink-0" aria-hidden="true" />
                 +1 (925) 968-5244
               </a>
               <a
                 href="mailto:sales@kritintech.com"
                 onClick={() => trackEvent('contact_click', 'Footer', 'Email Sales')}
-                className="flex items-center hover:text-white transition-colors"
+                className="flex items-center hover:text-[#1D1D1F] dark:hover:text-white transition-colors"
                 aria-label="Email Kritin Tech Sales Team at sales@kritintech.com"
               >
-                <Mail className="w-4 h-4 mr-2.5 text-primary shrink-0" aria-hidden="true" />
+                <Mail className="w-4 h-4 mr-2.5 text-[#0066CC] dark:text-[#2997FF] shrink-0" aria-hidden="true" />
                 sales@kritintech.com
               </a>
               <div className="flex items-start">
@@ -541,14 +541,14 @@ export function Footer() {
                   required
                   maxLength={120}
                   disabled={submitting}
-                  className="bg-white dark:bg-white/5 border-slate-300 dark:border-white/15 text-[#111317] dark:text-white placeholder:text-slate-400 rounded-[4px]"
+                  className="bg-white dark:bg-[#161617] border-black/10 dark:border-white/15 text-[#1D1D1F] dark:text-white placeholder:text-[#6E6E73] dark:placeholder:text-[#A1A1A6] rounded-xl"
                 />
                 <Button
                   type="submit"
                   size="icon"
                   disabled={submitting}
                   aria-label="Submit Newsletter Subscription"
-                  className="shrink-0"
+                  className="shrink-0 h-11 w-11"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />
                 </Button>
@@ -562,7 +562,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow Kritin Tech on LinkedIn"
-                className="w-9 h-9 rounded-[4px] border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 text-[#111317] dark:text-white flex items-center justify-center hover:bg-[#111317] hover:text-white dark:hover:bg-white dark:hover:text-[#0A0C10] transition-colors"
+                className="w-9 h-9 rounded-full border border-black/10 dark:border-white/15 bg-white dark:bg-[#161617] text-[#1D1D1F] dark:text-white flex items-center justify-center hover:bg-[#1D1D1F] hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
               >
                 <Linkedin className="w-4 h-4" aria-hidden="true" />
               </a>
@@ -572,7 +572,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow Kritin Tech on X (Twitter)"
-                className="w-9 h-9 rounded-[4px] border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 text-[#111317] dark:text-white flex items-center justify-center hover:bg-[#111317] hover:text-white dark:hover:bg-white dark:hover:text-[#0A0C10] transition-colors"
+                className="w-9 h-9 rounded-full border border-black/10 dark:border-white/15 bg-white dark:bg-[#161617] text-[#1D1D1F] dark:text-white flex items-center justify-center hover:bg-[#1D1D1F] hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
               >
                 <Twitter className="w-4 h-4" aria-hidden="true" />
               </a>
@@ -582,7 +582,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Explore Kritin Tech on GitHub"
-                className="w-9 h-9 rounded-[4px] border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 text-[#111317] dark:text-white flex items-center justify-center hover:bg-[#111317] hover:text-white dark:hover:bg-white dark:hover:text-[#0A0C10] transition-colors"
+                className="w-9 h-9 rounded-full border border-black/10 dark:border-white/15 bg-white dark:bg-[#161617] text-[#1D1D1F] dark:text-white flex items-center justify-center hover:bg-[#1D1D1F] hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
               >
                 <Github className="w-4 h-4" aria-hidden="true" />
               </a>

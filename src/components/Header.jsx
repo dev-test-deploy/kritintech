@@ -178,7 +178,7 @@ export function Header() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.16 }}
-              className="absolute top-full left-0 w-[37rem] bg-white dark:bg-[#0D1016] border border-slate-200 dark:border-white/15 rounded-[4px] shadow-soft p-5 z-50 mt-0.5"
+              className="absolute top-full left-0 w-[37rem] bg-white/95 dark:bg-[#161617]/95 backdrop-blur-xl border border-black/[0.08] dark:border-white/[0.12] rounded-2xl shadow-[0_20px_50px_-12px_rgba(0,0,0,0.14)] p-5 z-50 mt-1"
               role="menu"
             >
               <div className="grid grid-cols-2 gap-6">
@@ -267,7 +267,7 @@ export function Header() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.16 }}
-              className="absolute top-full left-0 w-72 bg-white dark:bg-[#0D1016] border border-slate-200 dark:border-white/15 rounded-[4px] shadow-soft p-2 z-50 mt-0.5"
+              className="absolute top-full left-0 w-72 bg-white/95 dark:bg-[#161617]/95 backdrop-blur-xl border border-black/[0.08] dark:border-white/[0.12] rounded-2xl shadow-[0_20px_50px_-12px_rgba(0,0,0,0.14)] p-2 z-50 mt-1"
               role="menu"
             >
               {menu.items.map((item) => (
@@ -370,10 +370,10 @@ export function Header() {
       </a>
 
       <header
-        className={`fixed top-0 inset-x-0 border-b border-slate-200/70 dark:border-white/10 z-50 transition-colors ${
+        className={`fixed top-0 inset-x-0 border-b border-black/[0.06] dark:border-white/[0.08] z-50 transition-colors ${
           mobileOpen
-            ? 'bg-white dark:bg-[#0A0C10]'
-            : 'bg-white/90 dark:bg-[#0A0C10]/90 backdrop-blur-md'
+            ? 'bg-white dark:bg-black'
+            : 'apple-glass'
         }`}
         role="banner"
       >
@@ -435,7 +435,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="lg:hidden fixed inset-x-0 top-16 md:top-[4.5rem] bottom-0 z-40 bg-white dark:bg-[#0A0C10] border-t border-slate-100 dark:border-white/10 overflow-y-auto overscroll-contain shadow-2xl"
+            className="lg:hidden fixed inset-x-0 top-16 md:top-[4.5rem] bottom-0 z-40 bg-white dark:bg-black border-t border-black/[0.06] dark:border-white/[0.08] overflow-y-auto overscroll-contain shadow-2xl"
           >
             <nav className="container mx-auto flex flex-col px-6 py-4 pb-16" aria-label="Mobile Navigation">
               {renderMobileGroup('Services', 'mob-services', MEGA_MENUS.services.columns, MEGA_MENUS.services.footer)}

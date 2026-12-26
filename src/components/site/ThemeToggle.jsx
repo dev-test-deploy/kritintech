@@ -106,7 +106,7 @@ export function ThemeToggle({ className = '' }) {
       onClick={toggle}
       aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-      className={`inline-flex items-center justify-center w-10 h-10 rounded-[4px] border border-slate-300 dark:border-white/15 bg-transparent text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${className}`}
+      className={`inline-flex items-center justify-center w-10 h-10 rounded-full border border-black/10 dark:border-white/15 bg-transparent text-[#1D1D1F] dark:text-[#F5F5F7] hover:bg-black/[0.04] dark:hover:bg-white/10 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${className}`}
     >
       {isDark ? (
         <Sun className="w-4 h-4" aria-hidden="true" />

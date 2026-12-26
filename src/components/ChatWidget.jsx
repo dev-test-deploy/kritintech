@@ -84,7 +84,7 @@ export function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.18 }}
-            className="absolute bottom-16 right-0 w-[calc(100vw-2.5rem)] max-w-sm bg-white dark:bg-[#11141B] rounded-[4px] shadow-soft border border-slate-300 dark:border-white/15 overflow-hidden mb-3"
+            className="absolute bottom-16 right-0 w-[calc(100vw-2.5rem)] max-w-sm bg-white/95 dark:bg-[#161617]/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-black/[0.08] dark:border-white/[0.12] overflow-hidden mb-3"
             role="dialog"
             aria-label="Talk to a Kritin Tech Architect"
           >
@@ -100,7 +100,7 @@ export function ChatWidget() {
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="text-slate-500 hover:text-[#111317] dark:text-slate-400 dark:hover:text-white transition-colors p-1.5 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-[4px]"
+                className="text-[#6E6E73] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:text-white transition-colors p-1.5 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full hover:bg-black/[0.05] dark:hover:bg-white/10"
                 aria-label="Close architect inquiry panel"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
@@ -194,7 +194,7 @@ export function ChatWidget() {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="h-11 px-4 bg-[#111317] dark:bg-[#F3F4F6] text-white dark:text-[#0A0C10] rounded-[4px] flex items-center gap-2 border border-transparent hover:bg-[#262B35] dark:hover:bg-white transition-colors text-xs sm:text-sm font-medium"
+        className="h-11 px-5 bg-[#1D1D1F] dark:bg-[#F5F5F7] text-white dark:text-[#1D1D1F] rounded-full shadow-[0_8px_24px_-6px_rgba(0,0,0,0.28)] flex items-center gap-2 border border-black/10 dark:border-white/20 hover:bg-[#333336] dark:hover:bg-white transition-all duration-200 active:scale-[0.98] text-xs sm:text-sm font-medium"
         aria-label={isOpen ? 'Close architect inquiry panel' : 'Talk to an architect'}
       >
         {isOpen ? (

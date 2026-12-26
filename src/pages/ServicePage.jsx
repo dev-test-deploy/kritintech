@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
-import { CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SEO, buildCanonicalUrl } from '@/components/SEO';
 import { PageHero } from '@/components/site/PageHero';
@@ -83,7 +83,7 @@ export function ServicePage() {
       : null;
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0A0C10] pb-20 lg:pb-0">
+    <div className="min-h-screen bg-white dark:bg-black pb-20 lg:pb-0">
       <SEO
         title={`${service.title} Services | Kritin Tech`}
         description={`${service.description} Discover how Kritin Tech’s ${service.title} and ${service.inHouseProduct.name} accelerate enterprise delivery.`}
@@ -112,40 +112,40 @@ export function ServicePage() {
       />
 
       {/* Main 6-Part Buyer Body */}
-      <div className="bg-alabaster border-b border-slate-200/70 dark:border-white/10 py-16 md:py-24">
+      <div className="bg-[#F5F5F7] dark:bg-[#0D0D10] border-b border-black/[0.06] dark:border-white/[0.08] py-16 md:py-24">
         <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-8 space-y-10">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div className="lg:col-span-8 space-y-8">
               {/* 2. The Problem & Reference Architecture */}
-              <section className="bg-white dark:bg-[#11141B] p-7 sm:p-10 rounded-[4px] border border-slate-200 dark:border-white/10">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 mb-2">
+              <section className="apple-card p-7 sm:p-10">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0066CC] dark:text-[#2997FF] mb-2.5">
                   The Challenge &amp; Architecture
                 </p>
-                <h2 className="text-2xl md:text-3xl font-display font-bold mb-5 text-slate-950 dark:text-white">
+                <h2 className="text-2xl md:text-3xl font-display font-semibold mb-4 text-[#1D1D1F] dark:text-[#F5F5F7]">
                   Built for production reliability, not demos
                 </h2>
-                <p className="text-slate-600 dark:text-slate-300 leading-relaxed text-base sm:text-lg mb-8">
+                <p className="text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed text-base sm:text-lg mb-8">
                   {service.details}
                 </p>
                 <ServiceDiagram slug={service.slug} />
               </section>
 
               {/* 3. What You Deliver */}
-              <section className="bg-white dark:bg-[#11141B] p-7 sm:p-10 rounded-[4px] border border-slate-200 dark:border-white/10">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 mb-2">
+              <section className="apple-card p-7 sm:p-10">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0066CC] dark:text-[#2997FF] mb-2.5">
                   Deliverables
                 </p>
-                <h2 className="text-2xl md:text-3xl font-display font-bold mb-6 text-slate-950 dark:text-white">
+                <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-[#1D1D1F] dark:text-[#F5F5F7]">
                   What our engineering pod ships
                 </h2>
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="grid sm:grid-cols-2 gap-3.5">
                   {service.features.map((feat) => (
                     <div
                       key={feat}
-                      className="flex items-start gap-3 p-4 rounded-[4px] bg-[#FAFAF9] dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10"
+                      className="flex items-start gap-3 p-4 rounded-xl bg-[#F5F5F7] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.08]"
                     >
                       <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
-                      <span className="font-medium text-sm sm:text-base text-slate-900 dark:text-slate-100">
+                      <span className="font-medium text-sm sm:text-base text-[#1D1D1F] dark:text-[#F5F5F7]">
                         {feat}
                       </span>
                     </div>
@@ -154,11 +154,11 @@ export function ServicePage() {
               </section>
 
               {/* 4. Engagement Timeline */}
-              <section className="bg-white dark:bg-[#11141B] p-7 sm:p-10 rounded-[4px] border border-slate-200 dark:border-white/10">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 mb-2">
+              <section className="apple-card p-7 sm:p-10">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0066CC] dark:text-[#2997FF] mb-2.5">
                   How We Deliver
                 </p>
-                <h2 className="text-2xl md:text-3xl font-display font-bold mb-8 text-slate-950 dark:text-white">
+                <h2 className="text-2xl md:text-3xl font-display font-semibold mb-8 text-[#1D1D1F] dark:text-[#F5F5F7]">
                   Typical engagement timeline
                 </h2>
                 <div className="grid sm:grid-cols-3 gap-6">
@@ -166,16 +166,16 @@ export function ServicePage() {
                     <div
                       key={step.phase}
                       className={`pt-5 border-t-2 ${
-                        i === 0 ? 'border-slate-950 dark:border-white' : 'border-slate-200 dark:border-white/15'
+                        i === 0 ? 'border-[#0071E3] dark:border-[#2997FF]' : 'border-black/[0.08] dark:border-white/[0.14]'
                       }`}
                     >
-                      <p className="font-mono text-xs text-slate-500 dark:text-slate-400 mb-2">
+                      <p className="font-mono text-xs text-[#6E6E73] dark:text-[#A1A1A6] mb-2">
                         {step.phase}
                       </p>
-                      <h3 className="text-base font-display font-bold text-slate-950 dark:text-white mb-2">
+                      <h3 className="text-base font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mb-2">
                         {step.title}
                       </h3>
-                      <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                      <p className="text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">
                         {step.desc}
                       </p>
                     </div>
@@ -185,31 +185,31 @@ export function ServicePage() {
 
               {/* 5. Proof: Matched Case Study */}
               {proofCase && (
-                <section className="bg-white dark:bg-[#11141B] p-7 sm:p-10 rounded-[4px] border border-slate-200 dark:border-white/10">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 mb-2">
+                <section className="apple-card p-7 sm:p-10">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0066CC] dark:text-[#2997FF] mb-2.5">
                     Representative Proof
                   </p>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-                    <h2 className="text-2xl font-display font-bold text-slate-950 dark:text-white mb-0">
+                    <h2 className="text-2xl font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mb-0">
                       {proofCase.title}
                     </h2>
-                    <span className="text-xs font-mono text-slate-500 dark:text-slate-400 shrink-0">
+                    <span className="text-xs font-mono text-[#6E6E73] dark:text-[#A1A1A6] shrink-0">
                       {proofCase.duration} • {proofCase.industry}
                     </span>
                   </div>
-                  <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                  <p className="text-sm sm:text-base text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed mb-6">
                     {proofCase.results}
                   </p>
                   <div className="grid grid-cols-3 gap-4 mb-6">
                     {proofCase.metrics.map((m) => (
                       <div
                         key={m.label}
-                        className="rounded-[4px] bg-[#FAFAF9] dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 p-4"
+                        className="rounded-xl bg-[#F5F5F7] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.08] p-4"
                       >
-                        <div className="font-display text-xl sm:text-2xl font-bold text-slate-950 dark:text-white tabular-nums">
+                        <div className="font-display text-xl sm:text-2xl font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] tabular-nums">
                           {m.value}
                         </div>
-                        <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                        <div className="text-xs text-[#6E6E73] dark:text-[#A1A1A6] mt-0.5">
                           {m.label}
                         </div>
                       </div>
@@ -217,7 +217,7 @@ export function ServicePage() {
                   </div>
                   <Link
                     to={`/case-studies/${proofCase.slug}`}
-                    className="inline-flex items-center text-sm font-semibold text-blue-600 dark:text-sky-400 hover:underline"
+                    className="inline-flex items-center text-sm font-medium text-[#0066CC] dark:text-[#2997FF] hover:underline underline-offset-4"
                   >
                     Read full case study
                     <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
@@ -227,23 +227,23 @@ export function ServicePage() {
 
               {/* 6. FAQs */}
               {Array.isArray(service.faqs) && service.faqs.length > 0 && (
-                <section className="bg-white dark:bg-[#11141B] p-7 sm:p-10 rounded-[4px] border border-slate-200 dark:border-white/10">
-                  <h2 className="text-2xl md:text-3xl font-display font-bold mb-6 text-slate-950 dark:text-white">
+                <section className="apple-card p-7 sm:p-10">
+                  <h2 className="text-2xl md:text-3xl font-display font-semibold mb-6 text-[#1D1D1F] dark:text-[#F5F5F7]">
                     Frequently Asked Questions
                   </h2>
-                  <div className="divide-y divide-slate-200 dark:divide-white/10 border-y border-slate-200 dark:border-white/10">
+                  <div className="divide-y divide-black/[0.07] dark:divide-white/[0.09] border-y border-black/[0.07] dark:border-white/[0.09]">
                     {service.faqs.map((faq) => (
                       <details key={faq.q} className="group py-4">
-                        <summary className="flex items-center justify-between cursor-pointer list-none font-semibold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-sky-400 transition-colors min-h-[44px]">
+                        <summary className="flex items-center justify-between cursor-pointer list-none font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] hover:text-[#0066CC] dark:hover:text-[#2997FF] transition-colors min-h-[44px]">
                           <span>{faq.q}</span>
                           <span
-                            className="ml-4 text-slate-400 group-open:rotate-45 transition-transform text-xl leading-none"
+                            className="ml-4 text-[#6E6E73] group-open:rotate-45 transition-transform text-xl leading-none"
                             aria-hidden="true"
                           >
                             +
                           </span>
                         </summary>
-                        <p className="mt-2 pb-2 text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+                        <p className="mt-2 pb-2 text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed text-sm sm:text-base">
                           {faq.a}
                         </p>
                       </details>
@@ -253,22 +253,22 @@ export function ServicePage() {
               )}
             </div>
 
-            {/* Sticky Sidebar: Proprietary Accelerator (Theme-Reactive) */}
+            {/* Sticky Sidebar: Proprietary Accelerator */}
             <aside className="lg:col-span-4">
-              <div className="bg-white dark:bg-[#11141B] text-[#111317] dark:text-white p-8 rounded-[4px] border border-slate-300 dark:border-white/15 sticky top-28">
-                <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-blue-700 dark:text-sky-300 mb-5">
-                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+              <div className="apple-card p-8 sticky top-28">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#0066CC] dark:text-[#2997FF] mb-4">
+                  <span className="w-2 h-2 rounded-full bg-[#0071E3] dark:bg-[#2997FF]" aria-hidden="true" />
                   Included Accelerator
                 </div>
-                <h3 className="text-2xl font-display font-semibold mb-3 text-[#111317] dark:text-white">
+                <h3 className="text-2xl font-display font-semibold mb-3 text-[#1D1D1F] dark:text-[#F5F5F7]">
                   {service.inHouseProduct.name}
                 </h3>
-                <p className="text-slate-600 dark:text-slate-400 mb-6 text-sm leading-relaxed">
+                <p className="text-[#6E6E73] dark:text-[#A1A1A6] mb-6 text-sm leading-relaxed">
                   {service.inHouseProduct.description}
                 </p>
-                <ul className="space-y-3 mb-8 border-t border-slate-200 dark:border-white/10 pt-5">
+                <ul className="space-y-3 mb-8 border-t border-black/[0.06] dark:border-white/[0.08] pt-5">
                   {service.inHouseProduct.features.map((feat) => (
-                    <li key={feat} className="flex items-start text-sm text-slate-700 dark:text-slate-200">
+                    <li key={feat} className="flex items-start text-sm text-[#1D1D1F] dark:text-[#E5E5EA]">
                       <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 mt-2 mr-2.5 shrink-0" />
                       {feat}
                     </li>
@@ -297,25 +297,25 @@ export function ServicePage() {
       </div>
 
       {/* Related Services */}
-      <section className="py-16 md:py-20 bg-white dark:bg-[#0A0C10]">
+      <section className="py-16 md:py-20 bg-white dark:bg-black">
         <div className="container mx-auto px-6">
-          <h2 className="text-2xl md:text-3xl font-display font-bold mb-8 text-slate-950 dark:text-white">
+          <h2 className="text-2xl md:text-3xl font-display font-semibold mb-8 text-[#1D1D1F] dark:text-[#F5F5F7]">
             Related services
           </h2>
-          <div className="grid sm:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-3 gap-5">
             {relatedServices.map((rel) => (
               <Link
                 key={rel.slug}
                 to={`/services/${rel.slug}`}
-                className="group p-6 rounded-[4px] border border-slate-200/80 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#11141B] hover:bg-white dark:hover:bg-white/5 hover:border-slate-300 transition-all"
+                className="group apple-card apple-card-hover p-6 flex flex-col"
               >
-                <h3 className="font-display font-bold text-slate-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-sky-400 text-lg mb-2">
+                <h3 className="font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] group-hover:text-[#0066CC] dark:group-hover:text-[#2997FF] text-lg mb-2 transition-colors">
                   {rel.title}
                 </h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400 mb-4 line-clamp-2">
+                <p className="text-sm text-[#6E6E73] dark:text-[#A1A1A6] mb-4 line-clamp-2 flex-grow">
                   {rel.shortDesc || rel.description}
                 </p>
-                <span className="text-xs font-semibold text-slate-900 dark:text-white inline-flex items-center">
+                <span className="text-xs font-medium text-[#0066CC] dark:text-[#2997FF] inline-flex items-center mt-auto">
                   Explore <ArrowRight className="w-3.5 h-3.5 ml-1 group-hover:translate-x-1 transition-transform" />
                 </span>
               </Link>
@@ -327,7 +327,7 @@ export function ServicePage() {
       <CTABand />
 
       {/* Sticky Mobile Consultation Bar */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#0A0C10]/95 backdrop-blur-md border-t border-slate-200 dark:border-white/10 px-4 py-3">
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 apple-glass border-t border-black/[0.06] dark:border-white/[0.08] px-4 py-3">
         <Button asChild className="w-full min-h-[44px]">
           <Link to="/contact#book">
             Book a Consultation

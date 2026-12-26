@@ -11,42 +11,44 @@ export function CTABand({
   primaryTo = '/contact#book',
   secondaryLabel = 'Review engagement models',
   secondaryTo = '/how-we-engage',
-  className = 'py-16 md:py-24 bg-[#F6F6F4] dark:bg-[#11141B] border-t border-slate-200 dark:border-white/10',
+  className = 'py-16 md:py-24 bg-white dark:bg-black',
 }) {
   return (
     <section className={className}>
       <div className="container mx-auto px-6">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-          <div className="lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mb-4">
-              / {eyebrow}
-            </p>
-            <h2 className="section-heading font-display text-[#111317] dark:text-white mb-0">
-              {title}
-            </h2>
-          </div>
-
-          <div className="lg:col-span-5 space-y-6">
-            {description && (
-              <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-                {description}
+        <div className="rounded-3xl bg-[#F5F5F7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08] p-8 sm:p-10 md:p-14">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0066CC] dark:text-[#2997FF] mb-4">
+                {eyebrow}
               </p>
-            )}
-            <div className="flex flex-wrap items-center gap-5">
-              <Button asChild size="lg">
-                <Link to={primaryTo}>
-                  {primaryLabel}
-                  <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
-                </Link>
-              </Button>
-              {secondaryLabel && secondaryTo && (
-                <Link
-                  to={secondaryTo}
-                  className="text-sm font-medium text-[#111317] dark:text-white underline underline-offset-4 decoration-slate-400 hover:decoration-[#111317] dark:hover:decoration-white transition-colors min-h-[44px] inline-flex items-center"
-                >
-                  {secondaryLabel}
-                </Link>
+              <h2 className="section-heading font-display text-[#1D1D1F] dark:text-[#F5F5F7] mb-0">
+                {title}
+              </h2>
+            </div>
+
+            <div className="lg:col-span-5 space-y-6">
+              {description && (
+                <p className="text-base text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed">
+                  {description}
+                </p>
               )}
+              <div className="flex flex-wrap items-center gap-5">
+                <Button asChild size="lg">
+                  <Link to={primaryTo}>
+                    {primaryLabel}
+                    <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
+                  </Link>
+                </Button>
+                {secondaryLabel && secondaryTo && (
+                  <Link
+                    to={secondaryTo}
+                    className="text-sm font-medium text-[#0066CC] dark:text-[#2997FF] hover:underline underline-offset-4 transition-colors min-h-[44px] inline-flex items-center"
+                  >
+                    {secondaryLabel}
+                  </Link>
+                )}
+              </div>
             </div>
           </div>
         </div>

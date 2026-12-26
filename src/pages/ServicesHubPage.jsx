@@ -77,10 +77,10 @@ export function ServicesHubPage() {
             <Link
               key={service.slug}
               to={`/services/${service.slug}`}
-              className="group bg-white dark:bg-[#0A0C10] rounded-[4px] border border-slate-200/80 dark:border-white/10 p-8 hover:border-slate-300 dark:hover:border-white/25 hover:border-slate-400 dark:hover:border-white/25 transition-all duration-300 flex flex-col h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+              className="group bg-white dark:bg-black rounded-2xl border border-slate-200/80 dark:border-white/10 p-8 hover:border-slate-300 dark:hover:border-white/25 hover:border-slate-400 dark:hover:border-white/25 transition-all duration-300 flex flex-col h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
             >
               <div
-                className="w-11 h-11 rounded-[4px] bg-slate-50 border border-slate-200/80 text-[#111317] dark:text-white flex items-center justify-center mb-6 group-hover:bg-slate-950 group-hover:text-white group-hover:border-slate-950 transition-colors duration-300"
+                className="w-11 h-11 rounded-2xl bg-slate-50 border border-slate-200/80 text-[#1D1D1F] dark:text-white flex items-center justify-center mb-6 group-hover:bg-slate-950 group-hover:text-white group-hover:border-slate-950 transition-colors duration-300"
                 aria-hidden="true"
               >
                 <IconComponent className="w-5 h-5" />
@@ -104,7 +104,7 @@ export function ServicesHubPage() {
                 ))}
               </div>
 
-              <span className="inline-flex items-center text-sm font-semibold text-[#111317] dark:text-white group-hover:text-blue-600 transition-colors mt-auto pt-4 border-t border-slate-100">
+              <span className="inline-flex items-center text-sm font-semibold text-[#1D1D1F] dark:text-white group-hover:text-blue-600 transition-colors mt-auto pt-4 border-t border-slate-100">
                 Explore service
                 <ArrowRight
                   className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform"
@@ -119,7 +119,7 @@ export function ServicesHubPage() {
   );
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
+    <div className="min-h-screen bg-white dark:bg-black">
       <SEO {...seo} />
 
       <PageHero
@@ -155,10 +155,10 @@ export function ServicesHubPage() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`rounded-[4px] px-4 py-2.5 text-sm font-medium transition-colors border min-h-[40px] ${
+                  className={`rounded-2xl px-4 py-2.5 text-sm font-medium transition-colors border min-h-[40px] ${
                     isSelected
                       ? 'bg-[#111317] text-white border-[#111317] dark:bg-white dark:text-[#0A0C10] dark:border-white'
-                      : 'bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-white/15 hover:text-[#111317] dark:hover:text-white'
+                      : 'bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-white/15 hover:text-[#1D1D1F] dark:hover:text-white'
                   }`}
                 >
                   {tab.label}
@@ -186,7 +186,7 @@ export function ServicesHubPage() {
       </section>
 
       {/* Related Solutions */}
-      <section className="py-20 bg-white dark:bg-[#0A0C10]">
+      <section className="py-20 bg-white dark:bg-black">
         <div className="container mx-auto px-6">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 mb-2">
@@ -207,7 +207,7 @@ export function ServicesHubPage() {
               <Link
                 key={item.to}
                 to={item.to}
-                className="group flex items-center justify-between gap-3 bg-[#FAFAF9] hover:bg-white border border-slate-200/80 rounded-[4px] p-6 font-display font-semibold text-slate-950 hover:border-slate-300 hover:border-slate-400 dark:hover:border-white/25 transition-all duration-300"
+                className="group flex items-center justify-between gap-3 bg-[#FAFAF9] hover:bg-white border border-slate-200/80 rounded-2xl p-6 font-display font-semibold text-slate-950 hover:border-slate-300 hover:border-slate-400 dark:hover:border-white/25 transition-all duration-300"
               >
                 <span>{item.title}</span>
                 <ArrowRight

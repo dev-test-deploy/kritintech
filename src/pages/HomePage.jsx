@@ -225,38 +225,37 @@ export function HomePage() {
   ).filter(Boolean);
 
   return (
-    <div className="bg-white dark:bg-[#0A0C10] min-h-screen transition-colors duration-200">
+    <div className="bg-white dark:bg-black min-h-screen transition-colors duration-200">
       <SEO {...seo} />
 
-      {/* Asymmetric Left-Aligned Manifesto Hero (Palantir + Thoughtworks) */}
-      <section className="pt-28 pb-14 md:pt-36 md:pb-20 bg-white dark:bg-[#0A0C10] border-b border-slate-200 dark:border-white/10">
+      {/* Apple-Inspired Luminous Manifesto Hero */}
+      <section className="pt-28 pb-16 md:pt-36 md:pb-24 bg-white dark:bg-black border-b border-black/[0.06] dark:border-white/[0.08]">
         <div className="container mx-auto px-6">
           <motion.p
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
-            className="font-mono text-xs uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mb-6"
+            className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0066CC] dark:text-[#2997FF] mb-5"
           >
-            KRITIN TECH  /  AI ENGINEERING &amp; QUALITY ASSURANCE
+            Kritin Tech · AI Engineering &amp; Quality Assurance
           </motion.p>
 
           <motion.h1
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.04 }}
-            className="hero-display font-display text-[#111317] dark:text-white max-w-5xl mb-10 md:mb-12"
+            className="hero-display font-display text-[#1D1D1F] dark:text-[#F5F5F7] max-w-5xl mb-8 md:mb-10"
           >
             Engineering reliability for enterprise AI and mission-critical software.
           </motion.h1>
 
-          {/* Thoughtworks 50/50 Split Brief + Contextual Actions */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.1 }}
             className="grid lg:grid-cols-12 gap-8 items-end"
           >
-            <p className="lg:col-span-6 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl mb-0">
+            <p className="lg:col-span-6 text-base sm:text-lg text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed max-w-xl mb-0">
               We partner with CTOs and principal engineers to build deterministic evaluation harnesses, ground agents in enterprise ontologies, and automate testing across web, mobile, and living-room devices.
             </p>
 
@@ -273,36 +272,40 @@ export function HomePage() {
               <Link
                 to="/services"
                 onClick={() => trackEvent('cta_click', 'Hero', 'Review our practices')}
-                className="text-sm font-medium text-[#111317] dark:text-white underline underline-offset-4 decoration-slate-400 hover:decoration-[#111317] dark:hover:decoration-white transition-colors min-h-[44px] inline-flex items-center"
+                className="text-sm font-medium text-[#0066CC] dark:text-[#2997FF] hover:underline underline-offset-4 transition-colors min-h-[44px] inline-flex items-center"
               >
                 Review our practices
+                <ArrowRight className="w-3.5 h-3.5 ml-1" aria-hidden="true" />
               </Link>
             </div>
           </motion.div>
 
-          {/* Hairline Tabular Metrics */}
-          <div className="mt-14 pt-9 border-t border-slate-200 dark:border-white/10">
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Rounded-2xl Apple Metric Strip */}
+          <div className="mt-14 pt-9 border-t border-black/[0.06] dark:border-white/[0.08]">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {HERO_METRICS.map((item) => (
-                <div key={item.value}>
-                  <div className="font-display text-2xl sm:text-3xl font-semibold text-[#111317] dark:text-white tracking-tight tabular-nums">
+                <div
+                  key={item.value}
+                  className="rounded-2xl bg-[#F5F5F7] dark:bg-[#161617] border border-black/[0.05] dark:border-white/[0.08] p-6"
+                >
+                  <div className="font-display text-2xl sm:text-3xl font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] tracking-tight tabular-nums">
                     {item.value}
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#6E6E73] dark:text-[#A1A1A6] mt-1.5 leading-relaxed">
                     {item.label}
                   </p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-8 pt-6 border-t border-slate-200/70 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+            <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
               <span>
                 NDA-protected engagements:{' '}
-                <strong className="font-medium text-[#111317] dark:text-slate-200">
+                <strong className="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
                   {SECTORS.join(' · ')}
                 </strong>
               </span>
-              <span className="text-slate-500 dark:text-slate-400 shrink-0">
+              <span className="shrink-0">
                 References shared privately under NDA
               </span>
             </div>
@@ -310,8 +313,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* / 01 — AI Engineering & Assurance (Hairline 2x2 Grid) */}
-      <section className="py-20 md:py-28 bg-[#F6F6F4] dark:bg-[#11141B] border-b border-slate-200 dark:border-white/10">
+      {/* AI Engineering & Assurance (Spaced 2x2 Apple Bento Grid) */}
+      <section className="py-20 md:py-28 bg-[#F5F5F7] dark:bg-[#0D0D10] border-b border-black/[0.06] dark:border-white/[0.08]">
         <div className="container mx-auto px-6">
           <SectionHeader
             index="/ 01"
@@ -320,28 +323,28 @@ export function HomePage() {
             description="Deterministic guardrails, hybrid retrieval pipelines, and semantic data models engineered so autonomous systems behave predictably."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-slate-300/80 dark:border-white/10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {AI_ENGINEERING_PRACTICES.map((practice) => (
               <Link
                 key={practice.to}
                 to={practice.to}
                 onClick={() => trackEvent('card_click', 'AI Practice', practice.title)}
-                className="group bg-white dark:bg-[#0A0C10] hover:bg-[#FAFAF8] dark:hover:bg-[#151923] border-r border-b border-slate-300/80 dark:border-white/10 p-8 md:p-10 transition-colors flex flex-col"
+                className="group apple-card apple-card-hover p-8 md:p-10 flex flex-col"
               >
-                <span className="font-mono text-xs text-slate-500 dark:text-slate-400 mb-6 tabular-nums">
+                <span className="font-mono text-xs text-[#0066CC] dark:text-[#2997FF] font-semibold mb-5 tabular-nums">
                   {practice.num}
                 </span>
-                <h3 className="text-xl md:text-2xl font-display font-semibold text-[#111317] dark:text-white mb-3 group-hover:text-blue-700 dark:group-hover:text-sky-400 transition-colors">
+                <h3 className="text-xl md:text-2xl font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mb-3 group-hover:text-[#0066CC] dark:group-hover:text-[#2997FF] transition-colors">
                   {practice.title}
                 </h3>
-                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-8 flex-grow">
+                <p className="text-sm sm:text-base text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed mb-8 flex-grow">
                   {practice.summary}
                 </p>
-                <div className="pt-5 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-4 mt-auto">
-                  <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                <div className="pt-5 border-t border-black/[0.06] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-4 mt-auto">
+                  <span className="font-mono text-[11px] text-[#6E6E73] dark:text-[#A1A1A6]">
                     {practice.meta}
                   </span>
-                  <span className="inline-flex items-center text-sm font-medium text-[#111317] dark:text-white group-hover:text-blue-700 dark:group-hover:text-sky-400 transition-colors shrink-0">
+                  <span className="inline-flex items-center text-sm font-medium text-[#0066CC] dark:text-[#2997FF] shrink-0">
                     {practice.cta}
                     <ArrowRight className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                   </span>
@@ -352,79 +355,76 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* / 02 — Reference Architectures (Thoughtworks 50/50 Split + Blueprint SVG) */}
-      <section className="py-20 md:py-28 bg-white dark:bg-[#0A0C10] border-b border-slate-200 dark:border-white/10">
+      {/* Reference Architectures (Apple Segmented Control + Wide Diagram Stage) */}
+      <section className="py-20 md:py-28 bg-white dark:bg-black border-b border-black/[0.06] dark:border-white/[0.08]">
         <div className="container mx-auto px-6">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            <div className="lg:col-span-5">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mb-3">
-                / 02  —  REFERENCE ARCHITECTURES
-              </p>
-              <h2 className="section-heading font-display text-[#111317] dark:text-white mb-5">
-                How our systems fit together
-              </h2>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
-                Two teams can run the same foundation model and get wildly different reliability. The difference lives in the harness, context assembly, and domain ontology around the model.
-              </p>
+          <div className="max-w-3xl mx-auto text-center mb-10 md:mb-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0066CC] dark:text-[#2997FF] mb-3">
+              Reference Architectures
+            </p>
+            <h2 className="section-heading font-display text-[#1D1D1F] dark:text-[#F5F5F7] mb-4">
+              How our systems fit together
+            </h2>
+            <p className="text-base text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed mb-8">
+              Two teams can run the same foundation model and get wildly different reliability. The difference lives in the harness, context assembly, and domain ontology around the model.
+            </p>
 
-              {/* Hairline Vertical Selector */}
-              <div className="border-t border-slate-200 dark:border-white/10 mb-7" role="tablist" aria-label="Reference architectures">
-                {ARCHITECTURE_TABS.map((tab) => {
-                  const active = archTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setArchTab(tab.id)}
-                      className={`relative w-full text-left flex items-baseline justify-between gap-4 py-4 px-3 border-b border-slate-200 dark:border-white/10 transition-colors min-h-[48px] ${
-                        active
-                          ? 'text-[#111317] dark:text-white bg-[#F6F6F4] dark:bg-white/5'
-                          : 'text-slate-500 dark:text-slate-400 hover:text-[#111317] dark:hover:text-white'
-                      }`}
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="arch-active-bar"
-                          transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                          className="absolute left-0 top-0 bottom-0 w-[2px] bg-[#111317] dark:bg-white"
-                          aria-hidden="true"
-                        />
-                      )}
-                      <span className="flex items-baseline gap-3">
-                        <span className="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">{tab.index}</span>
-                        <span className="text-sm sm:text-base font-semibold">{tab.label}</span>
-                      </span>
-                      <span className={`font-mono text-[11px] ${active ? 'text-blue-700 dark:text-sky-400' : 'text-transparent'}`}>
-                        ACTIVE
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+            {/* Apple Segmented Control */}
+            <div
+              role="tablist"
+              aria-label="Reference architectures"
+              className="inline-flex flex-wrap justify-center gap-1 p-1.5 rounded-full bg-[#F5F5F7] dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.08]"
+            >
+              {ARCHITECTURE_TABS.map((tab) => {
+                const active = archTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setArchTab(tab.id)}
+                    className={`relative px-5 py-2.5 rounded-full text-sm font-medium transition-colors min-h-[40px] ${
+                      active
+                        ? 'text-[#1D1D1F] dark:text-[#F5F5F7]'
+                        : 'text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="arch-active-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                        className="absolute inset-0 rounded-full bg-white dark:bg-[#2C2C30] shadow-[0_1px_3px_rgba(0,0,0,0.08),0_1px_2px_rgba(0,0,0,0.04)] border border-black/[0.04] dark:border-white/[0.10]"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10 whitespace-nowrap">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+          <Reveal className="max-w-5xl mx-auto">
+            <ActiveDiagram />
+            <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-1">
+              <p className="text-sm text-[#6E6E73] dark:text-[#A1A1A6] mb-0 max-w-xl">
                 {activeArch.caption}
               </p>
               <Link
                 to={activeArch.guideTo}
-                className="inline-flex items-center text-sm font-medium text-[#111317] dark:text-white underline underline-offset-4 decoration-slate-400 hover:decoration-[#111317] dark:hover:decoration-white transition-colors min-h-[44px]"
+                className="inline-flex items-center text-sm font-medium text-[#0066CC] dark:text-[#2997FF] hover:underline underline-offset-4 shrink-0 min-h-[40px]"
               >
                 {activeArch.guideLabel}
                 <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
               </Link>
             </div>
-
-            <Reveal className="lg:col-span-7">
-              <ActiveDiagram />
-            </Reveal>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* / 03 — Quality Engineering & AI Testing (4-Col Hairline Grid) */}
-      <section className="py-20 md:py-28 bg-[#F6F6F4] dark:bg-[#11141B] border-b border-slate-200 dark:border-white/10">
+      {/* Quality Engineering & AI Testing (Spaced 4-Col Apple Bento Grid) */}
+      <section className="py-20 md:py-28 bg-[#F5F5F7] dark:bg-[#0D0D10] border-b border-black/[0.06] dark:border-white/[0.08]">
         <div className="container mx-auto px-6">
           <SectionHeader
             index="/ 03"
@@ -433,7 +433,7 @@ export function HomePage() {
             rightSlot={
               <Link
                 to="/services"
-                className="inline-flex items-center text-sm font-medium text-[#111317] dark:text-white underline underline-offset-4 decoration-slate-400 hover:decoration-[#111317] dark:hover:decoration-white min-h-[44px]"
+                className="inline-flex items-center text-sm font-medium text-[#0066CC] dark:text-[#2997FF] hover:underline underline-offset-4 min-h-[44px]"
               >
                 View all 15 capabilities
                 <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
@@ -441,24 +441,24 @@ export function HomePage() {
             }
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-slate-300/80 dark:border-white/10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {QE_TESTING_PRACTICES.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
                 onClick={() => trackEvent('card_click', 'QE Practice', item.title)}
-                className="group bg-white dark:bg-[#0A0C10] hover:bg-[#FAFAF8] dark:hover:bg-[#151923] border-r border-b border-slate-300/80 dark:border-white/10 p-7 transition-colors flex flex-col"
+                className="group apple-card apple-card-hover p-7 flex flex-col"
               >
-                <span className="font-mono text-xs text-slate-500 dark:text-slate-400 mb-6 tabular-nums">
+                <span className="font-mono text-xs font-semibold text-[#0066CC] dark:text-[#2997FF] mb-5 tabular-nums">
                   {item.num}
                 </span>
-                <h3 className="text-lg font-display font-semibold text-[#111317] dark:text-white mb-2.5 group-hover:text-blue-700 dark:group-hover:text-sky-400 transition-colors">
+                <h3 className="text-lg font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mb-2.5 group-hover:text-[#0066CC] dark:group-hover:text-[#2997FF] transition-colors">
                   {item.title}
                 </h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 flex-grow">
+                <p className="text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed mb-6 flex-grow">
                   {item.summary}
                 </p>
-                <span className="inline-flex items-center text-xs font-medium text-[#111317] dark:text-white group-hover:text-blue-700 dark:group-hover:text-sky-400 mt-auto">
+                <span className="inline-flex items-center text-xs font-medium text-[#0066CC] dark:text-[#2997FF] mt-auto">
                   {item.cta}
                   <ArrowRight className="w-3.5 h-3.5 ml-1.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                 </span>
@@ -468,8 +468,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* / 04 — How We Partner */}
-      <section className="py-20 md:py-28 bg-white dark:bg-[#0A0C10] border-b border-slate-200 dark:border-white/10">
+      {/* Delivery Cadence (Elevated 3-Col Apple Step Cards) */}
+      <section className="py-20 md:py-28 bg-white dark:bg-black border-b border-black/[0.06] dark:border-white/[0.08]">
         <div className="container mx-auto px-6">
           <SectionHeader
             index="/ 04"
@@ -478,39 +478,41 @@ export function HomePage() {
             description="No junior hand-offs or bloated discovery decks. You work directly with principal architects from day one."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {ENGAGEMENT_STEPS.map((phase, i) => (
               <div
                 key={phase.step}
-                className={`pt-6 border-t ${
-                  i === 0
-                    ? 'border-[#111317] dark:border-white'
-                    : 'border-slate-300 dark:border-white/20'
-                }`}
+                className="rounded-2xl bg-[#F5F5F7] dark:bg-[#161617] border border-black/[0.05] dark:border-white/[0.08] p-8 flex flex-col"
               >
-                <p className="font-mono text-xs text-slate-500 dark:text-slate-400 mb-3">
-                  {phase.step}
-                </p>
-                <h3 className="text-xl font-display font-semibold text-[#111317] dark:text-white mb-3">
+                <div className="flex items-center justify-between gap-4 mb-6">
+                  <span className="w-9 h-9 rounded-full bg-white dark:bg-white/10 border border-black/[0.07] dark:border-white/[0.12] flex items-center justify-center font-mono text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#6E6E73] dark:text-[#A1A1A6]">
+                    {phase.step.split('·')[1]?.trim() || phase.step}
+                  </span>
+                </div>
+                <h3 className="text-xl font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mb-3">
                   {phase.title}
                 </h3>
-                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p className="text-sm sm:text-base text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed mb-0">
                   {phase.summary}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-12 pt-8 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center gap-8">
+          <div className="mt-10 flex flex-wrap items-center gap-6">
             <Link
               to="/how-we-engage"
-              className="inline-flex items-center text-sm font-medium text-[#111317] dark:text-white underline underline-offset-4 decoration-slate-400 hover:decoration-[#111317] dark:hover:decoration-white min-h-[44px]"
+              className="inline-flex items-center text-sm font-medium text-[#0066CC] dark:text-[#2997FF] hover:underline underline-offset-4 min-h-[44px]"
             >
               Review engagement models
+              <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
             </Link>
             <Link
               to="/pricing"
-              className="inline-flex items-center text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-[#111317] dark:hover:text-white min-h-[44px]"
+              className="inline-flex items-center text-sm font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] min-h-[44px]"
             >
               Inspect pricing &amp; rate card
               <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
@@ -519,8 +521,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* / 05 — Proprietary Accelerators (100% Theme-Reactive Index List!) */}
-      <section className="py-20 md:py-28 bg-[#F6F6F4] dark:bg-[#11141B] border-b border-slate-200 dark:border-white/10">
+      {/* Proprietary Accelerators (Apple Grouped Inset List) */}
+      <section className="py-20 md:py-28 bg-[#F5F5F7] dark:bg-[#0D0D10] border-b border-black/[0.06] dark:border-white/[0.08]">
         <div className="container mx-auto px-6">
           <SectionHeader
             index="/ 05"
@@ -529,59 +531,61 @@ export function HomePage() {
             description="Five internal platforms forged on enterprise engagements. Included in delivery pods, or licensed standalone."
           />
 
-          <ol className="border-t border-slate-300/80 dark:border-white/10">
-            {productsList.map((product, index) => {
-              const copy = ACCELERATOR_COPY[product.slug] || {
-                category: product.badge,
-                summary: product.shortDesc,
-              };
-              const [name] = product.title.split('™');
-              return (
-                <li key={product.slug} className="border-b border-slate-300/80 dark:border-white/10">
-                  <Link
-                    to={`/products/${product.slug}`}
-                    onClick={() => trackEvent('card_click', 'Accelerator', product.title)}
-                    className="group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 py-7 items-baseline hover:bg-white dark:hover:bg-white/[0.03] px-3 -mx-3 transition-colors"
-                  >
-                    <span className="md:col-span-1 font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-                      05.{index + 1}
-                    </span>
-                    <div className="md:col-span-3">
-                      <span className="font-display text-xl font-semibold text-[#111317] dark:text-white group-hover:text-blue-700 dark:group-hover:text-sky-400 transition-colors">
-                        {name}
-                        <sup className="text-[0.55em] font-normal text-slate-400 ml-0.5">™</sup>
+          <div className="apple-card overflow-hidden">
+            <ol className="divide-y divide-black/[0.06] dark:divide-white/[0.08]">
+              {productsList.map((product, index) => {
+                const copy = ACCELERATOR_COPY[product.slug] || {
+                  category: product.badge,
+                  summary: product.shortDesc,
+                };
+                const [name] = product.title.split('™');
+                return (
+                  <li key={product.slug}>
+                    <Link
+                      to={`/products/${product.slug}`}
+                      onClick={() => trackEvent('card_click', 'Accelerator', product.title)}
+                      className="group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 px-6 sm:px-8 py-6 sm:py-7 items-center hover:bg-[#F5F5F7]/70 dark:hover:bg-white/[0.03] transition-colors"
+                    >
+                      <span className="md:col-span-1 font-mono text-xs text-[#6E6E73] dark:text-[#A1A1A6] tabular-nums">
+                        {String(index + 1).padStart(2, '0')}
                       </span>
-                      <span className="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mt-1">
-                        {copy.category}
+                      <div className="md:col-span-3">
+                        <span className="font-display text-lg sm:text-xl font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] group-hover:text-[#0066CC] dark:group-hover:text-[#2997FF] transition-colors">
+                          {name}
+                          <sup className="text-[0.55em] font-normal text-[#6E6E73] ml-0.5">™</sup>
+                        </span>
+                        <span className="block font-mono text-[11px] uppercase tracking-wider text-[#6E6E73] dark:text-[#A1A1A6] mt-0.5">
+                          {copy.category}
+                        </span>
+                      </div>
+                      <p className="md:col-span-6 text-sm sm:text-base text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed mb-0">
+                        {copy.summary}
+                      </p>
+                      <span className="md:col-span-2 md:text-right inline-flex md:justify-end items-center text-sm font-medium text-[#0066CC] dark:text-[#2997FF]">
+                        Inspect
+                        <ArrowRight className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                       </span>
-                    </div>
-                    <p className="md:col-span-6 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-0">
-                      {copy.summary}
-                    </p>
-                    <span className="md:col-span-2 md:text-right inline-flex md:justify-end items-center text-sm font-medium text-[#111317] dark:text-white group-hover:text-blue-700 dark:group-hover:text-sky-400">
-                      Inspect platform
-                      <ArrowRight className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-sm">
-            <span className="text-slate-500 dark:text-slate-400">
+            <span className="text-[#6E6E73] dark:text-[#A1A1A6]">
               Evaluating build vs. buy for test automation or AI assurance?
             </span>
             <div className="flex flex-wrap items-center gap-6">
               <Link
                 to="/products"
-                className="font-medium text-[#111317] dark:text-white underline underline-offset-4 decoration-slate-400 hover:decoration-[#111317] dark:hover:decoration-white min-h-[40px] inline-flex items-center"
+                className="font-medium text-[#0066CC] dark:text-[#2997FF] hover:underline underline-offset-4 min-h-[40px] inline-flex items-center"
               >
-                Compare licensing options
+                Compare all 5 platforms
               </Link>
               <Link
                 to="/roi-calculator"
-                className="font-medium text-slate-600 dark:text-slate-400 hover:text-[#111317] dark:hover:text-white min-h-[40px] inline-flex items-center"
+                className="font-medium text-[#6E6E73] dark:text-[#A1A1A6] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7] min-h-[40px] inline-flex items-center"
               >
                 Model automation ROI
                 <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
@@ -591,8 +595,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* / 06 — Selected Client Outcomes */}
-      <section id="outcomes" className="py-20 md:py-28 bg-white dark:bg-[#0A0C10] border-b border-slate-200 dark:border-white/10">
+      {/* Client Outcomes (Spaced 3-Col Apple Stat Bento Cards) */}
+      <section id="outcomes" className="py-20 md:py-28 bg-white dark:bg-black border-b border-black/[0.06] dark:border-white/[0.08]">
         <div className="container mx-auto px-6">
           <SectionHeader
             index="/ 06"
@@ -601,7 +605,7 @@ export function HomePage() {
             rightSlot={
               <Link
                 to="/case-studies"
-                className="inline-flex items-center text-sm font-medium text-[#111317] dark:text-white underline underline-offset-4 decoration-slate-400 hover:decoration-[#111317] dark:hover:decoration-white min-h-[44px]"
+                className="inline-flex items-center text-sm font-medium text-[#0066CC] dark:text-[#2997FF] hover:underline underline-offset-4 min-h-[44px]"
               >
                 Browse all case studies
                 <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
@@ -609,25 +613,25 @@ export function HomePage() {
             }
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-slate-200 dark:border-white/10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {ENTERPRISE_OUTCOMES.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
-                className="group bg-white dark:bg-[#0A0C10] hover:bg-[#F6F6F4] dark:hover:bg-[#11141B] border-r border-b border-slate-200 dark:border-white/10 p-8 md:p-9 transition-colors flex flex-col"
+                className="group apple-card apple-card-hover p-8 md:p-9 flex flex-col"
               >
-                <div className="font-display text-4xl md:text-5xl font-semibold text-[#111317] dark:text-white tracking-tight tabular-nums">
+                <div className="font-display text-4xl md:text-5xl font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] tracking-tight tabular-nums">
                   {item.metric}
                 </div>
-                <div className="font-mono text-xs uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400 mt-2 mb-6">
+                <div className="text-xs font-semibold uppercase tracking-[0.12em] text-[#0066CC] dark:text-[#2997FF] mt-2 mb-5">
                   {item.metricLabel}
                 </div>
-                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-8 flex-grow">
+                <p className="text-sm sm:text-base text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed mb-8 flex-grow">
                   {item.summary}
                 </p>
-                <div className="pt-5 border-t border-slate-200 dark:border-white/10 flex items-center justify-between gap-3 mt-auto">
-                  <span className="text-xs text-slate-500 dark:text-slate-400">{item.role}</span>
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#111317] dark:group-hover:text-white group-hover:translate-x-1 transition-all shrink-0" aria-hidden="true" />
+                <div className="pt-5 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between gap-3 mt-auto">
+                  <span className="text-xs text-[#6E6E73] dark:text-[#A1A1A6]">{item.role}</span>
+                  <ArrowRight className="w-4 h-4 text-[#6E6E73] group-hover:text-[#0066CC] dark:group-hover:text-[#2997FF] group-hover:translate-x-1 transition-all shrink-0" aria-hidden="true" />
                 </div>
               </Link>
             ))}
@@ -635,8 +639,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* / 07 — Engineering Perspectives */}
-      <section className="py-20 md:py-28 bg-[#F6F6F4] dark:bg-[#11141B]">
+      {/* Perspectives (Spaced 3-Col Apple Newsroom Cards) */}
+      <section className="py-20 md:py-28 bg-[#F5F5F7] dark:bg-[#0D0D10]">
         <div className="container mx-auto px-6">
           <SectionHeader
             index="/ 07"
@@ -645,7 +649,7 @@ export function HomePage() {
             rightSlot={
               <Link
                 to="/blog"
-                className="inline-flex items-center text-sm font-medium text-[#111317] dark:text-white underline underline-offset-4 decoration-slate-400 hover:decoration-[#111317] dark:hover:decoration-white min-h-[44px]"
+                className="inline-flex items-center text-sm font-medium text-[#0066CC] dark:text-[#2997FF] hover:underline underline-offset-4 min-h-[44px]"
               >
                 All engineering guides
                 <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
@@ -653,23 +657,23 @@ export function HomePage() {
             }
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-slate-300/80 dark:border-white/10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {featuredGuides.map((post) => (
               <Link
                 key={post.slug}
                 to={`/blog/${post.slug}`}
-                className="group bg-white dark:bg-[#0A0C10] hover:bg-[#FAFAF8] dark:hover:bg-[#151923] border-r border-b border-slate-300/80 dark:border-white/10 p-8 transition-colors flex flex-col"
+                className="group apple-card apple-card-hover p-8 flex flex-col"
               >
-                <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400 mb-4">
+                <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#6E6E73] dark:text-[#A1A1A6] mb-4">
                   {post.category}  ·  {post.readTime}
                 </div>
-                <h3 className="text-lg font-display font-semibold text-[#111317] dark:text-white leading-snug mb-3 group-hover:text-blue-700 dark:group-hover:text-sky-400 transition-colors">
+                <h3 className="text-lg font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] leading-snug mb-3 group-hover:text-[#0066CC] dark:group-hover:text-[#2997FF] transition-colors">
                   {post.title}
                 </h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 flex-grow">
+                <p className="text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed mb-6 flex-grow">
                   {post.excerpt}
                 </p>
-                <span className="inline-flex items-center text-sm font-medium text-[#111317] dark:text-white mt-auto">
+                <span className="inline-flex items-center text-sm font-medium text-[#0066CC] dark:text-[#2997FF] mt-auto">
                   Read guide
                   <ArrowRight className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                 </span>
@@ -679,7 +683,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <CTABand className="py-16 md:py-24 bg-white dark:bg-[#0A0C10] border-t border-slate-200 dark:border-white/10" />
+      <CTABand className="py-16 md:py-24 bg-white dark:bg-black" />
     </div>
   );
 }

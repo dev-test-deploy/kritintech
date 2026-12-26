@@ -29,7 +29,7 @@ export function ProjectAnalysisSuccessPage() {
         noindex={true}
       />
 
-      <div className="bg-white dark:bg-[#11141B] rounded-[4px]  p-8 md:p-12 max-w-2xl w-full text-center border border-slate-200/80 dark:border-white/10">
+      <div className="bg-white dark:bg-[#161617] rounded-2xl  p-8 md:p-12 max-w-2xl w-full text-center border border-slate-200/80 dark:border-white/10">
         <div className="w-16 h-16 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-6">
           <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
         </div>
@@ -40,12 +40,12 @@ export function ProjectAnalysisSuccessPage() {
           Our principal AI and Quality Engineering architects are reviewing your scope.
         </p>
 
-        <div className="bg-[#FAFAF9] dark:bg-white/5 px-6 py-4 rounded-[4px] border border-slate-200/80 dark:border-white/10 mb-8 inline-block">
+        <div className="bg-[#FAFAF9] dark:bg-white/5 px-6 py-4 rounded-2xl border border-slate-200/80 dark:border-white/10 mb-8 inline-block">
           <span className="text-xs text-slate-500 dark:text-slate-400 block mb-0.5">Reference Number</span>
           <span className="text-xl font-mono font-bold text-slate-950 dark:text-white">{referenceId}</span>
         </div>
 
-        <ol className="text-left bg-[#FAFAF9] dark:bg-white/[0.03] p-6 rounded-[4px] border border-slate-200/70 dark:border-white/10 mb-8 space-y-3 text-sm text-slate-700 dark:text-slate-300">
+        <ol className="text-left bg-[#FAFAF9] dark:bg-white/[0.03] p-6 rounded-2xl border border-slate-200/70 dark:border-white/10 mb-8 space-y-3 text-sm text-slate-700 dark:text-slate-300">
           <li><strong>1. Within 1 business day:</strong> A principal architect reviews your stack and targets.</li>
           <li><strong>2. Tailored plan:</strong> We outline a practical roadmap, team shape, and estimate.</li>
           <li><strong>3. 30-minute walkthrough:</strong> We share a calendar link to review it together.</li>

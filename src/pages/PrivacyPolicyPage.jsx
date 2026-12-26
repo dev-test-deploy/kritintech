@@ -10,7 +10,7 @@ export function PrivacyPolicyPage() {
         path="/privacy-policy"
       />
 
-      <div className="container mx-auto max-w-4xl bg-white dark:bg-[#11141B] rounded-[4px]  border border-slate-200/80 dark:border-white/10 p-8 md:p-14 prose-article">
+      <div className="container mx-auto max-w-4xl bg-white dark:bg-[#161617] rounded-2xl  border border-slate-200/80 dark:border-white/10 p-8 md:p-14 prose-article">
         <span className="eyebrow mb-3">Legal &amp; Compliance</span>
         <h1 className="text-3xl md:text-4xl font-display font-extrabold text-slate-950 dark:text-white mb-2">Privacy Policy</h1>
         <p className="text-sm text-slate-500 mb-8">Last Updated: October 19, 2026</p>

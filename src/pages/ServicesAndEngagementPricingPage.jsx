@@ -21,7 +21,7 @@ const SERVICE_PRICING_MATRIX = [
 
 export function ServicesAndEngagementPricingPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
+    <div className="min-h-screen bg-white dark:bg-black">
       <SEO
         title="Service-by-Service QA & AI Pricing Matrix | Kritin Tech"
         description="Transparent project-based and monthly retainer pricing across AI Assurance, Harness Engineering, Test Automation, OTT Streaming QA, and Security Testing."
@@ -36,11 +36,11 @@ export function ServicesAndEngagementPricingPage() {
 
       <section className="py-16 md:py-24 bg-alabaster border-b border-slate-200/70 dark:border-white/10">
         <div className="container mx-auto px-6">
-          <div className="bg-white dark:bg-[#11141B] rounded-[4px] border border-slate-200/80 dark:border-white/10 overflow-hidden mb-10">
+          <div className="bg-white dark:bg-[#161617] rounded-2xl border border-slate-200/80 dark:border-white/10 overflow-hidden mb-10">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[780px]">
                 <thead>
-                  <tr className="bg-[#F6F6F4] dark:bg-[#11141B] text-[#111317] dark:text-white text-xs font-mono uppercase tracking-wider border-b border-slate-200 dark:border-white/10">
+                  <tr className="bg-[#F5F5F7] dark:bg-[#161617] text-[#1D1D1F] dark:text-white text-xs font-mono uppercase tracking-wider border-b border-slate-200 dark:border-white/10">
                     <th className="p-5 font-semibold">Practice</th>
                     <th className="p-5 font-semibold">Fixed-Scope Sprint</th>
                     <th className="p-5 font-semibold">Monthly Retainer</th>
@@ -76,7 +76,7 @@ export function ServicesAndEngagementPricingPage() {
               { title: 'Flexible scaling', desc: 'Add device lab capacity or performance engineers ahead of major launches with 2 weeks notice.' },
               { title: '100% client IP ownership', desc: 'All test suites, eval harnesses, and ontologies live directly inside your Git organization.' },
             ].map((item) => (
-              <div key={item.title} className="bg-white dark:bg-[#11141B] p-6 rounded-[4px] border border-slate-200/80 dark:border-white/10 flex items-start gap-3">
+              <div key={item.title} className="bg-white dark:bg-[#161617] p-6 rounded-2xl border border-slate-200/80 dark:border-white/10 flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <h2 className="text-base font-display font-bold text-slate-950 dark:text-white mb-1">{item.title}</h2>

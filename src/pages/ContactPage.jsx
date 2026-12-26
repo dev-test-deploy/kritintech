@@ -157,7 +157,7 @@ export function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
+    <div className="min-h-screen bg-white dark:bg-black">
       <SEO {...seo} />
 
       <PageHero
@@ -170,7 +170,7 @@ export function ContactPage() {
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             {/* Left: Streamlined 3-Field Form */}
-            <div className="lg:col-span-7 bg-white dark:bg-[#0A0C10] rounded-[4px] border border-slate-200 dark:border-white/10 p-7 sm:p-10">
+            <div className="lg:col-span-7 bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-white/10 p-7 sm:p-10">
               <div className="mb-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 mb-2">
                   Option 01 • Fast Brief
@@ -187,7 +187,7 @@ export function ContactPage() {
               </div>
 
               {submittedRef ? (
-                <div className="rounded-[4px] bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-400/25 p-7 space-y-5">
+                <div className="rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-400/25 p-7 space-y-5">
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="w-7 h-7 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
                     <div>
@@ -355,12 +355,12 @@ export function ContactPage() {
 
             {/* Right: 30-Min Call Scheduler (#book) + Direct Info */}
             <div id="book" className="lg:col-span-5 space-y-6 scroll-mt-28">
-              <div className="bg-[#F6F6F4] dark:bg-[#11141B] text-[#111317] dark:text-white rounded-[4px] border border-slate-300 dark:border-white/15 p-7 sm:p-8">
+              <div className="bg-[#F5F5F7] dark:bg-[#161617] text-[#1D1D1F] dark:text-white rounded-2xl border border-slate-300 dark:border-white/15 p-7 sm:p-8">
                 <p className="font-mono text-xs uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-2">
                   <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
                   Option 02 · 30-Min Call
                 </p>
-                <h2 className="text-2xl font-display font-semibold text-[#111317] dark:text-white mb-2">
+                <h2 className="text-2xl font-display font-semibold text-[#1D1D1F] dark:text-white mb-2">
                   Book a 30-min architecture call
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
@@ -376,7 +376,7 @@ export function ContactPage() {
                     </Button>
                   </div>
                 ) : bookedRef ? (
-                  <div className="rounded-[4px] bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-400/30 p-5 space-y-2">
+                  <div className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-400/30 p-5 space-y-2">
                     <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-semibold text-sm">
                       <CheckCircle2 className="w-4 h-4" />
                       Call slot requested ({bookedRef})
@@ -404,7 +404,7 @@ export function ContactPage() {
                             key={d}
                             type="button"
                             onClick={() => setSelectedDay(d)}
-                            className={`px-3.5 py-2 rounded-[4px] text-xs font-medium min-h-[36px] transition-colors border ${
+                            className={`px-3.5 py-2 rounded-full text-xs font-medium min-h-[36px] transition-colors border ${
                               selectedDay === d
                                 ? 'bg-[#111317] text-white border-[#111317] dark:bg-white dark:text-[#0A0C10] dark:border-white'
                                 : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 dark:bg-white/5 dark:text-slate-300 dark:border-white/15 dark:hover:bg-white/10'
@@ -426,7 +426,7 @@ export function ContactPage() {
                             key={s}
                             type="button"
                             onClick={() => setSelectedSlot(s)}
-                            className={`px-3 py-1.5 rounded-[4px] text-xs font-medium min-h-[36px] transition-colors border ${
+                            className={`px-3 py-1.5 rounded-full text-xs font-medium min-h-[36px] transition-colors border ${
                               selectedSlot === s
                                 ? 'bg-blue-600 text-white border-blue-600'
                                 : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 dark:bg-white/5 dark:text-slate-300 dark:border-white/15 dark:hover:bg-white/10'
@@ -448,7 +448,7 @@ export function ContactPage() {
                         placeholder="Your name"
                         aria-label="Your name for call"
                         required
-                        className="h-10 rounded-[4px] bg-white dark:bg-white/5 border-slate-300 dark:border-white/15 text-[#111317] dark:text-white placeholder:text-slate-400"
+                        className="h-11 rounded-xl bg-white dark:bg-white/5 border-slate-300 dark:border-white/15 text-[#1D1D1F] dark:text-white placeholder:text-slate-400"
                       />
                       <Input
                         id="call-email"
@@ -460,7 +460,7 @@ export function ContactPage() {
                         placeholder="Work email"
                         aria-label="Work email for call"
                         required
-                        className="h-10 rounded-[4px] bg-white dark:bg-white/5 border-slate-300 dark:border-white/15 text-[#111317] dark:text-white placeholder:text-slate-400"
+                        className="h-11 rounded-xl bg-white dark:bg-white/5 border-slate-300 dark:border-white/15 text-[#1D1D1F] dark:text-white placeholder:text-slate-400"
                       />
                     </div>
 
@@ -476,7 +476,7 @@ export function ContactPage() {
                 )}
               </div>
 
-              <div className="bg-white dark:bg-[#0A0C10] rounded-[4px] border border-slate-200 dark:border-white/10 p-7 space-y-4">
+              <div className="bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-white/10 p-7 space-y-4">
                 <a
                   href="mailto:sales@kritintech.com"
                   className="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-sky-400 min-h-[40px]"

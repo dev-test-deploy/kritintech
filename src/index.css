@@ -96,7 +96,7 @@
   }
 }
 
-/* Palantir + Thoughtworks Editorial Typography & Surface Tokens */
+/* Apple-Inspired Precision Typography & Surface Tokens */
 .hero-display {
   font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   font-size: clamp(2.125rem, 1.4rem + 3vw, 4.25rem);
@@ -120,29 +120,41 @@
 }
 
 .dark .surface-canvas {
-  background-color: #0a0c10;
+  background-color: #000000;
 }
 
 .surface-stone,
 .bg-alabaster {
-  background-color: #f6f6f4;
+  background-color: #f5f5f7;
 }
 
 .dark .surface-stone,
 .dark .bg-alabaster {
-  background-color: #11141b;
+  background-color: #161617;
 }
 
 .surface-subtle {
-  background-color: #efefec;
+  background-color: #ebebf0;
 }
 
 .dark .surface-subtle {
-  background-color: #181c26;
+  background-color: #1d1d1f;
+}
+
+.apple-card {
+  @apply bg-white dark:bg-[#161617] border border-black/[0.07] dark:border-white/[0.10] rounded-2xl shadow-[0_1px_2px_rgba(0,0,0,0.03),0_10px_30px_-14px_rgba(0,0,0,0.07)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-all duration-300;
+}
+
+.apple-card-hover {
+  @apply hover:-translate-y-0.5 hover:border-black/[0.12] dark:hover:border-white/[0.18] hover:shadow-[0_4px_12px_rgba(0,0,0,0.04),0_20px_40px_-16px_rgba(0,0,0,0.10)] dark:hover:bg-[#1C1C1F];
+}
+
+.apple-glass {
+  @apply bg-white/80 dark:bg-black/75 backdrop-blur-xl backdrop-saturate-150;
 }
 
 .hairline {
-  border-color: #e2e4e8;
+  border-color: rgba(0, 0, 0, 0.08);
 }
 
 .dark .hairline {
@@ -150,7 +162,7 @@
 }
 
 .bg-obsidian {
-  background-color: #0a0c10;
+  background-color: #000000;
 }
 
 .hero-canvas-light {
@@ -410,7 +422,7 @@
 }
 
 .step-indicator.inactive {
-  @apply bg-white dark:bg-[#11141B] text-slate-400 dark:text-slate-400 border-slate-200 dark:border-white/15;
+  @apply bg-white dark:bg-[#161617] text-slate-400 dark:text-slate-400 border-slate-200 dark:border-white/15;
 }
 
 /* Form Validation Styles */
@@ -460,7 +472,7 @@
 
 .prose-article blockquote,
 .prose blockquote {
-  @apply border-l-4 border-primary dark:border-blue-500 bg-slate-50 dark:bg-[#11141B] p-5 rounded-r-[4px] italic text-slate-700 dark:text-slate-300 my-6;
+  @apply border-l-4 border-[#0071E3] dark:border-[#2997FF] bg-[#F5F5F7] dark:bg-[#161617] p-5 rounded-r-xl italic text-slate-700 dark:text-slate-300 my-6;
 }
 
 .prose-article strong,

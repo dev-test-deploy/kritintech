@@ -17,7 +17,7 @@ const COMPARISON_ROWS = [
 
 export function EngagementModelComparisonPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
+    <div className="min-h-screen bg-white dark:bg-black">
       <SEO
         title="Engagement Model Comparison Matrix | Kritin Tech"
         description="Compare Kritin Tech’s Project-Based, Dedicated Pod, Managed CoE, and AI Outcome-Based engagement models side-by-side."
@@ -32,11 +32,11 @@ export function EngagementModelComparisonPage() {
 
       <section className="py-16 md:py-24 bg-alabaster border-b border-slate-200/70 dark:border-white/10">
         <div className="container mx-auto px-6">
-          <div className="bg-white dark:bg-[#11141B] rounded-[4px] border border-slate-200/80 dark:border-white/10 overflow-hidden mb-10">
+          <div className="bg-white dark:bg-[#161617] rounded-2xl border border-slate-200/80 dark:border-white/10 overflow-hidden mb-10">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[780px]">
                 <thead>
-                  <tr className="bg-[#F6F6F4] dark:bg-[#11141B] text-[#111317] dark:text-white text-xs font-mono uppercase tracking-wider border-b border-slate-200 dark:border-white/10">
+                  <tr className="bg-[#F5F5F7] dark:bg-[#161617] text-[#1D1D1F] dark:text-white text-xs font-mono uppercase tracking-wider border-b border-slate-200 dark:border-white/10">
                     <th className="p-5 font-semibold">Dimension</th>
                     <th className="p-5 font-semibold">Project-Based</th>
                     <th className="p-5 font-semibold text-blue-700 dark:text-sky-300">Dedicated Pod</th>

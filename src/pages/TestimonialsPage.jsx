@@ -64,7 +64,7 @@ const CLIENT_FEEDBACK = [
 
 export function TestimonialsPage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
+    <div className="min-h-screen bg-white dark:bg-black">
       <SEO
         title="Client Feedback & NDA-Protected Outcomes | Kritin Tech"
         description="Outcomes and feedback from CTOs, VPs of Engineering, and QA Directors who partner with Kritin Tech under NDA for AI assurance and quality engineering."
@@ -79,7 +79,7 @@ export function TestimonialsPage() {
 
       <section className="py-16 md:py-24 bg-alabaster border-b border-slate-200/70 dark:border-white/10">
         <div className="container mx-auto px-6">
-          <div className="mb-10 flex items-start gap-3 rounded-[4px] border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#11141B] p-5 max-w-3xl">
+          <div className="mb-10 flex items-start gap-3 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#161617] p-5 max-w-3xl">
             <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
               We do not publish unverified stock portraits or fabricated client names. Below are anonymized summaries from enterprise engagements; direct reference calls are arranged under NDA.
@@ -90,11 +90,11 @@ export function TestimonialsPage() {
             {CLIENT_FEEDBACK.map((item) => (
               <article
                 key={item.code}
-                className="bg-white dark:bg-[#11141B] rounded-[4px] border border-slate-200/80 dark:border-white/10 p-8 flex flex-col justify-between"
+                className="bg-white dark:bg-[#161617] rounded-2xl border border-slate-200/80 dark:border-white/10 p-8 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-6">
-                    <span className="inline-flex items-center justify-center w-11 h-11 rounded-[4px] bg-slate-950 dark:bg-white text-white dark:text-slate-950 font-mono text-xs font-bold">
+                    <span className="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 font-mono text-xs font-bold">
                       {item.code}
                     </span>
                     <span className="inline-flex items-center gap-1 text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-400/20 px-2.5 py-1 rounded-full">

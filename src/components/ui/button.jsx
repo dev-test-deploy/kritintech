@@ -3,16 +3,16 @@ import { cn } from '@/lib/utils';
 
 const variantClasses = {
   default:
-    'bg-[#111317] text-white hover:bg-[#262B35] dark:bg-[#F3F4F6] dark:text-[#0A0C10] dark:hover:bg-white',
-  accent: 'bg-blue-600 text-white hover:bg-blue-700',
+    'bg-[#1D1D1F] text-white hover:bg-[#333336] dark:bg-[#F5F5F7] dark:text-[#1D1D1F] dark:hover:bg-white',
+  accent: 'bg-[#0071E3] text-white hover:bg-[#0077ED]',
   destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
   outline:
-    'border border-slate-300 bg-transparent text-[#111317] hover:bg-slate-100 hover:border-slate-400 dark:border-white/20 dark:bg-transparent dark:text-white dark:hover:bg-white/10',
+    'border border-black/15 bg-transparent text-[#1D1D1F] hover:bg-black/[0.04] dark:border-white/20 dark:bg-transparent dark:text-[#F5F5F7] dark:hover:bg-white/10',
   secondary:
-    'bg-[#EFEFEC] text-[#111317] hover:bg-[#E5E5E0] dark:bg-white/10 dark:text-white dark:hover:bg-white/15',
+    'bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#EAEAEF] dark:bg-white/10 dark:text-white dark:hover:bg-white/15',
   ghost:
-    'text-slate-700 hover:bg-slate-100 hover:text-[#111317] dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white',
-  link: 'text-[#111317] dark:text-white underline underline-offset-4 decoration-slate-400 hover:decoration-[#111317] dark:hover:decoration-white px-0',
+    'text-[#1D1D1F]/80 hover:bg-black/[0.04] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:bg-white/10 dark:hover:text-white',
+  link: 'text-[#0071E3] dark:text-[#2997FF] hover:underline underline-offset-4 px-0',
 };
 
 const sizeClasses = {
@@ -25,7 +25,7 @@ const sizeClasses = {
 export const Button = React.forwardRef(
   ({ className, variant = 'default', size = 'default', asChild = false, children, ...props }, ref) => {
     const classes = cn(
-      'inline-flex items-center justify-center rounded-[4px] text-sm font-medium tracking-[-0.01em] ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+      'inline-flex items-center justify-center rounded-full text-sm font-medium tracking-[-0.01em] ring-offset-background transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
       variantClasses[variant] || variantClasses.default,
       sizeClasses[size] || sizeClasses.default,
       className

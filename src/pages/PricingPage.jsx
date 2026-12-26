@@ -89,7 +89,7 @@ export function PricingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
+    <div className="min-h-screen bg-white dark:bg-black">
       <SEO
         title="Transparent QA Services & AI Engineering Pricing | Kritin Tech"
         description="Flexible Quality Engineering engagement models and AI assurance pricing. Compare Project-Based Audits, Dedicated Pods, and Enterprise Managed CoE."
@@ -119,7 +119,7 @@ export function PricingPage() {
             {ENGAGEMENT_TIERS.map((tier) => (
               <div
                 key={tier.name}
-                className={`rounded-[4px] p-8 md:p-9 border flex flex-col bg-white dark:bg-[#0A0C10] ${
+                className={`rounded-2xl p-8 md:p-9 border flex flex-col bg-white dark:bg-black ${
                   tier.recommended
                     ? 'border-2 border-[#111317] dark:border-white'
                     : 'border-slate-200 dark:border-white/10'
@@ -131,7 +131,7 @@ export function PricingPage() {
                       Most Common Model
                     </span>
                   )}
-                  <h2 className="text-2xl font-display font-semibold mb-2 text-[#111317] dark:text-white">
+                  <h2 className="text-2xl font-display font-semibold mb-2 text-[#1D1D1F] dark:text-white">
                     {tier.name}
                   </h2>
                   <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
@@ -140,7 +140,7 @@ export function PricingPage() {
                 </div>
 
                 <div className="mb-7 pb-6 border-b border-slate-200 dark:border-white/10">
-                  <span className="text-4xl font-display font-semibold text-[#111317] dark:text-white tabular-nums">
+                  <span className="text-4xl font-display font-semibold text-[#1D1D1F] dark:text-white tabular-nums">
                     {tier.price}
                   </span>
                   <span className="text-sm ml-2 text-slate-500 dark:text-slate-400">
@@ -174,9 +174,9 @@ export function PricingPage() {
             ))}
           </div>
 
-          <div className="max-w-6xl mx-auto mt-10 bg-white dark:bg-[#11141B] border border-slate-200/80 dark:border-white/10 rounded-[4px] p-7 md:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="max-w-6xl mx-auto mt-10 bg-white dark:bg-[#161617] border border-slate-200/80 dark:border-white/10 rounded-2xl p-7 md:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="flex items-start gap-4">
-              <div className="w-11 h-11 rounded-[4px] bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white flex items-center justify-center shrink-0">
                 <Calculator className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>
@@ -195,7 +195,7 @@ export function PricingPage() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-white dark:bg-[#0A0C10]">
+      <section className="py-16 md:py-24 bg-white dark:bg-black">
         <div className="container mx-auto px-6 max-w-4xl">
           <h2 className="text-2xl md:text-3xl font-display font-bold text-slate-950 dark:text-white mb-8 text-center">
             Pricing &amp; engagement FAQs

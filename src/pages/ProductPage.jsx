@@ -40,7 +40,7 @@ export function ProductPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
+    <div className="min-h-screen bg-white dark:bg-black">
       <SEO
         title={`${product.title} — ${product.badge} | Kritin Tech`}
         description={`${product.hero}. ${product.shortDesc}`}
@@ -71,8 +71,8 @@ export function ProductPage() {
         <div className="container mx-auto px-6">
           <div className="grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-7 space-y-8">
-              <div className="bg-white dark:bg-[#0A0C10] rounded-[4px] border border-slate-200 dark:border-white/10 p-8">
-                <h2 className="text-2xl md:text-3xl font-display font-semibold mb-4 text-[#111317] dark:text-white">
+              <div className="bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-white/10 p-8">
+                <h2 className="text-2xl md:text-3xl font-display font-semibold mb-4 text-[#1D1D1F] dark:text-white">
                   What is {product.title}?
                 </h2>
                 <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
@@ -81,8 +81,8 @@ export function ProductPage() {
                 <ServiceDiagram slug={product.slug} />
               </div>
 
-              <div className="bg-white dark:bg-[#0A0C10] rounded-[4px] border border-slate-200 dark:border-white/10 p-8">
-                <h3 className="text-xl font-display font-semibold mb-4 text-[#111317] dark:text-white">
+              <div className="bg-white dark:bg-black rounded-2xl border border-slate-200 dark:border-white/10 p-8">
+                <h3 className="text-xl font-display font-semibold mb-4 text-[#1D1D1F] dark:text-white">
                   How {product.title} compares
                 </h3>
                 <p className="text-slate-600 dark:text-slate-300 leading-relaxed border-l-2 border-[#111317] dark:border-white pl-5">
@@ -91,7 +91,7 @@ export function ProductPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-white dark:bg-[#0A0C10] rounded-[4px] p-8 border border-slate-200 dark:border-white/10 sticky top-28">
+            <div className="lg:col-span-5 bg-white dark:bg-black rounded-2xl p-8 border border-slate-200 dark:border-white/10 sticky top-28">
               <h3 className="text-2xl font-display font-bold mb-6 text-slate-950 dark:text-white">
                 Key capabilities
               </h3>
@@ -131,7 +131,7 @@ export function ProductPage() {
         </div>
       </section>
 
-      <section id="pricing" className="py-20 md:py-24 bg-white dark:bg-[#0A0C10] scroll-mt-20">
+      <section id="pricing" className="py-20 md:py-24 bg-white dark:bg-black scroll-mt-20">
         <div className="container mx-auto px-6">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 mb-3">
@@ -149,7 +149,7 @@ export function ProductPage() {
             {product.pricing.map((plan) => (
               <div
                 key={plan.tier}
-                className={`rounded-[4px] p-8 border flex flex-col bg-[#F6F6F4] dark:bg-[#11141B] ${
+                className={`rounded-2xl p-8 border flex flex-col bg-[#F5F5F7] dark:bg-[#161617] ${
                   plan.recommended
                     ? 'border-2 border-[#111317] dark:border-white'
                     : 'border-slate-200 dark:border-white/10'
@@ -161,10 +161,10 @@ export function ProductPage() {
                       Recommended
                     </span>
                   )}
-                  <h3 className="text-xl font-display font-semibold mb-2 text-[#111317] dark:text-white">
+                  <h3 className="text-xl font-display font-semibold mb-2 text-[#1D1D1F] dark:text-white">
                     {plan.tier}
                   </h3>
-                  <div className="text-3xl font-display font-semibold text-[#111317] dark:text-white tabular-nums">
+                  <div className="text-3xl font-display font-semibold text-[#1D1D1F] dark:text-white tabular-nums">
                     {plan.price}
                   </div>
                 </div>

@@ -18,7 +18,7 @@ export function AIAutomationPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0A0C10]">
+    <div className="min-h-screen bg-white dark:bg-black">
       <SEO
         title="AI Business Process Automation Services | Kritin Tech"
         description="Automate complex enterprise operations with AI. Kritin Tech delivers intelligent document processing, autonomous workflows, and measurable operational ROI."
@@ -56,7 +56,7 @@ export function AIAutomationPage() {
             ].map((card) => {
               const IconComp = card.icon;
               return (
-                <div key={card.label} className="bg-white dark:bg-[#11141B] p-7 rounded-[4px] border border-slate-200/80 dark:border-white/10">
+                <div key={card.label} className="bg-white dark:bg-[#161617] p-7 rounded-2xl border border-slate-200/80 dark:border-white/10">
                   <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-white/10 border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center mb-4">
                     <IconComp className="w-5 h-5" aria-hidden="true" />
                   </div>
@@ -68,7 +68,7 @@ export function AIAutomationPage() {
             })}
           </div>
 
-          <div className="bg-white dark:bg-[#11141B] rounded-[4px] p-8 md:p-10 border border-slate-200/80 dark:border-white/10 grid lg:grid-cols-2 gap-10 items-start">
+          <div className="bg-white dark:bg-[#161617] rounded-2xl p-8 md:p-10 border border-slate-200/80 dark:border-white/10 grid lg:grid-cols-2 gap-10 items-start">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 mb-2">
                 High-Impact Workflows
@@ -92,7 +92,7 @@ export function AIAutomationPage() {
               </ul>
             </div>
 
-            <div className="bg-[#FAFAF9] dark:bg-white/[0.03] p-7 rounded-[4px] border border-slate-200/80 dark:border-white/10 space-y-5">
+            <div className="bg-[#FAFAF9] dark:bg-white/[0.03] p-7 rounded-2xl border border-slate-200/80 dark:border-white/10 space-y-5">
               <h3 className="text-xl font-display font-bold text-slate-950 dark:text-white mb-0">
                 4-stage delivery blueprint
               </h3>

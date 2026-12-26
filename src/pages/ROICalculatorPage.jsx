@@ -150,10 +150,10 @@ export function ROICalculatorPage() {
       <div className="container mx-auto px-6 py-14 max-w-6xl">
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           {/* Left: Interactive Sliders */}
-          <div className="lg:col-span-7 bg-white dark:bg-[#0A0C10] rounded-[4px] p-8 md:p-10 border border-slate-200 dark:border-white/10 space-y-8">
+          <div className="lg:col-span-7 bg-white dark:bg-black rounded-2xl p-8 md:p-10 border border-slate-200 dark:border-white/10 space-y-8">
             <div className="flex items-center gap-3 pb-4 border-b border-slate-200 dark:border-white/10">
               <Calculator className="w-5 h-5 text-blue-700 dark:text-sky-400" />
-              <h2 className="text-2xl font-display font-semibold text-[#111317] dark:text-white mb-0">
+              <h2 className="text-2xl font-display font-semibold text-[#1D1D1F] dark:text-white mb-0">
                 1. Your current QA parameters
               </h2>
             </div>
@@ -274,7 +274,7 @@ export function ROICalculatorPage() {
 
           {/* Right: Live Financial Results & Email Download */}
           <div className="lg:col-span-5 space-y-6 sticky top-28">
-            <div className="bg-white dark:bg-[#11141B] text-[#111317] dark:text-white rounded-[4px] p-8 border-2 border-[#111317] dark:border-white space-y-6">
+            <div className="bg-white dark:bg-[#161617] text-[#1D1D1F] dark:text-white rounded-2xl p-8 border-2 border-[#111317] dark:border-white space-y-6">
               <div>
                 <span className="font-mono text-xs uppercase tracking-[0.14em] text-blue-700 dark:text-sky-400 block mb-1">
                   / Estimated Net Annual Savings
@@ -284,7 +284,7 @@ export function ROICalculatorPage() {
                   initial={{ opacity: 0.7 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.18 }}
-                  className="text-4xl md:text-5xl font-display font-semibold text-[#111317] dark:text-white flex items-baseline gap-2 tabular-nums"
+                  className="text-4xl md:text-5xl font-display font-semibold text-[#1D1D1F] dark:text-white flex items-baseline gap-2 tabular-nums"
                 >
                   <span>${netAnnualSavings.toLocaleString()}</span>
                   <span className="text-sm font-medium text-emerald-700 dark:text-emerald-400">/ year</span>
@@ -292,28 +292,28 @@ export function ROICalculatorPage() {
               </div>
 
               <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-200 dark:border-white/10">
-                <div className="bg-[#F6F6F4] dark:bg-white/5 rounded-[4px] p-4 border border-slate-200 dark:border-white/10">
+                <div className="bg-[#F5F5F7] dark:bg-white/5 rounded-2xl p-4 border border-slate-200 dark:border-white/10">
                   <Clock className="w-4 h-4 text-blue-700 dark:text-sky-400 mb-1.5" />
-                  <div className="text-xl font-display font-semibold text-[#111317] dark:text-white tabular-nums">
+                  <div className="text-xl font-display font-semibold text-[#1D1D1F] dark:text-white tabular-nums">
                     {hoursSavedAnnually.toLocaleString()}
                   </div>
                   <div className="text-xs text-slate-500 dark:text-slate-400">Hours / Yr</div>
                 </div>
-                <div className="bg-[#F6F6F4] dark:bg-white/5 rounded-[4px] p-4 border border-slate-200 dark:border-white/10">
+                <div className="bg-[#F5F5F7] dark:bg-white/5 rounded-2xl p-4 border border-slate-200 dark:border-white/10">
                   <TrendingUp className="w-4 h-4 text-emerald-700 dark:text-emerald-400 mb-1.5" />
                   <div className="text-xl font-display font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">{roiPercentage}%</div>
                   <div className="text-xs text-slate-500 dark:text-slate-400">1st-Yr ROI</div>
                 </div>
-                <div className="bg-[#F6F6F4] dark:bg-white/5 rounded-[4px] p-4 border border-slate-200 dark:border-white/10">
+                <div className="bg-[#F5F5F7] dark:bg-white/5 rounded-2xl p-4 border border-slate-200 dark:border-white/10">
                   <DollarSign className="w-4 h-4 text-slate-700 dark:text-slate-300 mb-1.5" />
-                  <div className="text-xl font-display font-semibold text-[#111317] dark:text-white tabular-nums">{paybackMonths} mo</div>
+                  <div className="text-xl font-display font-semibold text-[#1D1D1F] dark:text-white tabular-nums">{paybackMonths} mo</div>
                   <div className="text-xs text-slate-500 dark:text-slate-400">Payback</div>
                 </div>
               </div>
 
               {/* Email & Download Report Form */}
-              <div className="bg-[#F6F6F4] dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-[4px] p-5 space-y-4">
-                <h3 className="text-base font-display font-semibold text-[#111317] dark:text-white flex items-center gap-2">
+              <div className="bg-[#F5F5F7] dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl p-5 space-y-4">
+                <h3 className="text-base font-display font-semibold text-[#1D1D1F] dark:text-white flex items-center gap-2">
                   <Mail className="w-4 h-4 text-blue-700 dark:text-sky-400" />
                   Download &amp; Email Custom ROI Report
                 </h3>
@@ -347,7 +347,7 @@ export function ROICalculatorPage() {
                       placeholder="Enter your work email *"
                       aria-label="Work email for ROI report"
                       required
-                      className="rounded-[4px] bg-white dark:bg-white/5 border-slate-300 dark:border-white/15 text-[#111317] dark:text-white placeholder:text-slate-400"
+                      className="rounded-2xl bg-white dark:bg-white/5 border-slate-300 dark:border-white/15 text-[#1D1D1F] dark:text-white placeholder:text-slate-400"
                     />
                     <Input
                       id="roi-company"
@@ -358,7 +358,7 @@ export function ROICalculatorPage() {
                       onChange={(e) => setCompanyName(e.target.value)}
                       placeholder="Company name (optional)"
                       aria-label="Company name"
-                      className="rounded-[4px] bg-white dark:bg-white/5 border-slate-300 dark:border-white/15 text-[#111317] dark:text-white placeholder:text-slate-400"
+                      className="rounded-2xl bg-white dark:bg-white/5 border-slate-300 dark:border-white/15 text-[#1D1D1F] dark:text-white placeholder:text-slate-400"
                     />
                     <Button
                       type="submit"
@@ -375,7 +375,7 @@ export function ROICalculatorPage() {
               <div className="pt-2 text-center">
                 <Link
                   to="/contact#book"
-                  className="inline-flex items-center text-sm font-medium text-[#111317] dark:text-white underline underline-offset-4 decoration-slate-400"
+                  className="inline-flex items-center text-sm font-medium text-[#1D1D1F] dark:text-white underline underline-offset-4 decoration-slate-400"
                 >
                   Validate these numbers with an engineer
                   <ArrowRight className="w-4 h-4 ml-1.5" />
