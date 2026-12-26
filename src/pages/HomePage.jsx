@@ -24,11 +24,11 @@ const HERO_METRICS = [
 ];
 
 const SECTORS = [
-  'FinTech & Banking',
-  'OTT & Media Streaming',
-  'Healthcare & Life Sciences',
+  'FinTech',
+  'OTT & Media',
+  'Healthcare',
   'Enterprise SaaS',
-  'IoT & Connected Hardware',
+  'IoT & Hardware',
 ];
 
 const AI_ENGINEERING_PRACTICES = [
@@ -419,7 +419,7 @@ export function HomePage() {
               ))}
             </div>
 
-            <div className="mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+            <div className="mt-7 flex flex-col lg:flex-row lg:items-baseline lg:justify-between gap-x-6 gap-y-2 text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
               <span>
                 NDA-protected engagements:{' '}
                 <strong className="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
