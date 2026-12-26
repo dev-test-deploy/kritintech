@@ -41,13 +41,13 @@ export function AIIntegrationServicesPage() {
         }
       />
 
-      <section className="py-16 md:py-24 bg-alabaster border-b border-slate-200/70 dark:border-white/10">
-        <div className="container mx-auto px-6 space-y-10">
-          <div className="bg-white dark:bg-[#161617] rounded-2xl border border-slate-200/80 dark:border-white/10 p-6 sm:p-10">
+      <section className="py-16 md:py-24 bg-[#F5F5F7] dark:bg-[#0D0D10] border-b border-black/[0.06] dark:border-white/[0.08]">
+        <div className="container mx-auto px-6 space-y-8">
+          <div className="apple-card p-6 sm:p-10">
             <ContextPipelineDiagram />
           </div>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-5">
             {[
               { icon: Cpu, title: 'Multi-Model LLM Gateway', desc: 'Unified routing across OpenAI, Claude, Gemini, Bedrock, and Azure OpenAI with fallbacks, caching, and budget guardrails.' },
               { icon: Database, title: 'Hybrid RAG & Vector Pipelines', desc: 'Ingestion, chunking, embedding, and hybrid search connected to pgvector, Qdrant, Snowflake, and SharePoint.' },
@@ -56,18 +56,18 @@ export function AIIntegrationServicesPage() {
             ].map((card) => {
               const IconComp = card.icon;
               return (
-                <div key={card.title} className="bg-white dark:bg-[#161617] p-8 rounded-2xl border border-slate-200/80 dark:border-white/10">
-                  <div className="w-11 h-11 rounded-2xl bg-slate-50 dark:bg-white/10 border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center mb-5">
+                <div key={card.title} className="apple-card apple-card-hover p-8">
+                  <div className="w-10 h-10 rounded-xl bg-[#0071E3]/[0.08] dark:bg-[#2997FF]/[0.14] text-[#0066CC] dark:text-[#2997FF] flex items-center justify-center mb-5">
                     <IconComp className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <h2 className="text-xl font-display font-bold text-slate-950 dark:text-white mb-2.5">{card.title}</h2>
-                  <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">{card.desc}</p>
+                  <h2 className="text-xl font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mb-2.5">{card.title}</h2>
+                  <p className="text-sm sm:text-base text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed mb-0">{card.desc}</p>
                 </div>
               );
             })}
           </div>
 
-          <div className="bg-white dark:bg-[#161617] rounded-2xl p-8 border border-slate-200/80 dark:border-white/10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="apple-card p-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
               'Vendor-neutral multi-LLM routing',
               'Latency & load benchmarking via PerfScale™',
@@ -76,9 +76,9 @@ export function AIIntegrationServicesPage() {
               'Version-controlled prompts & tool schemas',
               'Ongoing SLA monitoring & token optimization',
             ].map((point) => (
-              <div key={point} className="flex items-start gap-2.5 p-4 rounded-2xl bg-[#FAFAF9] dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/10">
+              <div key={point} className="flex items-start gap-2.5 p-4 rounded-xl bg-[#F5F5F7] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.08]">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
-                <span className="text-sm font-medium text-slate-800 dark:text-slate-200">{point}</span>
+                <span className="text-sm font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">{point}</span>
               </div>
             ))}
           </div>

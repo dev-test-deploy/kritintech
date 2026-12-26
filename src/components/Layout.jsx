@@ -7,7 +7,7 @@ import { ChatWidget } from '@/components/ChatWidget';
 
 export function Layout({ children }) {
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0A0C10] flex flex-col relative transition-colors duration-200">
+    <div className="min-h-screen bg-white dark:bg-black flex flex-col relative transition-colors duration-200">
       <Header />
       <main id="main-content" className="flex-grow">
         <Breadcrumb />

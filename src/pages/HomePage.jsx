@@ -135,6 +135,33 @@ const QE_TESTING_PRACTICES = [
   },
 ];
 
+const TRANSFORMATION_PILLARS = [
+  {
+    num: '01',
+    title: 'Assurance-First Architecture',
+    summary:
+      'Eval harnesses, OWASP LLM red-teaming, and ISO 42001 / NIST AI RMF controls built in from week one—never bolted on after launch.',
+  },
+  {
+    num: '02',
+    title: 'Principal Engineers, Day One',
+    summary:
+      'Senior AI, ontology, and QE architects commit production code directly inside your repositories alongside your internal leads.',
+  },
+  {
+    num: '03',
+    title: '5 Accelerators, Zero Lock-In',
+    summary:
+      'Start from proven platforms to cut delivery cycles by 60%, then keep 100% of the IP, pipelines, and operational runbooks.',
+  },
+  {
+    num: '04',
+    title: 'End-to-End Accountability',
+    summary:
+      'One unified partner from context engineering and ontologies through security red-teaming and 2,000+ real-device release gates.',
+  },
+];
+
 const ENGAGEMENT_STEPS = [
   {
     step: '04.1  ·  WEEKS 1–2',
@@ -562,15 +589,32 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Delivery Cadence (Elevated 3-Col Apple Step Cards) */}
+      {/* AI Transformation Partner & Delivery Cadence */}
       <section className="py-20 md:py-28 bg-white dark:bg-black border-b border-black/[0.06] dark:border-white/[0.08]">
         <div className="container mx-auto px-6">
           <SectionHeader
             index="/ 04"
-            eyebrow="DELIVERY CADENCE"
-            title="Senior engineering aligned to your release cycle"
-            description="No junior hand-offs or bloated discovery decks. You work directly with principal architects from day one."
+            eyebrow="AI TRANSFORMATION PARTNER"
+            title="The right engineering partner for enterprise AI transformation"
+            description="Most AI initiatives stall between prototype and regulated production. We own architecture, security hardening, and quality verification—delivering measurable outcomes with zero vendor lock-in."
           />
+
+          {/* Why Enterprises Choose Kritin Tech */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+            {TRANSFORMATION_PILLARS.map((item) => (
+              <div key={item.num} className="apple-card apple-card-hover p-7 flex flex-col">
+                <span className="font-mono text-xs font-semibold text-[#0066CC] dark:text-[#2997FF] mb-4 tabular-nums">
+                  {item.num}
+                </span>
+                <h3 className="text-base sm:text-lg font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed mb-0">
+                  {item.summary}
+                </p>
+              </div>
+            ))}
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {ENGAGEMENT_STEPS.map((phase, i) => (

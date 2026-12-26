@@ -90,31 +90,31 @@ export function Breadcrumb() {
       </Helmet>
       <nav
         aria-label="Breadcrumb"
-        className="bg-slate-50 dark:bg-[#11141B] py-3 px-6 border-b border-slate-200/80 dark:border-white/10 mt-16 md:mt-[4.5rem]"
+        className="bg-white/95 dark:bg-black/95 py-2.5 px-6 border-b border-black/[0.05] dark:border-white/[0.08] mt-16 md:mt-[4.5rem]"
       >
         <div className="container mx-auto">
-          <ol className="flex flex-wrap items-center gap-1.5 text-sm text-slate-500">
+          <ol className="flex flex-wrap items-center gap-1.5 text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
             <li>
               <Link
                 to="/"
-                className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors flex items-center"
+                className="hover:text-[#0066CC] dark:hover:text-[#2997FF] transition-colors flex items-center"
                 aria-label="Navigate to Home"
               >
-                <Home className="w-4 h-4" aria-hidden="true" />
+                <Home className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
             </li>
             {crumbs.map((crumb) => (
               <React.Fragment key={crumb.key}>
                 <li aria-hidden="true">
-                  <ChevronRight className="w-4 h-4 text-slate-300 dark:text-slate-600" />
+                  <ChevronRight className="w-3.5 h-3.5 text-black/20 dark:text-white/25" />
                 </li>
                 <li>
                   {crumb.isLast ? (
-                    <span className="text-slate-900 dark:text-white font-semibold" aria-current="page">
+                    <span className="text-[#1D1D1F] dark:text-[#F5F5F7] font-medium" aria-current="page">
                       {crumb.label}
                     </span>
                   ) : (
-                    <Link to={crumb.path} className="hover:text-blue-600 dark:hover:text-sky-400 transition-colors font-medium">
+                    <Link to={crumb.path} className="hover:text-[#0066CC] dark:hover:text-[#2997FF] transition-colors font-medium">
                       {crumb.label}
                     </Link>
                   )}

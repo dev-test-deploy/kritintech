@@ -70,37 +70,39 @@ export function BlogArticlePage() {
 
       <ScrollProgressBar />
 
-      {/* Clean Editorial Header (zero stock banner) */}
-      <header className="hero-canvas-light pt-14 pb-12 md:pt-20 md:pb-14 border-b border-slate-200/70 dark:border-white/10">
-        <div className="container mx-auto px-6 max-w-4xl">
-          <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] mb-5">
-            <span className="text-blue-600 dark:text-sky-400">{article.category}</span>
-            <span className="text-slate-300 dark:text-slate-600">•</span>
-            <span className="inline-flex items-center text-slate-500 dark:text-slate-400 normal-case font-medium tracking-normal">
+      {/* Clean Apple Editorial Header */}
+      <header className="relative overflow-hidden bg-white dark:bg-black pt-14 pb-12 md:pt-20 md:pb-14 border-b border-black/[0.06] dark:border-white/[0.08]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-[radial-gradient(ellipse_75%_55%_at_50%_-10%,rgba(0,113,227,0.06),transparent_70%)] dark:bg-[radial-gradient(ellipse_75%_55%_at_50%_-10%,rgba(41,151,255,0.12),transparent_70%)]"
+        />
+        <div className="container relative mx-auto px-6 max-w-4xl text-center">
+          <div className="inline-flex flex-wrap items-center justify-center gap-3 px-4 py-1.5 rounded-full bg-[#F5F5F7] dark:bg-[#161617] border border-black/[0.07] dark:border-white/[0.10] text-[11px] font-semibold uppercase tracking-[0.14em] mb-6">
+            <span className="text-[#0066CC] dark:text-[#2997FF]">{article.category}</span>
+            <span className="text-black/20 dark:text-white/25">•</span>
+            <span className="inline-flex items-center text-[#6E6E73] dark:text-[#A1A1A6] normal-case font-medium tracking-normal">
               <Clock className="w-3.5 h-3.5 mr-1.5" aria-hidden="true" />
               {article.readTime}
             </span>
           </div>
 
-          <h1 className="hero-display font-display font-extrabold text-slate-950 dark:text-white mb-6">
+          <h1 className="hero-display font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mb-5">
             {article.title}
           </h1>
 
-          <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
+          <p className="text-lg sm:text-xl text-[#6E6E73] dark:text-[#A1A1A6] mb-8 leading-relaxed max-w-3xl mx-auto">
             {article.excerpt}
           </p>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 dark:border-white/10 pt-5 text-sm text-slate-600 dark:text-slate-400">
-            <div className="flex flex-wrap items-center gap-5">
-              <span className="inline-flex items-center font-medium">
-                <Users className="w-4 h-4 mr-2 text-blue-600 dark:text-sky-400" aria-hidden="true" />
-                {article.author}
-              </span>
-              <span className="inline-flex items-center">
-                <Calendar className="w-4 h-4 mr-2 text-blue-600 dark:text-sky-400" aria-hidden="true" />
-                {article.date}
-              </span>
-            </div>
+          <div className="flex flex-wrap items-center justify-center gap-5 border-t border-black/[0.06] dark:border-white/[0.08] pt-5 text-sm text-[#6E6E73] dark:text-[#A1A1A6]">
+            <span className="inline-flex items-center font-medium">
+              <Users className="w-4 h-4 mr-2 text-[#0066CC] dark:text-[#2997FF]" aria-hidden="true" />
+              {article.author}
+            </span>
+            <span className="inline-flex items-center">
+              <Calendar className="w-4 h-4 mr-2 text-[#0066CC] dark:text-[#2997FF]" aria-hidden="true" />
+              {article.date}
+            </span>
             <Button type="button" variant="outline" size="sm" onClick={handleShare}>
               <Share2 className="w-3.5 h-3.5 mr-1.5" aria-hidden="true" />
               Share

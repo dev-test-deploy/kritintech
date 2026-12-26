@@ -4,8 +4,8 @@ import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function CTABand({
-  eyebrow = 'NEXT STEP',
-  title = 'Scope a technical review with our principal engineers.',
+  eyebrow = 'AI TRANSFORMATION PARTNER',
+  title = 'Your partner for secure, governed AI transformation.',
   description = 'Share a short brief or pick a 30-minute window. You will speak directly with the architects responsible for delivery.',
   primaryLabel = 'Speak with an engineer',
   primaryTo = '/contact#book',

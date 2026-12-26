@@ -54,7 +54,7 @@ export function AgenticAISolutionsPage() {
         }
       />
 
-      <section className="py-16 md:py-24 bg-alabaster border-b border-slate-200/70 dark:border-white/10">
+      <section className="py-16 md:py-24 bg-[#F5F5F7] dark:bg-[#0D0D10] border-b border-black/[0.06] dark:border-white/[0.08]">
         <div className="container mx-auto px-6">
           <SectionHeader
             eyebrow="Full-Lifecycle Engineering"
@@ -62,27 +62,27 @@ export function AgenticAISolutionsPage() {
             description="Unlike agencies shipping fragile prompt wrappers, we pair systems engineering with deterministic eval harnesses."
           />
 
-          <div className="grid md:grid-cols-2 gap-6 mb-12">
+          <div className="grid md:grid-cols-2 gap-5 mb-10">
             {AGENTIC_PILLARS.map((item) => {
               const IconComp = item.icon;
               return (
-                <div key={item.title} className="bg-white dark:bg-[#161617] rounded-2xl p-8 border border-slate-200/80 dark:border-white/10">
-                  <div className="w-11 h-11 rounded-2xl bg-slate-50 dark:bg-white/10 border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center mb-5">
+                <div key={item.title} className="apple-card apple-card-hover p-8">
+                  <div className="w-10 h-10 rounded-xl bg-[#0071E3]/[0.08] dark:bg-[#2997FF]/[0.14] text-[#0066CC] dark:text-[#2997FF] flex items-center justify-center mb-5">
                     <IconComp className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <h3 className="text-xl font-display font-bold text-slate-950 dark:text-white mb-2.5">{item.title}</h3>
-                  <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">{item.desc}</p>
+                  <h3 className="text-xl font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mb-2.5">{item.title}</h3>
+                  <p className="text-sm sm:text-base text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed mb-0">{item.desc}</p>
                 </div>
               );
             })}
           </div>
 
-          <div className="grid lg:grid-cols-12 gap-8 items-center bg-white dark:bg-[#161617] rounded-2xl border border-slate-200/80 dark:border-white/10 p-8 md:p-10">
+          <div className="apple-card grid lg:grid-cols-12 gap-8 items-center p-8 md:p-10">
             <div className="lg:col-span-5">
-              <h2 className="text-2xl font-display font-bold text-slate-950 dark:text-white mb-5">
+              <h2 className="text-2xl font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mb-5">
                 Where enterprises deploy our agents
               </h2>
-              <ul className="space-y-3.5 text-sm text-slate-700 dark:text-slate-300">
+              <ul className="space-y-3.5 text-sm text-[#6E6E73] dark:text-[#A1A1A6]">
                 {[
                   'Tier-2/Tier-3 technical support & incident triage',
                   'Financial underwriting, KYC/AML & claims workflows',
@@ -92,7 +92,7 @@ export function AgenticAISolutionsPage() {
                 ].map((uc) => (
                   <li key={uc} className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>{uc}</span>
+                    <span className="text-[#1D1D1F] dark:text-[#F5F5F7]">{uc}</span>
                   </li>
                 ))}
               </ul>
