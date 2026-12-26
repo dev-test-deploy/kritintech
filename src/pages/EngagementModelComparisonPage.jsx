@@ -32,7 +32,7 @@ export function EngagementModelComparisonPage() {
 
       <section className="py-16 md:py-24 bg-alabaster border-b border-slate-200/70 dark:border-white/10">
         <div className="container mx-auto px-6">
-          <div className="bg-white dark:bg-[#11141B] rounded-3xl border border-slate-200/80 dark:border-white/10 overflow-hidden mb-10">
+          <div className="bg-white dark:bg-[#11141B] rounded-[4px] border border-slate-200/80 dark:border-white/10 overflow-hidden mb-10">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse min-w-[780px]">
                 <thead>

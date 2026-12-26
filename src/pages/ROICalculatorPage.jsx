@@ -1,15 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Calculator,
-  DollarSign,
-  Clock,
-  TrendingUp,
-  Download,
-  ArrowRight,
-  CheckCircle2,
-  Mail,
-} from 'lucide-react';
+import { Calculator, DollarSign, Clock, TrendingUp, Download, ArrowRight, CheckCircle2, Mail } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/use-toast';
@@ -158,17 +150,17 @@ export function ROICalculatorPage() {
       <div className="container mx-auto px-6 py-14 max-w-6xl">
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           {/* Left: Interactive Sliders */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-8 md:p-10 shadow-premium border border-slate-200 space-y-8">
-            <div className="flex items-center gap-3 pb-4 border-b border-slate-100">
-              <Calculator className="w-6 h-6 text-primary" />
-              <h2 className="text-2xl font-bold text-slate-900 mb-0">
-                1. Your Current QA Parameters
+          <div className="lg:col-span-7 bg-white dark:bg-[#0A0C10] rounded-[4px] p-8 md:p-10 border border-slate-200 dark:border-white/10 space-y-8">
+            <div className="flex items-center gap-3 pb-4 border-b border-slate-200 dark:border-white/10">
+              <Calculator className="w-5 h-5 text-blue-700 dark:text-sky-400" />
+              <h2 className="text-2xl font-display font-semibold text-[#111317] dark:text-white mb-0">
+                1. Your current QA parameters
               </h2>
             </div>
 
             {/* Slider 1: Team Size */}
             <div>
-              <div className="flex justify-between text-sm font-bold text-slate-800 mb-2">
+              <div className="flex justify-between text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">
                 <label htmlFor="slider-team">QA / Testing Team Size</label>
                 <span className="text-primary">{teamSize} Engineers</span>
               </div>
@@ -181,7 +173,7 @@ export function ROICalculatorPage() {
                 onChange={(e) => setTeamSize(Number(e.target.value))}
                 className="w-full accent-blue-600 cursor-pointer"
               />
-              <div className="flex justify-between text-xs text-slate-400 mt-1">
+              <div className="flex justify-between text-xs text-slate-500 dark:text-slate-400 mt-1">
                 <span>1 Engineer</span>
                 <span>25 Engineers</span>
                 <span>50 Engineers</span>
@@ -190,7 +182,7 @@ export function ROICalculatorPage() {
 
             {/* Slider 2: Hourly Rate */}
             <div>
-              <div className="flex justify-between text-sm font-bold text-slate-800 mb-2">
+              <div className="flex justify-between text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">
                 <label htmlFor="slider-rate">Blended Hourly Engineering Cost (USD)</label>
                 <span className="text-primary">${hourlyRate} / hr</span>
               </div>
@@ -204,7 +196,7 @@ export function ROICalculatorPage() {
                 onChange={(e) => setHourlyRate(Number(e.target.value))}
                 className="w-full accent-blue-600 cursor-pointer"
               />
-              <div className="flex justify-between text-xs text-slate-400 mt-1">
+              <div className="flex justify-between text-xs text-slate-500 dark:text-slate-400 mt-1">
                 <span>$30/hr</span>
                 <span>$100/hr</span>
                 <span>$180/hr</span>
@@ -213,7 +205,7 @@ export function ROICalculatorPage() {
 
             {/* Slider 3: Releases per month */}
             <div>
-              <div className="flex justify-between text-sm font-bold text-slate-800 mb-2">
+              <div className="flex justify-between text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">
                 <label htmlFor="slider-releases">Production Releases per Month</label>
                 <span className="text-primary">{releasesPerMonth} / month</span>
               </div>
@@ -226,7 +218,7 @@ export function ROICalculatorPage() {
                 onChange={(e) => setReleasesPerMonth(Number(e.target.value))}
                 className="w-full accent-blue-600 cursor-pointer"
               />
-              <div className="flex justify-between text-xs text-slate-400 mt-1">
+              <div className="flex justify-between text-xs text-slate-500 dark:text-slate-400 mt-1">
                 <span>Monthly (1)</span>
                 <span>Weekly (4)</span>
                 <span>Daily CI/CD (30)</span>
@@ -235,7 +227,7 @@ export function ROICalculatorPage() {
 
             {/* Slider 4: Hours per regression */}
             <div>
-              <div className="flex justify-between text-sm font-bold text-slate-800 mb-2">
+              <div className="flex justify-between text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">
                 <label htmlFor="slider-hours">Regression Testing Hours per Release</label>
                 <span className="text-primary">{hoursPerRegression} hrs</span>
               </div>
@@ -249,7 +241,7 @@ export function ROICalculatorPage() {
                 onChange={(e) => setHoursPerRegression(Number(e.target.value))}
                 className="w-full accent-blue-600 cursor-pointer"
               />
-              <div className="flex justify-between text-xs text-slate-400 mt-1">
+              <div className="flex justify-between text-xs text-slate-500 dark:text-slate-400 mt-1">
                 <span>8 hrs</span>
                 <span>80 hrs</span>
                 <span>160 hrs</span>
@@ -258,7 +250,7 @@ export function ROICalculatorPage() {
 
             {/* Slider 5: Current Automation Coverage */}
             <div>
-              <div className="flex justify-between text-sm font-bold text-slate-800 mb-2">
+              <div className="flex justify-between text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">
                 <label htmlFor="slider-coverage">Current Test Automation Coverage (%)</label>
                 <span className="text-primary">{currentAutomationPct}%</span>
               </div>
@@ -272,7 +264,7 @@ export function ROICalculatorPage() {
                 onChange={(e) => setCurrentAutomationPct(Number(e.target.value))}
                 className="w-full accent-blue-600 cursor-pointer"
               />
-              <div className="flex justify-between text-xs text-slate-400 mt-1">
+              <div className="flex justify-between text-xs text-slate-500 dark:text-slate-400 mt-1">
                 <span>0% (All Manual)</span>
                 <span>40%</span>
                 <span>85%</span>
@@ -287,10 +279,16 @@ export function ROICalculatorPage() {
                 <span className="font-mono text-xs uppercase tracking-[0.14em] text-blue-700 dark:text-sky-400 block mb-1">
                   / Estimated Net Annual Savings
                 </span>
-                <div className="text-4xl md:text-5xl font-display font-semibold text-[#111317] dark:text-white flex items-baseline gap-2 tabular-nums">
+                <motion.div
+                  key={netAnnualSavings}
+                  initial={{ opacity: 0.7 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.18 }}
+                  className="text-4xl md:text-5xl font-display font-semibold text-[#111317] dark:text-white flex items-baseline gap-2 tabular-nums"
+                >
                   <span>${netAnnualSavings.toLocaleString()}</span>
                   <span className="text-sm font-medium text-emerald-700 dark:text-emerald-400">/ year</span>
-                </div>
+                </motion.div>
               </div>
 
               <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-200 dark:border-white/10">

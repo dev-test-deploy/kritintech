@@ -174,9 +174,9 @@ export function PricingPage() {
             ))}
           </div>
 
-          <div className="max-w-6xl mx-auto mt-10 bg-white dark:bg-[#11141B] border border-slate-200/80 dark:border-white/10 rounded-3xl p-7 md:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="max-w-6xl mx-auto mt-10 bg-white dark:bg-[#11141B] border border-slate-200/80 dark:border-white/10 rounded-[4px] p-7 md:p-9 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="flex items-start gap-4">
-              <div className="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-[4px] bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white flex items-center justify-center shrink-0">
                 <Calculator className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>

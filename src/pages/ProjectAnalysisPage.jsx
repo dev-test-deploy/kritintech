@@ -177,7 +177,7 @@ export function ProjectAnalysisPage() {
 
         {/* Step Indicator Bar (Using restored .step-indicator classes) */}
         <div className="mb-10 flex justify-between items-center relative max-w-xl mx-auto">
-          <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-slate-200 -z-0" />
+          <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-slate-200 dark:bg-white/10 -z-0" />
           {[
             { num: 1, label: 'Contact' },
             { num: 2, label: 'Services' },
@@ -192,12 +192,12 @@ export function ProjectAnalysisPage() {
               >
                 {step > item.num ? <Check className="w-5 h-5" /> : item.num}
               </div>
-              <span className="text-xs font-bold text-slate-600">{item.label}</span>
+              <span className="text-xs font-bold text-slate-600 dark:text-slate-400">{item.label}</span>
             </div>
           ))}
         </div>
 
-        <div className="bg-white dark:bg-[#11141B] rounded-3xl shadow-soft p-8 md:p-12 border border-slate-200/80 dark:border-white/10">
+        <div className="bg-white dark:bg-[#11141B] rounded-[4px] p-8 md:p-12 border border-slate-200 dark:border-white/10">
           <AnimatePresence mode="wait">
             {step === 1 && (
               <motion.div
@@ -207,14 +207,14 @@ export function ProjectAnalysisPage() {
                 exit={{ opacity: 0, x: -20 }}
                 className="space-y-6"
               >
-                <h2 className="text-2xl font-bold text-slate-900">Step 1: Contact Information</h2>
+                <h2 className="text-2xl font-bold text-[#111317] dark:text-white">Step 1: Contact Information</h2>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="wiz-name" className="block text-sm font-semibold text-slate-700 mb-1.5">
+                    <label htmlFor="wiz-name" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                       Full Name <span className="text-red-500">*</span>
                     </label>
                     <Input
-                      id="wiz-name"
+                      id="wiz-name" autoComplete="name"
                       placeholder="Jane Doe"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -229,11 +229,11 @@ export function ProjectAnalysisPage() {
                   </div>
 
                   <div>
-                    <label htmlFor="wiz-email" className="block text-sm font-semibold text-slate-700 mb-1.5">
+                    <label htmlFor="wiz-email" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                       Work Email <span className="text-red-500">*</span>
                     </label>
                     <Input
-                      id="wiz-email"
+                      id="wiz-email" autoComplete="email"
                       type="email"
                       placeholder="jane@company.com"
                       value={formData.email}
@@ -249,11 +249,11 @@ export function ProjectAnalysisPage() {
                   </div>
 
                   <div>
-                    <label htmlFor="wiz-phone" className="block text-sm font-semibold text-slate-700 mb-1.5">
+                    <label htmlFor="wiz-phone" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                       Phone Number <span className="text-red-500">*</span>
                     </label>
                     <Input
-                      id="wiz-phone"
+                      id="wiz-phone" autoComplete="tel"
                       type="tel"
                       placeholder="+1 (925) 968-5244"
                       value={formData.phone}
@@ -269,11 +269,11 @@ export function ProjectAnalysisPage() {
                   </div>
 
                   <div>
-                    <label htmlFor="wiz-company" className="block text-sm font-semibold text-slate-700 mb-1.5">
+                    <label htmlFor="wiz-company" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                       Company Name <span className="text-red-500">*</span>
                     </label>
                     <Input
-                      id="wiz-company"
+                      id="wiz-company" autoComplete="organization"
                       placeholder="Acme Enterprise Inc."
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
@@ -299,10 +299,10 @@ export function ProjectAnalysisPage() {
                 className="space-y-6"
               >
                 <div>
-                  <h2 className="text-2xl font-bold text-slate-900 mb-1">
+                  <h2 className="text-2xl font-bold text-[#111317] dark:text-white mb-1">
                     Step 2: Select QA &amp; Agentic AI Services
                   </h2>
-                  <p className="text-sm text-slate-500">Select all capabilities relevant to your project.</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">Select all capabilities relevant to your project.</p>
                 </div>
 
                 {errors.services && (
@@ -322,8 +322,8 @@ export function ProjectAnalysisPage() {
                         onClick={() => toggleMultiSelect('services', srv)}
                         className={`text-left p-4 rounded-xl border-2 transition-all flex items-center justify-between gap-2 ${
                           selected
-                            ? 'border-primary bg-primary/5 font-bold text-slate-900'
-                            : 'border-slate-200 hover:border-slate-300 text-slate-700'
+                            ? 'border-primary bg-primary/5 font-bold text-[#111317] dark:text-white'
+                            : 'border-slate-200 dark:border-white/10 hover:border-slate-300 text-slate-700 dark:text-slate-300'
                         }`}
                       >
                         <span className="text-sm">{srv}</span>
@@ -334,7 +334,7 @@ export function ProjectAnalysisPage() {
                 </div>
 
                 <div className="pt-4">
-                  <h3 className="font-bold text-slate-900 mb-3 text-base">
+                  <h3 className="font-bold text-[#111317] dark:text-white mb-3 text-base">
                     Target Application Platforms (Optional)
                   </h3>
                   <div className="flex flex-wrap gap-2.5">
@@ -348,7 +348,7 @@ export function ProjectAnalysisPage() {
                           className={`px-4 py-2 rounded-[4px] border text-xs font-semibold transition-colors ${
                             selected
                               ? 'bg-[#111317] text-white border-[#111317] dark:bg-white dark:text-[#0A0C10] dark:border-white'
-                              : 'bg-white dark:bg-white/5 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-white/15 hover:border-slate-400'
+                              : 'bg-white dark:bg-white dark:bg-[#0A0C10]/5 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-white/15 hover:border-slate-400'
                           }`}
                         >
                           {plat}
@@ -368,15 +368,15 @@ export function ProjectAnalysisPage() {
                 exit={{ opacity: 0, x: -20 }}
                 className="space-y-6"
               >
-                <h2 className="text-2xl font-bold text-slate-900">Step 3: Project Scope &amp; Timeline</h2>
+                <h2 className="text-2xl font-bold text-[#111317] dark:text-white">Step 3: Project Scope &amp; Timeline</h2>
 
                 <div>
-                  <label htmlFor="wiz-timeline" className="block text-sm font-semibold text-slate-700 mb-2">
+                  <label htmlFor="wiz-timeline" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
                     Target Kickoff Timeline <span className="text-red-500">*</span>
                   </label>
                   <select
                     id="wiz-timeline"
-                    className={`w-full h-11 rounded-md border border-input px-3 bg-white text-sm ${
+                    className={`w-full h-11 rounded-md border border-input px-3 bg-white dark:bg-[#0A0C10] text-sm ${
                       errors.timeline ? 'input-error' : ''
                     }`}
                     value={formData.timeline}
@@ -392,7 +392,7 @@ export function ProjectAnalysisPage() {
                 </div>
 
                 <div>
-                  <span className="block text-sm font-semibold text-slate-700 mb-2">
+                  <span className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
                     Preferred Engagement Model <span className="text-red-500">*</span>
                   </span>
                   <div className="grid sm:grid-cols-2 gap-3">
@@ -403,8 +403,8 @@ export function ProjectAnalysisPage() {
                         onClick={() => setFormData({ ...formData, engagement: eng })}
                         className={`text-left p-4 rounded-xl border-2 text-sm font-medium transition-all ${
                           formData.engagement === eng
-                            ? 'border-primary bg-primary/5 font-bold text-slate-900'
-                            : 'border-slate-200 text-slate-700'
+                            ? 'border-primary bg-primary/5 font-bold text-[#111317] dark:text-white'
+                            : 'border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300'
                         }`}
                       >
                         {eng}
@@ -415,12 +415,12 @@ export function ProjectAnalysisPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="wiz-budget" className="block text-sm font-semibold text-slate-700 mb-2">
+                  <label htmlFor="wiz-budget" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
                     Estimated Budget Range (Optional)
                   </label>
                   <select
                     id="wiz-budget"
-                    className="w-full h-11 rounded-md border border-input px-3 bg-white text-sm"
+                    className="w-full h-11 rounded-md border border-input px-3 bg-white dark:bg-[#0A0C10] text-sm"
                     value={formData.budget}
                     onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                   >
@@ -443,9 +443,9 @@ export function ProjectAnalysisPage() {
                 exit={{ opacity: 0, x: -20 }}
                 className="space-y-6"
               >
-                <h2 className="text-2xl font-bold text-slate-900">Step 4: Final Details &amp; Review</h2>
+                <h2 className="text-2xl font-bold text-[#111317] dark:text-white">Step 4: Final Details &amp; Review</h2>
                 <div>
-                  <label htmlFor="wiz-details" className="block text-sm font-semibold text-slate-700 mb-2">
+                  <label htmlFor="wiz-details" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
                     Additional Technical Context or Pain Points
                   </label>
                   <textarea
@@ -458,24 +458,24 @@ export function ProjectAnalysisPage() {
                   />
                 </div>
 
-                <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-2 text-sm">
-                  <h3 className="font-bold text-slate-900 mb-3 text-base">Assessment Summary</h3>
+                <div className="bg-[#F6F6F4] dark:bg-white/5 p-6 rounded-[4px] border border-slate-200 dark:border-white/10 space-y-2 text-sm">
+                  <h3 className="font-bold text-[#111317] dark:text-white mb-3 text-base">Assessment Summary</h3>
                   <p>
-                    <strong className="text-slate-800">Contact:</strong> {formData.name} ({formData.email}) —{' '}
+                    <strong className="text-slate-800 dark:text-slate-200">Contact:</strong> {formData.name} ({formData.email}) —{' '}
                     {formData.company}
                   </p>
                   <p>
-                    <strong className="text-slate-800">Selected Services:</strong>{' '}
+                    <strong className="text-slate-800 dark:text-slate-200">Selected Services:</strong>{' '}
                     {formData.services.join(', ')}
                   </p>
                   {formData.platforms.length > 0 && (
                     <p>
-                      <strong className="text-slate-800">Platforms:</strong>{' '}
+                      <strong className="text-slate-800 dark:text-slate-200">Platforms:</strong>{' '}
                       {formData.platforms.join(', ')}
                     </p>
                   )}
                   <p>
-                    <strong className="text-slate-800">Timeline &amp; Model:</strong> {formData.timeline} •{' '}
+                    <strong className="text-slate-800 dark:text-slate-200">Timeline &amp; Model:</strong> {formData.timeline} •{' '}
                     {formData.engagement}
                   </p>
                 </div>
@@ -483,7 +483,7 @@ export function ProjectAnalysisPage() {
             )}
           </AnimatePresence>
 
-          <div className="flex justify-between mt-10 pt-6 border-t border-slate-100">
+          <div className="flex justify-between mt-10 pt-6 border-t border-slate-200 dark:border-white/10">
             {step > 1 ? (
               <Button type="button" variant="outline" onClick={handleBack} disabled={isSubmitting}>
                 <ArrowLeft className="w-4 h-4 mr-2" /> Back

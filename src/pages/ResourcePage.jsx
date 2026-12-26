@@ -159,17 +159,17 @@ export function ResourcePage() {
         {isQuiz && (
           <div className="space-y-8">
             {!quizCompleted ? (
-              <div className="bg-white rounded-3xl shadow-premium border border-slate-200 p-8 md:p-12">
-                <div className="flex items-center justify-between mb-8 pb-4 border-b border-slate-100">
+              <div className="bg-white dark:bg-[#0A0C10] rounded-[4px] border border-slate-200 dark:border-white/10 p-8 md:p-12">
+                <div className="flex items-center justify-between mb-8 pb-4 border-b border-slate-200 dark:border-white/10">
                   <div>
-                    <h2 className="text-2xl font-bold text-slate-900 mb-1">
+                    <h2 className="text-2xl font-bold text-[#111317] dark:text-white mb-1">
                       5-Dimension Quality Engineering Diagnostic
                     </h2>
                     <p className="text-sm text-slate-500">
                       Select the option that best describes your current engineering workflow.
                     </p>
                   </div>
-                  <span className="text-sm font-bold text-primary bg-blue-50 px-3.5 py-1.5 rounded-full">
+                  <span className="text-sm font-bold text-primary bg-blue-50 dark:bg-blue-950/30 px-3.5 py-1.5 rounded-full">
                     {answeredCount} / {totalQuestions} Answered
                   </span>
                 </div>
@@ -177,7 +177,7 @@ export function ResourcePage() {
                 <div className="space-y-10">
                   {resource.questions.map((q) => (
                     <div key={q.id} className="space-y-4">
-                      <h3 className="text-lg font-bold text-slate-900">{q.question}</h3>
+                      <h3 className="text-lg font-bold text-[#111317] dark:text-white">{q.question}</h3>
                       <div className="grid gap-3">
                         {q.options.map((opt) => {
                           const isSelected = answers[q.id] === opt.score;
@@ -188,8 +188,8 @@ export function ResourcePage() {
                               onClick={() => handleSelectOption(q.id, opt.score)}
                               className={`text-left p-4 rounded-xl border-2 transition-all flex items-center justify-between gap-4 ${
                                 isSelected
-                                  ? 'border-primary bg-blue-50/60 text-slate-900 font-semibold shadow-sm'
-                                  : 'border-slate-200 hover:border-slate-300 text-slate-700'
+                                  ? 'border-primary bg-blue-50 dark:bg-blue-950/30/60 text-[#111317] dark:text-white font-semibold shadow-sm'
+                                  : 'border-slate-200 dark:border-white/10 hover:border-slate-300 text-slate-700 dark:text-slate-300'
                               }`}
                             >
                               <span className="text-sm md:text-base">{opt.label}</span>
@@ -210,12 +210,12 @@ export function ResourcePage() {
                   ))}
                 </div>
 
-                <div className="mt-10 pt-6 border-t border-slate-100 flex justify-end">
+                <div className="mt-10 pt-6 border-t border-slate-200 dark:border-white/10 flex justify-end">
                   <Button
                     type="button"
                     size="lg"
                     onClick={handleCompleteQuiz}
-                    className="bg-primary text-white hover:bg-primary/90 font-bold px-8 py-6 h-auto rounded-xl text-base"
+                    className="bg-[#111317] text-white hover:bg-[#262B35] dark:bg-white dark:text-[#0A0C10] dark:hover:bg-slate-200 font-bold px-8 py-6 h-auto rounded-xl text-base"
                   >
                     Calculate My QE Maturity Score
                     <ArrowRight className="w-5 h-5 ml-2" />
@@ -224,13 +224,13 @@ export function ResourcePage() {
               </div>
             ) : (
               /* QUIZ RESULTS & PERSONALIZED ROADMAP */
-              <div className="bg-white rounded-3xl shadow-premium-lg border border-slate-200 p-8 md:p-12 space-y-8">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-6">
+              <div className="bg-white dark:bg-[#0A0C10] rounded-[4px] -lg border border-slate-200 dark:border-white/10 p-8 md:p-12 space-y-8">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-6">
                   <div>
                     <span className="text-xs font-bold uppercase tracking-wider text-primary block mb-1">
                       Your Diagnostic Result
                     </span>
-                    <h2 className="text-3xl font-extrabold text-slate-900 mb-0">
+                    <h2 className="text-3xl font-extrabold text-[#111317] dark:text-white mb-0">
                       {matchedLevel.name}
                     </h2>
                   </div>
@@ -240,16 +240,16 @@ export function ResourcePage() {
                   </div>
                 </div>
 
-                <p className="text-lg text-slate-700 leading-relaxed">{matchedLevel.summary}</p>
+                <p className="text-lg text-slate-700 dark:text-slate-300 leading-relaxed">{matchedLevel.summary}</p>
 
-                <div className="bg-slate-50 rounded-2xl p-6 md:p-8 border border-slate-200">
-                  <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <div className="bg-[#F6F6F4] dark:bg-[#11141B] rounded-[4px] p-6 md:p-8 border border-slate-200 dark:border-white/10">
+                  <h3 className="text-xl font-bold text-[#111317] dark:text-white mb-4 flex items-center gap-2">
                     <Award className="w-6 h-6 text-primary" />
                     Recommended 90-Day Transformation Roadmap
                   </h3>
                   <ul className="space-y-3">
                     {matchedLevel.recommendations.map((rec) => (
-                      <li key={rec} className="flex items-start gap-3 text-slate-700 font-medium">
+                      <li key={rec} className="flex items-start gap-3 text-slate-700 dark:text-slate-300 font-medium">
                         <CheckCircle2 className="w-5 h-5 text-green-600 shrink-0 mt-0.5" />
                         <span>{rec}</span>
                       </li>
@@ -258,11 +258,11 @@ export function ResourcePage() {
                 </div>
 
                 {/* Email Report Capture */}
-                <div className="bg-blue-50/70 border border-blue-200 rounded-2xl p-6 md:p-8">
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">
+                <div className="bg-blue-50 dark:bg-blue-950/30/70 border border-blue-200 rounded-[4px] p-6 md:p-8">
+                  <h3 className="text-xl font-bold text-[#111317] dark:text-white mb-2">
                     Send Full Executive Benchmark Report to Your Inbox
                   </h3>
-                  <p className="text-sm text-slate-600 mb-6">
+                  <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
                     Receive a shareable PDF breakdown of your {matchedLevel.name} score along with architecture blueprints.
                   </p>
                   {emailSent ? (
@@ -279,7 +279,7 @@ export function ResourcePage() {
                         placeholder="Work email address *"
                         aria-label="Work email address"
                         required
-                        className="bg-white"
+                        className="bg-white dark:bg-[#0A0C10]"
                       />
                       <Input
                         type="text"
@@ -287,7 +287,7 @@ export function ResourcePage() {
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="Company name"
                         aria-label="Company name"
-                        className="bg-white"
+                        className="bg-white dark:bg-[#0A0C10]"
                       />
                       <Button type="submit" disabled={isSending} className="bg-primary text-white font-bold">
                         {isSending ? 'Sending...' : 'Email My Report'}
@@ -303,7 +303,7 @@ export function ResourcePage() {
                       setQuizCompleted(false);
                       setAnswers({});
                     }}
-                    className="inline-flex items-center text-sm font-semibold text-slate-600 hover:text-primary"
+                    className="inline-flex items-center text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-primary"
                   >
                     <RotateCcw className="w-4 h-4 mr-1.5" />
                     Retake Assessment
@@ -322,10 +322,10 @@ export function ResourcePage() {
         {/* INTERACTIVE CHECKLIST VIEW (for ott-testing-checklist) */}
         {isChecklist && (
           <div className="grid lg:grid-cols-3 gap-10">
-            <div className="lg:col-span-2 bg-white rounded-3xl shadow-premium border border-slate-200 p-8 md:p-10 space-y-8">
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
+            <div className="lg:col-span-2 bg-white dark:bg-[#0A0C10] rounded-[4px] border border-slate-200 dark:border-white/10 p-8 md:p-10 space-y-8">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-white/10">
                 <div>
-                  <h2 className="text-2xl font-bold text-slate-900 mb-1">
+                  <h2 className="text-2xl font-bold text-[#111317] dark:text-white mb-1">
                     Interactive 25-Point OTT Release Checklist
                   </h2>
                   <p className="text-sm text-slate-500">
@@ -356,7 +356,7 @@ export function ResourcePage() {
 
               {resource.checklistCategories.map((cat) => (
                 <div key={cat.category} className="space-y-3">
-                  <h3 className="text-lg font-bold text-slate-900 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200">
+                  <h3 className="text-lg font-bold text-[#111317] dark:text-white bg-[#F6F6F4] dark:bg-[#11141B] px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10">
                     {cat.category}
                   </h3>
                   <ul className="space-y-2.5">
@@ -370,7 +370,7 @@ export function ResourcePage() {
                             className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 ${
                               isDone
                                 ? 'bg-green-50/60 border-green-200 text-slate-500 line-through'
-                                : 'bg-white border-slate-200 hover:border-primary/40 text-slate-800'
+                                : 'bg-white dark:bg-[#0A0C10] border-slate-200 dark:border-white/10 hover:border-primary/40 text-slate-800 dark:text-slate-200'
                             }`}
                           >
                             {isDone ? (
@@ -389,19 +389,19 @@ export function ResourcePage() {
             </div>
 
             <aside className="lg:col-span-1">
-              <div className="bg-white rounded-3xl shadow-premium border border-slate-200 p-8 sticky top-28 space-y-6">
-                <h3 className="text-xl font-bold text-slate-900">
+              <div className="bg-white dark:bg-[#0A0C10] rounded-[4px] border border-slate-200 dark:border-white/10 p-8 sticky top-28 space-y-6">
+                <h3 className="text-xl font-bold text-[#111317] dark:text-white">
                   Get the OTT QA Checklist &amp; StreamAssure™ Guide
                 </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                   Enter your work email to download the checklist and receive our Smart TV Device Matrix benchmark.
                 </p>
 
                 {emailSent ? (
-                  <div className="bg-green-50 border border-green-200 rounded-2xl p-5 text-center">
+                  <div className="bg-green-50 border border-green-200 rounded-[4px] p-5 text-center">
                     <CheckCircle2 className="w-8 h-8 text-green-600 mx-auto mb-2" />
-                    <div className="font-bold text-slate-900 mb-1">Checklist Ready!</div>
-                    <p className="text-xs text-slate-600 mb-4">
+                    <div className="font-bold text-[#111317] dark:text-white mb-1">Checklist Ready!</div>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mb-4">
                       Your download has started and a copy was logged for {email}.
                     </p>
                     <Button
@@ -418,7 +418,7 @@ export function ResourcePage() {
                     <div>
                       <label
                         htmlFor="resource-email"
-                        className="block text-xs font-bold uppercase text-slate-700 mb-1.5"
+                        className="block text-xs font-bold uppercase text-slate-700 dark:text-slate-300 mb-1.5"
                       >
                         Work Email *
                       </label>
@@ -434,7 +434,7 @@ export function ResourcePage() {
                     <div>
                       <label
                         htmlFor="resource-company"
-                        className="block text-xs font-bold uppercase text-slate-700 mb-1.5"
+                        className="block text-xs font-bold uppercase text-slate-700 dark:text-slate-300 mb-1.5"
                       >
                         Company / Platform
                       </label>
@@ -449,7 +449,7 @@ export function ResourcePage() {
                     <Button
                       type="submit"
                       disabled={isSending}
-                      className="w-full bg-primary text-white hover:bg-primary/90 font-bold py-6 h-auto rounded-xl"
+                      className="w-full bg-[#111317] text-white hover:bg-[#262B35] dark:bg-white dark:text-[#0A0C10] dark:hover:bg-slate-200 font-bold py-6 h-auto rounded-xl"
                     >
                       <Download className="w-4 h-4 mr-2" />
                       {isSending ? 'Preparing...' : 'Download Checklist Now'}
@@ -457,11 +457,11 @@ export function ResourcePage() {
                   </form>
                 )}
 
-                <div className="border-t border-slate-100 pt-6">
+                <div className="border-t border-slate-200 dark:border-white/10 pt-6">
                   <div className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
                     Automate OTT QA
                   </div>
-                  <p className="text-xs text-slate-600 mb-3">
+                  <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">
                     See how StreamAssure™ automates VMAF video scoring and ABR testing across 50+ real Smart TVs.
                   </p>
                   <Link

@@ -165,6 +165,23 @@
   display: none;
 }
 
+/* Purposeful Blueprint Signal Flow Animation (auto-disabled by prefers-reduced-motion) */
+@keyframes kt-signal-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.signal-flow {
+  stroke-dasharray: 5 5;
+  animation: kt-signal-flow 1.8s linear infinite;
+}
+
+.signal-flow-slow {
+  stroke-dasharray: 6 6;
+  animation: kt-signal-flow 2.4s linear infinite;
+}
+
 /* Native CSS Scroll-Driven Reading Progress Bar */
 .reading-progress-bar {
   transform-origin: 0 50%;
@@ -393,7 +410,7 @@
 }
 
 .step-indicator.inactive {
-  @apply bg-white text-slate-400 border-slate-200;
+  @apply bg-white dark:bg-[#11141B] text-slate-400 dark:text-slate-400 border-slate-200 dark:border-white/15;
 }
 
 /* Form Validation Styles */
@@ -408,32 +425,32 @@
 /* Blog & Article Rich Typography (Restored missing .prose-article / .prose classes) */
 .prose-article,
 .prose {
-  @apply text-slate-700 leading-relaxed;
+  @apply text-slate-700 dark:text-slate-300 leading-relaxed;
 }
 
 .prose-article h2,
 .prose h2 {
-  @apply text-2xl md:text-3xl font-bold text-slate-900 mt-10 mb-4 scroll-mt-28;
+  @apply text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mt-10 mb-4 scroll-mt-28;
 }
 
 .prose-article h3,
 .prose h3 {
-  @apply text-xl md:text-2xl font-bold text-slate-800 mt-8 mb-3 scroll-mt-28;
+  @apply text-xl md:text-2xl font-bold text-slate-800 dark:text-slate-100 mt-8 mb-3 scroll-mt-28;
 }
 
 .prose-article p,
 .prose p {
-  @apply text-slate-600 text-lg leading-relaxed mb-6;
+  @apply text-slate-600 dark:text-slate-300 text-lg leading-relaxed mb-6;
 }
 
 .prose-article ul,
 .prose ul {
-  @apply list-disc pl-6 space-y-2.5 mb-6 text-slate-700 text-lg;
+  @apply list-disc pl-6 space-y-2.5 mb-6 text-slate-700 dark:text-slate-300 text-lg;
 }
 
 .prose-article ol,
 .prose ol {
-  @apply list-decimal pl-6 space-y-2.5 mb-6 text-slate-700 text-lg;
+  @apply list-decimal pl-6 space-y-2.5 mb-6 text-slate-700 dark:text-slate-300 text-lg;
 }
 
 .prose-article li,
@@ -443,10 +460,10 @@
 
 .prose-article blockquote,
 .prose blockquote {
-  @apply border-l-4 border-primary bg-slate-50 p-5 rounded-r-xl italic text-slate-700 my-6;
+  @apply border-l-4 border-primary dark:border-blue-500 bg-slate-50 dark:bg-[#11141B] p-5 rounded-r-[4px] italic text-slate-700 dark:text-slate-300 my-6;
 }
 
 .prose-article strong,
 .prose strong {
-  @apply font-bold text-slate-900;
+  @apply font-bold text-slate-900 dark:text-white;
 }

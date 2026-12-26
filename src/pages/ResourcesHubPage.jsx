@@ -50,10 +50,10 @@ export function ResourcesHubPage() {
             {resourcesData.map((res) => (
               <div
                 key={res.slug}
-                className="bg-white dark:bg-[#11141B] rounded-3xl border border-slate-200/80 dark:border-white/10 p-8 flex flex-col justify-between"
+                className="bg-white dark:bg-[#11141B] rounded-[4px] border border-slate-200/80 dark:border-white/10 p-8 flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-11 h-11 rounded-2xl bg-slate-50 dark:bg-white/10 border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center mb-6">
+                  <div className="w-11 h-11 rounded-[4px] bg-slate-50 dark:bg-white/10 border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center mb-6">
                     <ClipboardCheck className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <span className="text-xs font-semibold uppercase tracking-[0.14em] text-blue-600 dark:text-sky-400 block mb-2">
@@ -86,7 +86,7 @@ export function ResourcesHubPage() {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="group bg-white dark:bg-[#11141B] p-7 rounded-2xl border border-slate-200/80 dark:border-white/10 hover:border-slate-300 transition-all"
+                  className="group bg-white dark:bg-[#11141B] p-7 rounded-[4px] border border-slate-200/80 dark:border-white/10 hover:border-slate-300 transition-all"
                 >
                   <IconComp className="w-6 h-6 text-blue-600 dark:text-sky-400 mb-4" aria-hidden="true" />
                   <h3 className="text-lg font-display font-bold text-slate-950 dark:text-white mb-2">

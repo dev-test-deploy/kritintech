@@ -53,7 +53,7 @@ export function CaseStudiesHubPage() {
               <Link
                 key={study.slug}
                 to={`/case-studies/${study.slug}`}
-                className="group bg-white dark:bg-[#11141B] rounded-3xl border border-slate-200/80 dark:border-white/10 p-8 hover:border-slate-300 dark:hover:border-white/25 hover:shadow-elevated transition-all flex flex-col"
+                className="group bg-white dark:bg-[#11141B] rounded-[4px] border border-slate-200/80 dark:border-white/10 p-8 hover:border-slate-300 dark:hover:border-white/25 hover:border-slate-400 dark:hover:border-white/25 transition-all flex flex-col"
               >
                 <div className="flex items-center justify-between gap-2 mb-5">
                   <span className="text-xs font-semibold text-blue-600 dark:text-sky-400">

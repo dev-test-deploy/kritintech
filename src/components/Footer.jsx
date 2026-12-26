@@ -548,7 +548,7 @@ export function Footer() {
                   size="icon"
                   disabled={submitting}
                   aria-label="Submit Newsletter Subscription"
-                  className="bg-primary hover:bg-primary/90 text-white shrink-0"
+                  className="shrink-0"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />
                 </Button>
@@ -562,7 +562,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow Kritin Tech on LinkedIn"
-                className="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary text-white transition-colors"
+                className="w-9 h-9 rounded-[4px] border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 text-[#111317] dark:text-white flex items-center justify-center hover:bg-[#111317] hover:text-white dark:hover:bg-white dark:hover:text-[#0A0C10] transition-colors"
               >
                 <Linkedin className="w-4 h-4" aria-hidden="true" />
               </a>
@@ -572,7 +572,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow Kritin Tech on X (Twitter)"
-                className="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary text-white transition-colors"
+                className="w-9 h-9 rounded-[4px] border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 text-[#111317] dark:text-white flex items-center justify-center hover:bg-[#111317] hover:text-white dark:hover:bg-white dark:hover:text-[#0A0C10] transition-colors"
               >
                 <Twitter className="w-4 h-4" aria-hidden="true" />
               </a>
@@ -582,7 +582,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Explore Kritin Tech on GitHub"
-                className="w-9 h-9 rounded-full bg-slate-800 flex items-center justify-center hover:bg-primary text-white transition-colors"
+                className="w-9 h-9 rounded-[4px] border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 text-[#111317] dark:text-white flex items-center justify-center hover:bg-[#111317] hover:text-white dark:hover:bg-white dark:hover:text-[#0A0C10] transition-colors"
               >
                 <Github className="w-4 h-4" aria-hidden="true" />
               </a>

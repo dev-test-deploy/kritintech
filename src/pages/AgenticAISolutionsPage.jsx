@@ -66,8 +66,8 @@ export function AgenticAISolutionsPage() {
             {AGENTIC_PILLARS.map((item) => {
               const IconComp = item.icon;
               return (
-                <div key={item.title} className="bg-white dark:bg-[#11141B] rounded-3xl p-8 border border-slate-200/80 dark:border-white/10">
-                  <div className="w-11 h-11 rounded-2xl bg-slate-50 dark:bg-white/10 border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center mb-5">
+                <div key={item.title} className="bg-white dark:bg-[#11141B] rounded-[4px] p-8 border border-slate-200/80 dark:border-white/10">
+                  <div className="w-11 h-11 rounded-[4px] bg-slate-50 dark:bg-white/10 border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center mb-5">
                     <IconComp className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <h3 className="text-xl font-display font-bold text-slate-950 dark:text-white mb-2.5">{item.title}</h3>
@@ -77,7 +77,7 @@ export function AgenticAISolutionsPage() {
             })}
           </div>
 
-          <div className="grid lg:grid-cols-12 gap-8 items-center bg-white dark:bg-[#11141B] rounded-3xl border border-slate-200/80 dark:border-white/10 p-8 md:p-10">
+          <div className="grid lg:grid-cols-12 gap-8 items-center bg-white dark:bg-[#11141B] rounded-[4px] border border-slate-200/80 dark:border-white/10 p-8 md:p-10">
             <div className="lg:col-span-5">
               <h2 className="text-2xl font-display font-bold text-slate-950 dark:text-white mb-5">
                 Where enterprises deploy our agents

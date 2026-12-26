@@ -32,7 +32,7 @@ export function TestingCaseStudiesPage() {
             ].map((pillar) => {
               const IconComp = pillar.icon;
               return (
-                <div key={pillar.title} className="bg-white dark:bg-[#11141B] rounded-2xl p-6 border border-slate-200/80 dark:border-white/10">
+                <div key={pillar.title} className="bg-white dark:bg-[#11141B] rounded-[4px] p-6 border border-slate-200/80 dark:border-white/10">
                   <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-white/10 border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white flex items-center justify-center mb-4">
                     <IconComp className="w-5 h-5" aria-hidden="true" />
                   </div>
@@ -48,7 +48,7 @@ export function TestingCaseStudiesPage() {
             {caseStudiesData.map((cs) => (
               <div
                 key={cs.slug}
-                className="bg-white dark:bg-[#11141B] rounded-3xl p-8 md:p-10 border border-slate-200/80 dark:border-white/10 grid lg:grid-cols-12 gap-8 items-center"
+                className="bg-white dark:bg-[#11141B] rounded-[4px] p-8 md:p-10 border border-slate-200/80 dark:border-white/10 grid lg:grid-cols-12 gap-8 items-center"
               >
                 <div className="lg:col-span-8">
                   <div className="flex flex-wrap items-center gap-3 mb-3 text-xs">
@@ -76,7 +76,7 @@ export function TestingCaseStudiesPage() {
                   </Link>
                 </div>
 
-                <div className="lg:col-span-4 bg-[#FAFAF9] dark:bg-white/[0.03] rounded-2xl p-6 border border-slate-200/70 dark:border-white/10 space-y-3.5">
+                <div className="lg:col-span-4 bg-[#FAFAF9] dark:bg-white/[0.03] rounded-[4px] p-6 border border-slate-200/70 dark:border-white/10 space-y-3.5">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
                     Measured Outcomes
                   </p>

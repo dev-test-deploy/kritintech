@@ -53,7 +53,7 @@ export function IndustryPage() {
                   {industry.challenges.map((challenge) => (
                     <div
                       key={challenge}
-                      className="flex items-start gap-3 bg-white dark:bg-[#11141B] p-5 rounded-2xl border border-slate-200/80 dark:border-white/10"
+                      className="flex items-start gap-3 bg-white dark:bg-[#11141B] p-5 rounded-[4px] border border-slate-200/80 dark:border-white/10"
                     >
                       <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" aria-hidden="true" />
                       <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -64,13 +64,13 @@ export function IndustryPage() {
                 </div>
               </div>
 
-              <div className="bg-white dark:bg-[#11141B] p-6 rounded-3xl border border-slate-200/80 dark:border-white/10">
+              <div className="bg-white dark:bg-[#11141B] p-6 rounded-[4px] border border-slate-200/80 dark:border-white/10">
                 <QualityLabDiagram />
               </div>
             </div>
 
             <div className="lg:col-span-6 space-y-6 sticky top-28">
-              <div className="bg-white dark:bg-[#11141B] p-8 rounded-3xl border border-slate-200/80 dark:border-white/10">
+              <div className="bg-white dark:bg-[#11141B] p-8 rounded-[4px] border border-slate-200/80 dark:border-white/10">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-600 dark:text-emerald-400 mb-2">
                   Our Approach
                 </p>

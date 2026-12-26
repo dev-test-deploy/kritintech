@@ -184,7 +184,7 @@ export function Header() {
               <div className="grid grid-cols-2 gap-6">
                 {menu.columns.map((col) => (
                   <div key={col.heading}>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500 px-3 mb-2">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400 px-3 mb-2">
                       {col.heading}
                     </p>
                     <ul className="space-y-0.5">

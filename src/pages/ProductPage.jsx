@@ -71,8 +71,8 @@ export function ProductPage() {
         <div className="container mx-auto px-6">
           <div className="grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-7 space-y-8">
-              <div className="bg-white dark:bg-[#11141B] rounded-3xl border border-slate-200/80 dark:border-white/10 p-8">
-                <h2 className="text-2xl md:text-3xl font-display font-bold mb-4 text-slate-950 dark:text-white">
+              <div className="bg-white dark:bg-[#0A0C10] rounded-[4px] border border-slate-200 dark:border-white/10 p-8">
+                <h2 className="text-2xl md:text-3xl font-display font-semibold mb-4 text-[#111317] dark:text-white">
                   What is {product.title}?
                 </h2>
                 <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
@@ -81,17 +81,17 @@ export function ProductPage() {
                 <ServiceDiagram slug={product.slug} />
               </div>
 
-              <div className="bg-white dark:bg-[#11141B] rounded-3xl border border-slate-200/80 dark:border-white/10 p-8">
-                <h3 className="text-xl font-display font-bold mb-4 text-slate-950 dark:text-white">
+              <div className="bg-white dark:bg-[#0A0C10] rounded-[4px] border border-slate-200 dark:border-white/10 p-8">
+                <h3 className="text-xl font-display font-semibold mb-4 text-[#111317] dark:text-white">
                   How {product.title} compares
                 </h3>
-                <p className="text-slate-600 dark:text-slate-300 leading-relaxed border-l-2 border-blue-600 dark:border-sky-400 pl-5">
+                <p className="text-slate-600 dark:text-slate-300 leading-relaxed border-l-2 border-[#111317] dark:border-white pl-5">
                   {product.comparison}
                 </p>
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-white dark:bg-[#11141B] rounded-3xl p-8 border border-slate-200/80 dark:border-white/10 sticky top-28">
+            <div className="lg:col-span-5 bg-white dark:bg-[#0A0C10] rounded-[4px] p-8 border border-slate-200 dark:border-white/10 sticky top-28">
               <h3 className="text-2xl font-display font-bold mb-6 text-slate-950 dark:text-white">
                 Key capabilities
               </h3>

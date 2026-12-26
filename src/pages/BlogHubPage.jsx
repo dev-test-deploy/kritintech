@@ -34,7 +34,7 @@ export function BlogHubPage() {
 
       <section className="py-16 md:py-24 bg-alabaster border-b border-slate-200/70 dark:border-white/10">
         <div className="container mx-auto px-6">
-          <div className="bg-white dark:bg-[#11141B] p-5 rounded-2xl border border-slate-200/80 dark:border-white/10 mb-10 flex flex-col lg:flex-row gap-5 justify-between items-stretch lg:items-center">
+          <div className="bg-white dark:bg-[#11141B] p-5 rounded-[4px] border border-slate-200/80 dark:border-white/10 mb-10 flex flex-col lg:flex-row gap-5 justify-between items-stretch lg:items-center">
             <div className="flex flex-wrap gap-2">
               {categories.map((cat) => (
                 <button
@@ -66,7 +66,7 @@ export function BlogHubPage() {
           </div>
 
           {filteredPosts.length === 0 ? (
-            <div className="text-center py-20 bg-white dark:bg-[#11141B] rounded-3xl border border-slate-200/80 dark:border-white/10">
+            <div className="text-center py-20 bg-white dark:bg-[#11141B] rounded-[4px] border border-slate-200/80 dark:border-white/10">
               <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white mb-2">
                 No matching guides found
               </h2>
@@ -87,7 +87,7 @@ export function BlogHubPage() {
                 <Link
                   key={post.slug}
                   to={`/blog/${post.slug}`}
-                  className="group bg-white dark:bg-[#11141B] rounded-2xl border border-slate-200/80 dark:border-white/10 p-7 hover:border-slate-300 dark:hover:border-white/25 hover:shadow-elevated transition-all flex flex-col"
+                  className="group bg-white dark:bg-[#11141B] rounded-[4px] border border-slate-200/80 dark:border-white/10 p-7 hover:border-slate-300 dark:hover:border-white/25 hover:border-slate-400 dark:hover:border-white/25 transition-all flex flex-col"
                 >
                   <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-4">
                     <span className="text-blue-600 dark:text-sky-400 font-semibold">{post.category}</span>

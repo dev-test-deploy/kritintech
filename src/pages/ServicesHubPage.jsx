@@ -77,10 +77,10 @@ export function ServicesHubPage() {
             <Link
               key={service.slug}
               to={`/services/${service.slug}`}
-              className="group bg-white dark:bg-[#0A0C10] rounded-2xl border border-slate-200/80 dark:border-white/10 p-8 hover:border-slate-300 dark:hover:border-white/25 hover:shadow-elevated transition-all duration-300 flex flex-col h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+              className="group bg-white dark:bg-[#0A0C10] rounded-[4px] border border-slate-200/80 dark:border-white/10 p-8 hover:border-slate-300 dark:hover:border-white/25 hover:border-slate-400 dark:hover:border-white/25 transition-all duration-300 flex flex-col h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
             >
               <div
-                className="w-11 h-11 rounded-2xl bg-slate-50 border border-slate-200/80 text-slate-900 flex items-center justify-center mb-6 group-hover:bg-slate-950 group-hover:text-white group-hover:border-slate-950 transition-colors duration-300"
+                className="w-11 h-11 rounded-[4px] bg-slate-50 border border-slate-200/80 text-[#111317] dark:text-white flex items-center justify-center mb-6 group-hover:bg-slate-950 group-hover:text-white group-hover:border-slate-950 transition-colors duration-300"
                 aria-hidden="true"
               >
                 <IconComponent className="w-5 h-5" />
@@ -104,7 +104,7 @@ export function ServicesHubPage() {
                 ))}
               </div>
 
-              <span className="inline-flex items-center text-sm font-semibold text-slate-900 group-hover:text-blue-600 transition-colors mt-auto pt-4 border-t border-slate-100">
+              <span className="inline-flex items-center text-sm font-semibold text-[#111317] dark:text-white group-hover:text-blue-600 transition-colors mt-auto pt-4 border-t border-slate-100">
                 Explore service
                 <ArrowRight
                   className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform"
@@ -207,7 +207,7 @@ export function ServicesHubPage() {
               <Link
                 key={item.to}
                 to={item.to}
-                className="group flex items-center justify-between gap-3 bg-[#FAFAF9] hover:bg-white border border-slate-200/80 rounded-2xl p-6 font-display font-semibold text-slate-950 hover:border-slate-300 hover:shadow-elevated transition-all duration-300"
+                className="group flex items-center justify-between gap-3 bg-[#FAFAF9] hover:bg-white border border-slate-200/80 rounded-[4px] p-6 font-display font-semibold text-slate-950 hover:border-slate-300 hover:border-slate-400 dark:hover:border-white/25 transition-all duration-300"
               >
                 <span>{item.title}</span>
                 <ArrowRight

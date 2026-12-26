@@ -13,8 +13,8 @@ export function NotFoundPage() {
         noindex={true}
       />
 
-      <div className="bg-white dark:bg-[#11141B] rounded-3xl shadow-soft border border-slate-200/80 dark:border-white/10 p-10 md:p-14 max-w-2xl w-full text-center">
-        <div className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white flex items-center justify-center mx-auto mb-6">
+      <div className="bg-white dark:bg-[#11141B] rounded-[4px]  border border-slate-200/80 dark:border-white/10 p-10 md:p-14 max-w-2xl w-full text-center">
+        <div className="w-14 h-14 rounded-[4px] bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white flex items-center justify-center mx-auto mb-6">
           <Compass className="w-7 h-7" aria-hidden="true" />
         </div>
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-sky-400 mb-2">

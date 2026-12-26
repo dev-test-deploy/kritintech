@@ -142,7 +142,7 @@ export function ServicePage() {
                   {service.features.map((feat) => (
                     <div
                       key={feat}
-                      className="flex items-start gap-3 p-4 rounded-2xl bg-[#FAFAF9] dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10"
+                      className="flex items-start gap-3 p-4 rounded-[4px] bg-[#FAFAF9] dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10"
                     >
                       <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                       <span className="font-medium text-sm sm:text-base text-slate-900 dark:text-slate-100">
@@ -204,7 +204,7 @@ export function ServicePage() {
                     {proofCase.metrics.map((m) => (
                       <div
                         key={m.label}
-                        className="rounded-2xl bg-[#FAFAF9] dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 p-4"
+                        className="rounded-[4px] bg-[#FAFAF9] dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 p-4"
                       >
                         <div className="font-display text-xl sm:text-2xl font-bold text-slate-950 dark:text-white tabular-nums">
                           {m.value}
@@ -307,7 +307,7 @@ export function ServicePage() {
               <Link
                 key={rel.slug}
                 to={`/services/${rel.slug}`}
-                className="group p-6 rounded-2xl border border-slate-200/80 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#11141B] hover:bg-white dark:hover:bg-white/5 hover:border-slate-300 transition-all"
+                className="group p-6 rounded-[4px] border border-slate-200/80 dark:border-white/10 bg-[#FAFAF9] dark:bg-[#11141B] hover:bg-white dark:hover:bg-white/5 hover:border-slate-300 transition-all"
               >
                 <h3 className="font-display font-bold text-slate-950 dark:text-white group-hover:text-blue-600 dark:group-hover:text-sky-400 text-lg mb-2">
                   {rel.title}

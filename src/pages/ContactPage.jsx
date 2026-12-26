@@ -187,7 +187,7 @@ export function ContactPage() {
               </div>
 
               {submittedRef ? (
-                <div className="rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-400/25 p-7 space-y-5">
+                <div className="rounded-[4px] bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-400/25 p-7 space-y-5">
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="w-7 h-7 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
                     <div>
@@ -218,6 +218,7 @@ export function ContactPage() {
                       <Input
                         id="contact-name"
                         name="name"
+                        autoComplete="name"
                         value={formData.name}
                         onChange={(e) => {
                           setFormData((p) => ({ ...p, name: e.target.value }));
@@ -243,6 +244,7 @@ export function ContactPage() {
                         id="contact-email"
                         type="email"
                         name="email"
+                        autoComplete="email"
                         value={formData.email}
                         onChange={(e) => {
                           setFormData((p) => ({ ...p, email: e.target.value }));

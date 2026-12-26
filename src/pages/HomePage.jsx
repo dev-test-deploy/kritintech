@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { SEO, getSEOConfig } from '@/components/SEO';
 import { SectionHeader } from '@/components/site/SectionHeader';
 import { CTABand } from '@/components/site/CTABand';
+import { Reveal } from '@/components/site/Reveal';
 import {
   EvalHarnessDiagram,
   ContextPipelineDiagram,
@@ -377,17 +378,25 @@ export function HomePage() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setArchTab(tab.id)}
-                      className={`w-full text-left flex items-baseline justify-between gap-4 py-4 px-2 border-b border-slate-200 dark:border-white/10 transition-colors min-h-[48px] ${
+                      className={`relative w-full text-left flex items-baseline justify-between gap-4 py-4 px-3 border-b border-slate-200 dark:border-white/10 transition-colors min-h-[48px] ${
                         active
                           ? 'text-[#111317] dark:text-white bg-[#F6F6F4] dark:bg-white/5'
                           : 'text-slate-500 dark:text-slate-400 hover:text-[#111317] dark:hover:text-white'
                       }`}
                     >
+                      {active && (
+                        <motion.span
+                          layoutId="arch-active-bar"
+                          transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                          className="absolute left-0 top-0 bottom-0 w-[2px] bg-[#111317] dark:bg-white"
+                          aria-hidden="true"
+                        />
+                      )}
                       <span className="flex items-baseline gap-3">
                         <span className="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">{tab.index}</span>
                         <span className="text-sm sm:text-base font-semibold">{tab.label}</span>
                       </span>
-                      <span className={`font-mono text-xs ${active ? 'text-blue-700 dark:text-sky-400' : 'text-transparent'}`}>
+                      <span className={`font-mono text-[11px] ${active ? 'text-blue-700 dark:text-sky-400' : 'text-transparent'}`}>
                         ACTIVE
                       </span>
                     </button>
@@ -407,9 +416,9 @@ export function HomePage() {
               </Link>
             </div>
 
-            <div className="lg:col-span-7">
+            <Reveal className="lg:col-span-7">
               <ActiveDiagram />
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

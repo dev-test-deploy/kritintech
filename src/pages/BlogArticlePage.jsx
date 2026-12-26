@@ -114,7 +114,7 @@ export function BlogArticlePage() {
         <div className="grid md:grid-cols-4 gap-10 lg:gap-14">
           <aside className="md:col-span-1 hidden md:block">
             <div className="sticky top-28 space-y-6">
-              <div className="bg-[#FAFAF9] dark:bg-[#11141B] p-5 rounded-2xl border border-slate-200/80 dark:border-white/10">
+              <div className="bg-[#FAFAF9] dark:bg-[#11141B] p-5 rounded-[4px] border border-slate-200/80 dark:border-white/10">
                 <h2 className="font-semibold text-slate-900 dark:text-white mb-3 uppercase text-[11px] tracking-[0.14em]">
                   Contents
                 </h2>
@@ -156,7 +156,7 @@ export function BlogArticlePage() {
             />
 
             {/* In-article consultation box */}
-            <div className="mt-12 rounded-3xl bg-[#FAFAF9] dark:bg-[#11141B] border border-slate-200/80 dark:border-white/10 p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="mt-12 rounded-[4px] bg-[#FAFAF9] dark:bg-[#11141B] border border-slate-200/80 dark:border-white/10 p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div>
                 <h3 className="text-lg font-display font-bold text-slate-950 dark:text-white mb-1">
                   {article.ctaText || 'Implementing this architecture?'}
@@ -186,7 +186,7 @@ export function BlogArticlePage() {
               <Link
                 key={post.slug}
                 to={`/blog/${post.slug}`}
-                className="group bg-white dark:bg-[#11141B] rounded-2xl border border-slate-200/80 dark:border-white/10 p-6 hover:border-slate-300 transition-all flex flex-col"
+                className="group bg-white dark:bg-[#11141B] rounded-[4px] border border-slate-200/80 dark:border-white/10 p-6 hover:border-slate-300 transition-all flex flex-col"
               >
                 <span className="text-xs font-semibold text-blue-600 dark:text-sky-400 mb-2">
                   {post.category} • {post.readTime}

@@ -47,7 +47,7 @@ export function CaseStudyPage() {
         <div className="container mx-auto px-6 max-w-5xl">
           <div className="grid lg:grid-cols-12 gap-10">
             <div className="lg:col-span-8 space-y-6">
-              <div className="bg-white dark:bg-[#11141B] p-8 rounded-3xl border border-slate-200/80 dark:border-white/10">
+              <div className="bg-white dark:bg-[#11141B] p-8 rounded-[4px] border border-slate-200/80 dark:border-white/10">
                 <p className="font-mono text-xs text-slate-400 mb-2">01 • CHALLENGE</p>
                 <h2 className="text-2xl font-display font-bold text-slate-950 dark:text-white mb-4">
                   The problem to solve
@@ -57,7 +57,7 @@ export function CaseStudyPage() {
                 </p>
               </div>
 
-              <div className="bg-white dark:bg-[#11141B] p-8 rounded-3xl border border-slate-200/80 dark:border-white/10">
+              <div className="bg-white dark:bg-[#11141B] p-8 rounded-[4px] border border-slate-200/80 dark:border-white/10">
                 <p className="font-mono text-xs text-slate-400 mb-2">02 • APPROACH</p>
                 <h2 className="text-2xl font-display font-bold text-slate-950 dark:text-white mb-4">
                   What we engineered
@@ -85,12 +85,12 @@ export function CaseStudyPage() {
                 )}
               </div>
 
-              <div className="bg-white dark:bg-[#11141B] p-8 rounded-3xl border border-slate-200/80 dark:border-white/10">
+              <div className="bg-white dark:bg-[#11141B] p-8 rounded-[4px] border border-slate-200/80 dark:border-white/10">
                 <p className="font-mono text-xs text-emerald-600 dark:text-emerald-400 mb-2">03 • OUTCOME</p>
                 <h2 className="text-2xl font-display font-bold text-slate-950 dark:text-white mb-4">
                   Measured production results
                 </h2>
-                <div className="flex items-start gap-3 bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-400/20 p-5 rounded-2xl">
+                <div className="flex items-start gap-3 bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-400/20 p-5 rounded-[4px]">
                   <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                   <p className="text-slate-800 dark:text-slate-200 text-base leading-relaxed font-medium">
                     {study.results}
@@ -115,7 +115,7 @@ export function CaseStudyPage() {
             </div>
 
             <aside className="lg:col-span-4 space-y-6">
-              <div className="bg-white dark:bg-[#11141B] p-7 rounded-3xl border border-slate-200/80 dark:border-white/10 sticky top-28 space-y-5">
+              <div className="bg-white dark:bg-[#11141B] p-7 rounded-[4px] border border-slate-200/80 dark:border-white/10 sticky top-28 space-y-5">
                 <h3 className="text-lg font-display font-bold text-slate-950 dark:text-white mb-0">
                   Facing a similar challenge?
                 </h3>
@@ -145,7 +145,7 @@ export function CaseStudyPage() {
               <Link
                 key={item.slug}
                 to={`/case-studies/${item.slug}`}
-                className="group p-7 rounded-2xl bg-[#FAFAF9] dark:bg-[#11141B] border border-slate-200/80 dark:border-white/10 hover:border-slate-300 transition-all"
+                className="group p-7 rounded-[4px] bg-[#FAFAF9] dark:bg-[#11141B] border border-slate-200/80 dark:border-white/10 hover:border-slate-300 transition-all"
               >
                 <span className="text-xs font-semibold text-blue-600 dark:text-sky-400">
                   {item.industry}
