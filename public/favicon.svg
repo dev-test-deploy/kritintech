@@ -1,20 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 40 40" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="kt-bg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#0B1220"/>
+    <!-- Deep obsidian-titanium squircle base -->
+    <linearGradient id="kt-surface" x1="12" y1="2" x2="52" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#242730"/>
+      <stop offset="48%" stop-color="#111216"/>
+      <stop offset="100%" stop-color="#050507"/>
     </linearGradient>
-    <linearGradient id="kt-verify" x1="12" y1="22" x2="32" y2="8" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#3B82F6"/>
-      <stop offset="55%" stop-color="#0EA5E9"/>
-      <stop offset="100%" stop-color="#10B981"/>
+    <!-- Subtle specular top rim -->
+    <linearGradient id="kt-rim" x1="32" y1="2" x2="32" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="32%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+    <!-- Subtle ambient spotlight behind the upper verified vector -->
+    <radialGradient id="kt-glow" cx="44" cy="18" r="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2997FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#2997FF" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Left precision pillar -->
+    <linearGradient id="kt-stem" x1="17" y1="15" x2="25" y2="49" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DDE2EA"/>
+    </linearGradient>
+    <!-- Upper ascending verified blade (Apple Blue -> luminous cyan/emerald tip) -->
+    <linearGradient id="kt-blade" x1="26" y1="34" x2="48" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0071E3"/>
+      <stop offset="58%" stop-color="#2997FF"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <!-- Lower brushed silver architectural leg -->
+    <linearGradient id="kt-leg" x1="29" y1="32" x2="47" y2="49" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F5F7"/>
+      <stop offset="100%" stop-color="#A8B1BE"/>
     </linearGradient>
   </defs>
-  <rect x="0.5" y="0.5" width="39" height="39" rx="9.5" fill="url(#kt-bg)"/>
-  <g transform="translate(4, 4) scale(0.8)">
-    <rect x="5.2" y="5" width="5.6" height="30" rx="2.2" fill="#FFFFFF"/>
-    <path d="M15.8 16.4L19.8 20.6L32 7.6" stroke="url(#kt-verify)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M23.8 25.8L32 32.3" stroke="#E2E8F0" stroke-width="5.4" stroke-linecap="round"/>
-  </g>
+
+  <!-- Titanium Squircle -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#kt-surface)"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#kt-glow)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="14.5" stroke="url(#kt-rim)" stroke-width="1"/>
+
+  <!-- Geometric K Monogram (crisp polygons, razor-sharp down to 16x16) -->
+  <!-- Left Pillar -->
+  <rect x="16" y="15" width="8.5" height="34" rx="2.4" fill="url(#kt-stem)"/>
+
+  <!-- Lower Precision Structural Leg (sits cleanly beneath the upper blade) -->
+  <polygon points="29.8,31.4 36.8,29.0 49.4,49 39.4,49" fill="url(#kt-leg)"/>
+
+  <!-- Upper Ascending Verified Diagonal (clean flush dark separator over leg) -->
+  <polygon points="26.8,31.2 40.4,15 49.4,15 32.8,34.8" fill="url(#kt-blade)" stroke="#0E1014" stroke-width="1.8" stroke-linejoin="round" paint-order="stroke fill"/>
 </svg>

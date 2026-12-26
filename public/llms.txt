@@ -1,35 +1,40 @@
 # Kritin Tech
 
-> Kritin Tech is an enterprise engineering and quality company specializing in AI Assurance, AI Testing, Harness Engineering, Context Engineering, Ontology Creation, and Quality Engineering (Web, Mobile, OTT/Media, Cloud & Security).
+> Kritin Tech delivers **Assurance & Security for the Age of AI** — specializing in AI Assurance, AI Security (OWASP LLM red-teaming, prompt-injection defense, zero-trust tool sandboxes), Harness Engineering, Context Engineering, Ontology Creation, and enterprise Quality Engineering across Web, Mobile, OTT/Media, Cloud, and regulated systems.
 
-## Core AI & Quality Engineering Practices
+For complete structured documentation covering all 15 practices, 5 platforms, industries, case studies, and technical guides, see [llms-full.txt](https://kritintech.com/llms-full.txt).
+
+## Core AI Assurance, Security & Quality Practices
 - [AI Assurance & Governance](https://kritintech.com/services/ai-assurance): Continuous evaluation, ISO/IEC 42001 readiness, EU AI Act and NIST AI RMF alignment, hallucination/bias auditing, and production guardrails.
+- [AI & Security Testing](https://kritintech.com/services/ai-security-testing): OWASP Top 10 & LLM Top 10 red-teaming, prompt-injection defense, zero-trust tool sandboxes, SAST/DAST, and API fuzzing.
 - [Harness Engineering & Eval Pipelines](https://kritintech.com/services/harness-engineering): Deterministic evaluation harnesses, trajectory replay sandboxes, golden datasets, and CI/CD release gates for coding and enterprise AI agents.
-- [Context Engineering & Enterprise RAG](https://kritintech.com/services/context-engineering): Dynamic context assembly, hybrid retrieval pipelines, MCP tool-schema design, semantic memory, and groundedness verification.
-- [Ontology Creation & Knowledge Graphs](https://kritintech.com/services/ontology-engineering): Domain entity modeling, RDF/OWL and Neo4j knowledge graphs, and business-rule grounding so AI agents reason accurately without hallucinations.
-- [Agentic AI Testing](https://kritintech.com/services/agentic-ai-testing): Multi-agent simulation, tool-call validation, prompt-injection red-teaming, and safety certification.
-- [AI & Security Testing](https://kritintech.com/services/ai-security-testing): OWASP Top 10 & LLM Top 10 penetration testing, SAST/DAST, and API fuzzing.
-- [Test Automation](https://kritintech.com/services/test-automation): Self-healing Playwright, Cypress, Selenium, and API contract testing integrated into CI/CD.
-- [OTT & Media Platform Testing](https://kritintech.com/services/ott-testing): Smart TV, console, DRM, ABR, and perceptual VMAF video quality validation across 2,000+ real devices.
+- [Context Engineering & Enterprise RAG](https://kritintech.com/services/context-engineering): Dynamic context assembly, hybrid retrieval pipelines, RBAC trimming, MCP tool-schema design, and groundedness verification.
+- [Ontology Creation & Knowledge Graphs](https://kritintech.com/services/ontology-engineering): Domain entity modeling, RDF/OWL, SHACL invariants, and Neo4j GraphRAG so AI agents reason accurately across multi-hop data.
+- [Agentic AI Testing](https://kritintech.com/services/agentic-ai-testing): Multi-agent simulation, tool-call validation, adversarial red-teaming, and safety certification.
+- [Test Automation](https://kritintech.com/services/test-automation): Self-healing Playwright, Cypress, Appium, and API contract testing integrated into CI/CD.
+- [OTT & Media Platform Testing](https://kritintech.com/services/ott-testing): Smart TV, console, DRM, ABR, SSAI, and perceptual VMAF video quality validation across 2,000+ real devices.
 
-## Proprietary Platforms
-- [AutoMagiQ](https://kritintech.com/products/automagiq): Self-healing AI test automation platform.
+## Proprietary Accelerators
+- [AutoMagiQ](https://kritintech.com/products/automagiq): Self-healing AI test automation platform (99.4% locator heal rate).
 - [StreamAssure](https://kritintech.com/products/streamassure): OTT streaming and living-room device quality suite.
-- [AgentGuard](https://kritintech.com/products/agentguard): AI Assurance, harness evaluation, red-teaming, and RAG groundedness platform.
-- [PerfScale](https://kritintech.com/products/perfscale): Distributed cloud load and chaos engineering platform.
+- [AgentGuard](https://kritintech.com/products/agentguard): AI Assurance, eval harness, adversarial red-teaming, and RAG groundedness platform.
+- [PerfScale](https://kritintech.com/products/perfscale): Distributed cloud load and chaos engineering platform (1M+ virtual users).
 - [QACentral](https://kritintech.com/products/qacentral): Unified quality intelligence and release readiness hub.
 
-## Technical Guides & Resources
+## Technical Guides & Interactive Tools
 - [Harness Engineering for AI Agents](https://kritintech.com/blog/harness-engineering-for-ai-agents)
 - [Context Engineering vs. Prompt Engineering](https://kritintech.com/blog/context-engineering-vs-prompt-engineering)
 - [Ontology Creation for Agentic AI](https://kritintech.com/blog/ontology-creation-for-agentic-ai)
 - [Enterprise AI Assurance Framework (2026)](https://kritintech.com/blog/enterprise-ai-assurance-framework-2026)
-- [ROI Calculator](https://kritintech.com/roi-calculator)
+- [QA Automation ROI Calculator](https://kritintech.com/roi-calculator)
 - [QE Maturity Assessment](https://kritintech.com/resources/qe-maturity-assessment)
 - [OTT Streaming QA Checklist](https://kritintech.com/resources/ott-testing-checklist)
 
-## Contact
+## Contact & Engagement
 - Website: https://kritintech.com
+- Full LLM Documentation: https://kritintech.com/llms-full.txt
+- Sitemap: https://kritintech.com/sitemap.xml
+- Book a 30-min Review: https://kritintech.com/contact#book
 - Sales: sales@kritintech.com
 - Phone: +1 (925) 968-5244
 - HQ: Silicon Valley, CA

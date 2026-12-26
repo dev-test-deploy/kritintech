@@ -74,15 +74,15 @@ const staticRoutes = [
   },
   {
     routePath: '/services',
-    title: 'Software Development, Agentic AI & Quality Engineering Services',
+    title: 'AI Assurance, AI Security & Quality Engineering Services',
     description:
-      'Explore Kritin Technologies 11 specialized engineering practices across Agentic AI, Custom Software Development, Cloud & DevOps, OTT/Media QA, and Cybersecurity Testing.',
+      'Explore Kritin Tech’s 15 specialized practices across AI Assurance, OWASP LLM Security Testing, Harness Engineering, Context Engineering, Ontology Creation, Test Automation, and OTT/Device Labs.',
   },
   {
     routePath: '/products',
-    title: 'Enterprise SaaS Platforms & AI Products',
+    title: 'Proprietary AI & Quality Engineering Accelerators | Kritin Tech',
     description:
-      'Accelerate time-to-market with Kritin Technologies battle-tested enterprise SaaS platforms: HRMS, ERP, Healthcare Management, School Management, and E-Commerce Suite.',
+      'Five engineering platforms built inside real enterprise engagements: AutoMagiQ™, StreamAssure™, AgentGuard™, PerfScale™, and QACentral™.',
   },
   {
     routePath: '/industries',
@@ -312,6 +312,100 @@ const dynamicRoutes = [
 
 const allRoutes = [...staticRoutes, ...dynamicRoutes];
 
+function buildLlmsFullTxt() {
+  const lines = [
+    '# Kritin Tech — Complete Structured Documentation',
+    '',
+    '> Assurance & Security for the Age of AI. Kritin Tech partners with CTOs, CISOs, and principal engineers to build deterministic AI evaluation harnesses, adversarial LLM security controls, enterprise ontologies, and self-healing quality engineering across web, mobile, and living-room devices.',
+    '',
+    `- Website: ${SITE_URL}`,
+    `- Concise Context: ${SITE_URL}/llms.txt`,
+    `- Sitemap: ${SITE_URL}/sitemap.xml`,
+    `- Contact: sales@kritintech.com | +1 (925) 968-5244 | Silicon Valley, CA`,
+    '',
+    '## Services (15 Engineering Practices)',
+    '',
+  ];
+
+  for (const s of Object.values(servicesData)) {
+    lines.push(`### ${s.title}`);
+    lines.push(`- URL: ${SITE_URL}/services/${s.slug}`);
+    lines.push(`- Summary: ${s.description}`);
+    if (Array.isArray(s.features) && s.features.length > 0) {
+      lines.push(`- Key Capabilities: ${s.features.join('; ')}`);
+    }
+    if (s.inHouseProduct?.name) {
+      lines.push(`- Included Accelerator: ${s.inHouseProduct.name}`);
+    }
+    lines.push('');
+  }
+
+  lines.push('## Proprietary Accelerators & Platforms', '');
+  for (const p of Object.values(productsData)) {
+    lines.push(`### ${p.title}`);
+    lines.push(`- URL: ${SITE_URL}/products/${p.slug}`);
+    lines.push(`- Tagline: ${p.tagline}`);
+    lines.push(`- Summary: ${p.description}`);
+    if (Array.isArray(p.pricing) && p.pricing[0]?.price) {
+      lines.push(`- Standalone Pricing: Starts at ${p.pricing[0].price} (included inside delivery pods)`);
+    }
+    lines.push('');
+  }
+
+  lines.push('## Industries Served', '');
+  for (const ind of Object.values(industriesData)) {
+    lines.push(`- [${ind.name}](${SITE_URL}/industries/${ind.slug}): ${ind.description}`);
+  }
+  lines.push('');
+
+  lines.push('## Client Case Studies (NDA-Protected Outcomes)', '');
+  for (const cs of caseStudiesData) {
+    lines.push(`- [${cs.title}](${SITE_URL}/case-studies/${cs.slug}) (${cs.industry}): ${cs.results}`);
+  }
+  lines.push('');
+
+  lines.push('## Technical Guides & Articles', '');
+  for (const post of blogData) {
+    lines.push(`- [${post.title}](${SITE_URL}/blog/${post.slug}) (${post.category} · ${post.readTime}): ${post.excerpt}`);
+  }
+  lines.push('');
+
+  lines.push('## Interactive Tools & Playbooks', '');
+  for (const res of Object.values(resourcesData)) {
+    lines.push(`- [${res.title}](${SITE_URL}/resources/${res.slug}): ${res.description}`);
+  }
+  lines.push(`- [QA Automation ROI Calculator](${SITE_URL}/roi-calculator): Interactive 12-month automation savings model.`);
+  lines.push(`- [Free Architecture & QE Assessment](${SITE_URL}/project-analysis): 4-step scoping wizard.`);
+  lines.push('');
+
+  return lines.join('\n');
+}
+
+function buildNoscriptBlock({ title, description, routePath }) {
+  const safeTitle = escapeHtml(title.replace(/\s*\|\s*Kritin.*$/, ''));
+  const safeDesc = escapeHtml(description);
+  const canonicalUrl = routePath === '/' ? `${SITE_URL}/` : `${SITE_URL}${routePath}`;
+  return `<div id="root"></div>
+    <noscript>
+      <main style="font-family:system-ui,-apple-system,sans-serif;max-width:780px;margin:48px auto;padding:0 24px;line-height:1.6">
+        <h1>${safeTitle}</h1>
+        <p>${safeDesc}</p>
+        <p>Canonical URL: <a href="${canonicalUrl}">${canonicalUrl}</a></p>
+        <h2>Core Capabilities</h2>
+        <ul>
+          <li><a href="${SITE_URL}/services/ai-assurance">AI Assurance &amp; Governance (ISO 42001, NIST AI RMF)</a></li>
+          <li><a href="${SITE_URL}/services/ai-security-testing">AI &amp; Application Security Testing (OWASP LLM Red-Teaming)</a></li>
+          <li><a href="${SITE_URL}/services/harness-engineering">Harness Engineering &amp; Eval Pipelines</a></li>
+          <li><a href="${SITE_URL}/services/context-engineering">Context Engineering &amp; Enterprise RAG</a></li>
+          <li><a href="${SITE_URL}/services/ontology-engineering">Ontology Creation &amp; Knowledge Graphs</a></li>
+          <li><a href="${SITE_URL}/services/test-automation">Self-Healing Test Automation</a></li>
+          <li><a href="${SITE_URL}/products">Proprietary Accelerators (AutoMagiQ, StreamAssure, AgentGuard, PerfScale, QACentral)</a></li>
+        </ul>
+        <p>Machine-readable docs: <a href="${SITE_URL}/llms.txt">llms.txt</a> | <a href="${SITE_URL}/llms-full.txt">llms-full.txt</a> | Contact: <a href="mailto:sales@kritintech.com">sales@kritintech.com</a></p>
+      </main>
+    </noscript>`;
+}
+
 function runPrerender() {
   if (!fs.existsSync(templatePath)) {
     console.error(`Error: ${templatePath} does not exist. Run "vite build" first.`);
@@ -324,7 +418,9 @@ function runPrerender() {
   let count = 0;
   for (const route of allRoutes) {
     const headHtml = buildHeadBlock(route);
-    const routeHtml = baseHtml.replace(markerRegex, headHtml);
+    const routeHtml = baseHtml
+      .replace(markerRegex, headHtml)
+      .replace('<div id="root"></div>', buildNoscriptBlock(route));
 
     if (route.routePath === '/') {
       fs.writeFileSync(templatePath, routeHtml, 'utf-8');
@@ -336,7 +432,14 @@ function runPrerender() {
     count++;
   }
 
-  console.log(`✓ Pre-rendered static SEO head metadata for ${count} routes into dist/`);
+  // Generate llms-full.txt for AI crawlers and agents
+  const llmsFull = buildLlmsFullTxt();
+  const publicDir = path.resolve(__dirname, '../public');
+  fs.writeFileSync(path.join(publicDir, 'llms-full.txt'), llmsFull, 'utf-8');
+  fs.writeFileSync(path.join(distDir, 'llms-full.txt'), llmsFull, 'utf-8');
+
+  console.log(`✓ Pre-rendered static SEO head metadata + noscript fallback for ${count} routes into dist/`);
+  console.log(`✓ Generated llms-full.txt (${Buffer.byteLength(llmsFull, 'utf8')} bytes)`);
 }
 
 runPrerender();

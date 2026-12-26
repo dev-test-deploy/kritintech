@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Lock, Cpu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SEO, getSEOConfig } from '@/components/SEO';
 import { SectionHeader } from '@/components/site/SectionHeader';
@@ -206,6 +206,30 @@ const ENTERPRISE_OUTCOMES = [
   },
 ];
 
+const ASSURANCE_PILLARS = [
+  {
+    icon: ShieldCheck,
+    title: 'AI Assurance',
+    desc: 'Deterministic eval harnesses, trajectory replay, ontology grounding & ISO 42001 release gates.',
+    badge: 'EVAL GATES · ISO 42001',
+    to: '/services/ai-assurance',
+  },
+  {
+    icon: Lock,
+    title: 'AI & App Security',
+    desc: 'OWASP LLM red-teaming, prompt-injection defense, zero-trust tool sandboxes & DevSecOps.',
+    badge: 'OWASP LLM · RED-TEAM',
+    to: '/services/ai-security-testing',
+  },
+  {
+    icon: Cpu,
+    title: 'Quality Engineering',
+    desc: 'Self-healing web & mobile automation, 2,000+ physical OTT devices, load & WCAG 2.2 AA.',
+    badge: '2,000+ DEVICES · 99.99%',
+    to: '/services/test-automation',
+  },
+];
+
 const FEATURED_GUIDE_SLUGS = [
   'harness-engineering-for-ai-agents',
   'context-engineering-vs-prompt-engineering',
@@ -228,77 +252,147 @@ export function HomePage() {
     <div className="bg-white dark:bg-black min-h-screen transition-colors duration-200">
       <SEO {...seo} />
 
-      {/* Apple-Inspired Luminous Manifesto Hero */}
-      <section className="pt-28 pb-16 md:pt-36 md:pb-24 bg-white dark:bg-black border-b border-black/[0.06] dark:border-white/[0.08]">
-        <div className="container mx-auto px-6">
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35 }}
-            className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0066CC] dark:text-[#2997FF] mb-5"
-          >
-            Kritin Tech · AI Engineering &amp; Quality Assurance
-          </motion.p>
+      {/* Apple Keynote Layout A + Option 1 Hero */}
+      <section className="relative overflow-hidden pt-24 pb-14 md:pt-28 md:pb-20 bg-white dark:bg-black border-b border-black/[0.06] dark:border-white/[0.08]">
+        {/* Subtle studio radial lighting (zero neon glow) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_75%_55%_at_50%_-8%,rgba(0,113,227,0.08),transparent_70%)] dark:bg-[radial-gradient(ellipse_75%_55%_at_50%_-8%,rgba(41,151,255,0.16),transparent_70%)]"
+        />
 
-          <motion.h1
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.04 }}
-            className="hero-display font-display text-[#1D1D1F] dark:text-[#F5F5F7] max-w-5xl mb-8 md:mb-10"
-          >
-            Engineering reliability for enterprise AI and mission-critical software.
-          </motion.h1>
+        <div className="container relative mx-auto px-6">
+          <div className="max-w-4xl mx-auto text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F5F5F7] dark:bg-[#161617] border border-black/[0.07] dark:border-white/[0.12] mb-7"
+            >
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1D1D1F] dark:text-[#F5F5F7]">
+                AI Assurance · Security · Quality Engineering
+              </span>
+            </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.1 }}
-            className="grid lg:grid-cols-12 gap-8 items-end"
-          >
-            <p className="lg:col-span-6 text-base sm:text-lg text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed max-w-xl mb-0">
-              We partner with CTOs and principal engineers to build deterministic evaluation harnesses, ground agents in enterprise ontologies, and automate testing across web, mobile, and living-room devices.
-            </p>
+            <motion.h1
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.04 }}
+              className="font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] text-[clamp(2.5rem,1.7rem+3.5vw,4.75rem)] leading-[1.03] tracking-[-0.04em] mb-6"
+            >
+              Assurance &amp; Security
+              <br />
+              <span className="text-[#1D1D1F] dark:text-[#F5F5F7]">for the </span>
+              <span className="bg-gradient-to-r from-[#0066CC] to-[#1D1D1F] dark:from-[#6BB5FF] dark:to-[#F5F5F7] bg-clip-text text-transparent">
+                Age of AI.
+              </span>
+            </motion.h1>
 
-            <div className="lg:col-span-6 flex flex-wrap items-center gap-6 lg:justify-end">
-              <Button asChild size="lg">
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.1 }}
+              className="text-base sm:text-lg md:text-[19px] text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed max-w-2xl mx-auto mb-9"
+            >
+              We engineer deterministic evaluation harnesses, adversarial AI security, enterprise ontologies, and automated QA—so mission-critical software and autonomous agents ship safely at scale.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.14 }}
+              className="flex flex-wrap items-center justify-center gap-5"
+            >
+              <Button asChild size="lg" className="px-7">
                 <Link
                   to="/contact#book"
-                  onClick={() => trackEvent('cta_click', 'Hero', 'Scope an engagement')}
+                  onClick={() => trackEvent('cta_click', 'Hero', 'Scope an Assurance Review')}
                 >
-                  Scope an engagement
+                  Scope an Assurance Review
                   <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
                 </Link>
               </Button>
               <Link
-                to="/services"
-                onClick={() => trackEvent('cta_click', 'Hero', 'Review our practices')}
+                to="/services/ai-security-testing"
+                onClick={() => trackEvent('cta_click', 'Hero', 'Explore AI Security & QA')}
                 className="text-sm font-medium text-[#0066CC] dark:text-[#2997FF] hover:underline underline-offset-4 transition-colors min-h-[44px] inline-flex items-center"
               >
-                Review our practices
+                Explore AI Security &amp; QA
                 <ArrowRight className="w-3.5 h-3.5 ml-1" aria-hidden="true" />
               </Link>
+            </motion.div>
+          </div>
+
+          {/* 3-Pillar Assurance & Security Glass Stage */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.18 }}
+            className="max-w-6xl mx-auto mt-10 md:mt-12 rounded-3xl bg-[#F5F5F7]/90 dark:bg-[#111114] border border-black/[0.07] dark:border-white/[0.10] p-4 sm:p-5 shadow-[0_2px_4px_rgba(0,0,0,0.02),0_20px_60px_-24px_rgba(0,0,0,0.12)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-2 pb-4 mb-4 border-b border-black/[0.06] dark:border-white/[0.08]">
+              <span className="inline-flex items-center gap-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#6E6E73] dark:text-[#A1A1A6]">
+                <span className="w-2 h-2 rounded-full bg-[#0071E3] dark:bg-[#2997FF]" aria-hidden="true" />
+                Production Assurance Stack
+              </span>
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#6E6E73] dark:text-[#A1A1A6]">
+                ISO 42001 · NIST AI RMF · OWASP LLM · PCI-DSS 4.0
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {ASSURANCE_PILLARS.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <Link
+                    key={pillar.title}
+                    to={pillar.to}
+                    onClick={() => trackEvent('card_click', 'Hero Pillar', pillar.title)}
+                    className="group apple-card apple-card-hover p-6 sm:p-7 flex flex-col"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-[#0071E3]/[0.08] dark:bg-[#2997FF]/[0.14] text-[#0066CC] dark:text-[#2997FF] flex items-center justify-center mb-5">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <h2 className="text-lg font-display font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] mb-2 group-hover:text-[#0066CC] dark:group-hover:text-[#2997FF] transition-colors">
+                      {pillar.title}
+                    </h2>
+                    <p className="text-sm text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed mb-6 flex-grow">
+                      {pillar.desc}
+                    </p>
+                    <div className="pt-4 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between gap-2 mt-auto">
+                      <span className="font-mono text-[10.5px] font-semibold tracking-[0.06em] text-[#6E6E73] dark:text-[#A1A1A6]">
+                        {pillar.badge}
+                      </span>
+                      <ArrowRight
+                        className="w-4 h-4 text-[#6E6E73] group-hover:text-[#0066CC] dark:group-hover:text-[#2997FF] group-hover:translate-x-1 transition-all shrink-0"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           </motion.div>
 
-          {/* Rounded-2xl Apple Metric Strip */}
-          <div className="mt-14 pt-9 border-t border-black/[0.06] dark:border-white/[0.08]">
+          {/* Compact Metric & Standards Strip */}
+          <div className="max-w-6xl mx-auto mt-10 pt-8 border-t border-black/[0.06] dark:border-white/[0.08]">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
               {HERO_METRICS.map((item) => (
                 <div
                   key={item.value}
-                  className="rounded-2xl bg-[#F5F5F7] dark:bg-[#161617] border border-black/[0.05] dark:border-white/[0.08] p-6"
+                  className="rounded-2xl bg-[#F5F5F7] dark:bg-[#161617] border border-black/[0.05] dark:border-white/[0.08] p-5"
                 >
                   <div className="font-display text-2xl sm:text-3xl font-semibold text-[#1D1D1F] dark:text-[#F5F5F7] tracking-tight tabular-nums">
                     {item.value}
                   </div>
-                  <p className="text-xs sm:text-sm text-[#6E6E73] dark:text-[#A1A1A6] mt-1.5 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#6E6E73] dark:text-[#A1A1A6] mt-1 leading-relaxed mb-0">
                     {item.label}
                   </p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
+            <div className="mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#6E6E73] dark:text-[#A1A1A6]">
               <span>
                 NDA-protected engagements:{' '}
                 <strong className="font-medium text-[#1D1D1F] dark:text-[#F5F5F7]">
@@ -306,7 +400,7 @@ export function HomePage() {
                 </strong>
               </span>
               <span className="shrink-0">
-                References shared privately under NDA
+                ISO/IEC 42001 · NIST AI RMF · OWASP LLM · PCI-DSS 4.0 · WCAG 2.2 AA
               </span>
             </div>
           </div>

@@ -35,10 +35,10 @@ const TermsOfServicePage = lazy(() => import('@/pages/TermsOfServicePage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 const PageLoader = () => (
-  <div className="min-h-[60vh] flex items-center justify-center bg-slate-900">
+  <div className="min-h-[60vh] flex items-center justify-center bg-white dark:bg-black">
     <div className="flex flex-col items-center gap-4">
-      <div className="w-10 h-10 border-4 border-teal-500/30 border-t-teal-400 rounded-full animate-spin" />
-      <span className="text-sm text-gray-400 font-medium">Loading Kritin Technologies...</span>
+      <div className="w-9 h-9 border-2 border-[#0071E3]/20 dark:border-[#2997FF]/25 border-t-[#0071E3] dark:border-t-[#2997FF] rounded-full animate-spin" />
+      <span className="text-sm text-[#6E6E73] dark:text-[#A1A1A6] font-medium">Loading Kritin Tech...</span>
     </div>
   </div>
 );

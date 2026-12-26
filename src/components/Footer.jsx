@@ -590,16 +590,16 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-slate-200 dark:border-white/10 mt-14 pt-8 lg:pr-24 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+        <div className="border-t border-black/[0.06] dark:border-white/[0.08] mt-14 pt-8 lg:pr-24 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#5A5A5F] dark:text-[#A1A1A6]">
           <p>© {new Date().getFullYear()} Kritin Tech. All rights reserved. Enterprise Quality Engineering &amp; Agentic AI.</p>
           <div className="flex items-center gap-6">
-            <Link to="/privacy-policy" className="hover:text-[#111317] dark:hover:text-white transition-colors inline-block py-1">
+            <Link to="/privacy-policy" className="hover:text-[#1D1D1F] dark:hover:text-white transition-colors inline-block py-1">
               Privacy Policy
             </Link>
-            <Link to="/terms-of-service" className="hover:text-[#111317] dark:hover:text-white transition-colors inline-block py-1">
+            <Link to="/terms-of-service" className="hover:text-[#1D1D1F] dark:hover:text-white transition-colors inline-block py-1">
               Terms of Service
             </Link>
-            <a href="/sitemap.xml" className="hover:text-[#111317] dark:hover:text-white transition-colors inline-block py-1">
+            <a href="/sitemap.xml" className="hover:text-[#1D1D1F] dark:hover:text-white transition-colors inline-block py-1">
               Sitemap
             </a>
           </div>

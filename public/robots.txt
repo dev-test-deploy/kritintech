@@ -1,6 +1,36 @@
+# Kritin Tech — Robots & AI Crawler Policy
+# Structured LLM context:
+#   https://kritintech.com/llms.txt
+#   https://kritintech.com/llms-full.txt
+
 User-agent: *
 Allow: /
 Disallow: /project-analysis-success
 Disallow: /api/
+
+# Explicitly welcome AI search & agentic crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
 
 Sitemap: https://kritintech.com/sitemap.xml
