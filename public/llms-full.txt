@@ -7,7 +7,7 @@
 - Sitemap: https://kritintech.com/sitemap.xml
 - Contact: sales@kritintech.com | +1 (925) 968-5244 | Silicon Valley, CA
 
-## Services (15 Engineering Practices)
+## Services (17 Engineering Practices)
 
 ### Test Automation
 - URL: https://kritintech.com/services/test-automation
@@ -98,6 +98,18 @@
 - Summary: Give your AI agents a shared, unambiguous source of truth with enterprise Ontology Creation, semantic modeling, and GraphRAG knowledge architectures.
 - Key Capabilities: Domain Ontology & Taxonomy Design; RDF / OWL / SHACL & Neo4j Graphs; GraphRAG for Multi-Hop Reasoning; Business-Rule & Policy Grounding
 - Included Accelerator: AgentGuard™ Semantic Layer
+
+### Scalable & Durable AI Agents
+- URL: https://kritintech.com/services/durable-ai-agents
+- Summary: Architect and ship production-grade, durable AI agents that orchestrate complex multi-step business processes with checkpointed state, human-in-the-loop approvals, and zero-trust security.
+- Key Capabilities: Crash-Safe Durable Execution & Replay; Zero-Trust Tool Sandboxes & RBAC; Human-in-the-Loop Pause & Resume; Multi-Region Scale & Token Cost SLAs
+- Included Accelerator: AgentGuard™ Durable Runtime
+
+### Custom Software & Cloud Development
+- URL: https://kritintech.com/services/software-development
+- Summary: Ship resilient enterprise software faster. Our principal engineers design and build modern web platforms, cloud APIs, data pipelines, and AI-native products with quality and security engineered in.
+- Key Capabilities: Full-Stack Web & Cloud Platforms; Event-Driven Microservices & APIs; AI-Native Product Engineering; Legacy Modernization & DevSecOps
+- Included Accelerator: AutoMagiQ™ CI/CD Suite
 
 ## Proprietary Accelerators & Platforms
 

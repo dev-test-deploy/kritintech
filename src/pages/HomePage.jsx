@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, ShieldCheck, Lock, Cpu } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Bot, Code2, Cpu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SEO, getSEOConfig } from '@/components/SEO';
 import { SectionHeader } from '@/components/site/SectionHeader';
 import { CTABand } from '@/components/site/CTABand';
 import { Reveal } from '@/components/site/Reveal';
 import {
+  DurableAgentDiagram,
   EvalHarnessDiagram,
   ContextPipelineDiagram,
   OntologyGraphDiagram,
@@ -34,6 +35,24 @@ const SECTORS = [
 const AI_ENGINEERING_PRACTICES = [
   {
     num: '01.1',
+    title: 'Scalable & Durable AI Agents',
+    summary:
+      'Secure, crash-safe multi-step AI agents engineered for complex business processes—with checkpointed state, human-in-the-loop pause/resume, idempotent retries, and zero-trust tool sandboxes.',
+    meta: 'Durable Execution  ·  Zero-Trust  ·  High Scale',
+    cta: 'Explore durable agents',
+    to: '/services/durable-ai-agents',
+  },
+  {
+    num: '01.2',
+    title: 'Custom Software & Cloud Development',
+    summary:
+      'Full-stack web platforms, event-driven cloud microservices, high-throughput APIs, and AI-native products built by senior engineers with automated QA and DevSecOps from sprint one.',
+    meta: 'Full-Stack  ·  Cloud APIs  ·  AI-Native Apps',
+    cta: 'Review dev practice',
+    to: '/services/software-development',
+  },
+  {
+    num: '01.3',
     title: 'AI Assurance & Governance',
     summary:
       'Continuous model evaluation, bias and hallucination auditing, OWASP LLM red-teaming, and audit-ready controls mapped to ISO/IEC 42001, NIST AI RMF, and EU AI Act obligations.',
@@ -42,7 +61,7 @@ const AI_ENGINEERING_PRACTICES = [
     to: '/services/ai-assurance',
   },
   {
-    num: '01.2',
+    num: '01.4',
     title: 'Harness Engineering',
     summary:
       'Deterministic evaluation harnesses, isolated tool-call sandboxes, golden datasets, and trajectory replay pipelines that gate every prompt, context, and model change before release.',
@@ -51,7 +70,7 @@ const AI_ENGINEERING_PRACTICES = [
     to: '/services/harness-engineering',
   },
   {
-    num: '01.3',
+    num: '01.5',
     title: 'Context Engineering & RAG',
     summary:
       'Dynamic context-window assembly, hybrid BM25 and dense retrieval, RBAC-trimmed knowledge access, semantic memory, and typed Model Context Protocol (MCP) tool schemas.',
@@ -60,7 +79,7 @@ const AI_ENGINEERING_PRACTICES = [
     to: '/services/context-engineering',
   },
   {
-    num: '01.4',
+    num: '01.6',
     title: 'Ontology Creation & Knowledge Graphs',
     summary:
       'Structured domain entities, relationships, taxonomies, and SHACL policy rules modeled in Neo4j or RDF/OWL graphs so agents reason accurately across multi-hop enterprise data.',
@@ -72,8 +91,17 @@ const AI_ENGINEERING_PRACTICES = [
 
 const ARCHITECTURE_TABS = [
   {
-    id: 'harness',
+    id: 'durable',
     index: '02.1',
+    label: 'Durable Agents',
+    caption: 'Run long-lived, multi-step business workflows with crash-safe checkpoints, RBAC tool sandboxes, and zero lost state.',
+    guideLabel: 'Explore scalable & durable AI agents',
+    guideTo: '/services/durable-ai-agents',
+    Diagram: DurableAgentDiagram,
+  },
+  {
+    id: 'harness',
+    index: '02.2',
     label: 'Eval Harness',
     caption: 'Gate every prompt, model, and tool change with sandboxed replay before production.',
     guideLabel: 'Read the harness architecture guide',
@@ -82,7 +110,7 @@ const ARCHITECTURE_TABS = [
   },
   {
     id: 'context',
-    index: '02.2',
+    index: '02.3',
     label: 'Context Pipeline',
     caption: 'Combine hybrid retrieval, RBAC trimming, and typed MCP schemas for accurate grounding.',
     guideLabel: 'Read context vs. prompt engineering',
@@ -91,7 +119,7 @@ const ARCHITECTURE_TABS = [
   },
   {
     id: 'ontology',
-    index: '02.3',
+    index: '02.4',
     label: 'Ontology Graph',
     caption: 'Encode business entities and SHACL constraints so agents stop guessing across hops.',
     guideLabel: 'Read the ontology modeling guide',
@@ -235,18 +263,25 @@ const ENTERPRISE_OUTCOMES = [
 
 const ASSURANCE_PILLARS = [
   {
-    icon: ShieldCheck,
-    title: 'AI Assurance',
-    desc: 'Deterministic eval harnesses, trajectory replay, ontology grounding & ISO 42001 release gates.',
-    badge: 'EVAL GATES · ISO 42001',
-    to: '/services/ai-assurance',
+    icon: Bot,
+    title: 'Durable AI Agents',
+    desc: 'Secure, scalable, crash-safe multi-step agents built for complex enterprise business processes.',
+    badge: 'DURABLE · ZERO-TRUST',
+    to: '/services/durable-ai-agents',
   },
   {
-    icon: Lock,
-    title: 'AI & App Security',
-    desc: 'OWASP LLM red-teaming, prompt-injection defense, zero-trust tool sandboxes & DevSecOps.',
-    badge: 'OWASP LLM · RED-TEAM',
-    to: '/services/ai-security-testing',
+    icon: Code2,
+    title: 'Software Development',
+    desc: 'Full-stack web, cloud APIs, microservices, and AI-native platforms engineered for production scale.',
+    badge: 'FULL-STACK · CLOUD',
+    to: '/services/software-development',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'AI Assurance & Security',
+    desc: 'Deterministic eval harnesses, OWASP LLM red-teaming, ontologies & ISO 42001 governance.',
+    badge: 'ISO 42001 · OWASP LLM',
+    to: '/services/ai-assurance',
   },
   {
     icon: Cpu,
@@ -266,7 +301,7 @@ const FEATURED_GUIDE_SLUGS = [
 export function HomePage() {
   const seo = getSEOConfig('home');
   const { trackEvent } = useAnalytics();
-  const [archTab, setArchTab] = useState('harness');
+  const [archTab, setArchTab] = useState('durable');
 
   const activeArch = ARCHITECTURE_TABS.find((t) => t.id === archTab) || ARCHITECTURE_TABS[0];
   const ActiveDiagram = activeArch.Diagram;
@@ -297,7 +332,7 @@ export function HomePage() {
             >
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
               <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1D1D1F] dark:text-[#F5F5F7]">
-                AI Assurance · Security · Quality Engineering
+                Software Development · Durable AI Agents · Assurance &amp; Security
               </span>
             </motion.div>
 
@@ -321,7 +356,7 @@ export function HomePage() {
               transition={{ duration: 0.45, delay: 0.1 }}
               className="text-base sm:text-lg md:text-[19px] text-[#6E6E73] dark:text-[#A1A1A6] leading-relaxed max-w-2xl mx-auto mb-9"
             >
-              We engineer deterministic evaluation harnesses, adversarial AI security, enterprise ontologies, and automated QA—so mission-critical software and autonomous agents ship safely at scale.
+              We build custom software and secure, scalable, durable AI agents for complex business processes—backed by deterministic evaluation harnesses, adversarial security, and automated QA.
             </motion.p>
 
             <motion.div
@@ -360,14 +395,14 @@ export function HomePage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-2 pb-4 mb-4 border-b border-black/[0.06] dark:border-white/[0.08]">
               <span className="inline-flex items-center gap-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#6E6E73] dark:text-[#A1A1A6]">
                 <span className="w-2 h-2 rounded-full bg-[#0071E3] dark:bg-[#2997FF]" aria-hidden="true" />
-                Production Assurance Stack
+                Enterprise Build, Security &amp; Assurance Stack
               </span>
               <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#6E6E73] dark:text-[#A1A1A6]">
                 ISO 42001 · NIST AI RMF · OWASP LLM · PCI-DSS 4.0
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {ASSURANCE_PILLARS.map((pillar) => {
                 const Icon = pillar.icon;
                 return (
@@ -434,17 +469,17 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* AI Engineering & Assurance (Spaced 2x2 Apple Bento Grid) */}
+      {/* Development, Durable Agents & AI Assurance (Spaced 3x2 Apple Bento Grid) */}
       <section className="py-20 md:py-28 bg-[#F5F5F7] dark:bg-[#0D0D10] border-b border-black/[0.06] dark:border-white/[0.08]">
         <div className="container mx-auto px-6">
           <SectionHeader
             index="/ 01"
-            eyebrow="AI ENGINEERING & ASSURANCE"
-            title="Production foundations for reliable AI"
-            description="Deterministic guardrails, hybrid retrieval pipelines, and semantic data models engineered so autonomous systems behave predictably."
+            eyebrow="DEVELOPMENT, DURABLE AGENTS & AI ASSURANCE"
+            title="Build and assure production AI at enterprise scale"
+            description="From full-stack software and crash-safe durable AI agents to deterministic guardrails, hybrid retrieval, and semantic ontologies."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {AI_ENGINEERING_PRACTICES.map((practice) => (
               <Link
                 key={practice.to}
@@ -556,7 +591,7 @@ export function HomePage() {
                 to="/services"
                 className="inline-flex items-center text-sm font-medium text-[#0066CC] dark:text-[#2997FF] hover:underline underline-offset-4 min-h-[44px]"
               >
-                View all 15 capabilities
+                View all 17 capabilities
                 <ArrowRight className="w-4 h-4 ml-1.5" aria-hidden="true" />
               </Link>
             }

@@ -13,27 +13,27 @@ const MEGA_MENUS = {
     parentPath: '/services',
     columns: [
       {
-        heading: 'AI Engineering & Assurance',
+        heading: 'Development & AI Engineering',
         items: [
+          { title: 'Scalable & Durable AI Agents', desc: 'Crash-safe, zero-trust enterprise workflows', path: '/services/durable-ai-agents' },
+          { title: 'Software & Cloud Development', desc: 'Full-stack web, APIs & AI-native apps', path: '/services/software-development' },
           { title: 'AI Assurance & Governance', desc: 'ISO 42001, EU AI Act & red-teaming', path: '/services/ai-assurance' },
           { title: 'Harness Engineering', desc: 'Eval sandboxes & CI/CD release gates', path: '/services/harness-engineering' },
-          { title: 'Context Engineering & RAG', desc: 'Hybrid retrieval, RBAC & MCP tooling', path: '/services/context-engineering' },
-          { title: 'Ontology & Knowledge Graphs', desc: 'RDF/OWL, SHACL & Neo4j GraphRAG', path: '/services/ontology-engineering' },
-          { title: 'Agentic AI Testing', desc: 'Multi-turn trajectory & safety evals', path: '/services/agentic-ai-testing' },
+          { title: 'Context & Ontology Engineering', desc: 'Hybrid RAG, MCP & Neo4j GraphRAG', path: '/services/context-engineering' },
         ],
       },
       {
-        heading: 'Quality Engineering & Testing',
+        heading: 'Quality Engineering & Security',
         items: [
+          { title: 'AI & Security Testing', desc: 'OWASP LLM, DevSecOps & API fuzzing', path: '/services/ai-security-testing' },
+          { title: 'Agentic AI Testing', desc: 'Multi-turn trajectory & safety evals', path: '/services/agentic-ai-testing' },
           { title: 'Test Automation', desc: 'Self-healing Playwright, Cypress & Appium', path: '/services/test-automation' },
           { title: 'OTT & Smart TV Testing', desc: 'VMAF, ABR, DRM & SSAI on real TVs', path: '/services/ott-testing' },
-          { title: 'Mobile & Device Labs', desc: '2,000+ physical phones & IoT firmware', path: '/services/mobile-testing' },
-          { title: 'AI & Security Testing', desc: 'DevSecOps, fuzzing & OWASP LLM', path: '/services/ai-security-testing' },
-          { title: 'Performance & Accessibility', desc: 'Load, chaos & WCAG 2.2 AA audits', path: '/services/performance-testing' },
+          { title: 'Mobile, Load & WCAG Labs', desc: '2,000+ physical devices, load & WCAG 2.2', path: '/services/mobile-testing' },
         ],
       },
     ],
-    footer: { label: 'Browse all 15 services', path: '/services' },
+    footer: { label: 'Browse all 17 services', path: '/services' },
   },
   solutions: {
     parentPath: '/agentic-ai-solutions',

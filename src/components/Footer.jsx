@@ -220,8 +220,26 @@ export function Footer() {
               </li>
             </ul>
 
-            <span className="block text-xs font-mono uppercase tracking-[0.14em] text-[#111317] dark:text-slate-300 mb-4">AI Solutions</span>
+            <span className="block text-xs font-mono uppercase tracking-[0.14em] text-[#111317] dark:text-slate-300 mb-4">AI &amp; Development</span>
             <ul className="space-y-2.5 text-sm">
+              <li>
+                <Link
+                  to="/services/durable-ai-agents"
+                  onClick={() => handleLinkClick('Scalable & Durable AI Agents')}
+                  className="hover:text-[#111317] dark:hover:text-white transition-colors inline-block py-1"
+                >
+                  Scalable &amp; Durable AI Agents
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/services/software-development"
+                  onClick={() => handleLinkClick('Software & Cloud Development')}
+                  className="hover:text-[#111317] dark:hover:text-white transition-colors inline-block py-1"
+                >
+                  Software &amp; Cloud Development
+                </Link>
+              </li>
               <li>
                 <Link
                   to="/services/ai-assurance"

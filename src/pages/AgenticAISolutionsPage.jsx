@@ -6,13 +6,13 @@ import { SEO, buildCanonicalUrl } from '@/components/SEO';
 import { PageHero } from '@/components/site/PageHero';
 import { SectionHeader } from '@/components/site/SectionHeader';
 import { CTABand } from '@/components/site/CTABand';
-import { EvalHarnessDiagram } from '@/components/site/ArchitectureDiagrams';
+import { DurableAgentDiagram } from '@/components/site/ArchitectureDiagrams';
 
 const AGENTIC_PILLARS = [
-  { icon: Bot, title: 'Custom Autonomous AI Agents', desc: 'Goal-driven agents engineered with LangGraph, AutoGen, and CrewAI that plan tasks, invoke enterprise APIs, and adapt safely.' },
-  { icon: Workflow, title: 'Multi-Agent Orchestration', desc: 'Coordinate planner, researcher, and verifier agents with deterministic state machines and human-in-the-loop checkpoints.' },
-  { icon: Database, title: 'Context & RAG Grounding', desc: 'Hybrid retrieval over pgvector, Qdrant, and enterprise APIs with RBAC trimming and typed MCP tool contracts.' },
-  { icon: ShieldCheck, title: 'AgentGuard™ Safety & Red-Teaming', desc: 'Continuous hallucination benchmarking, tool-call authorization enforcement, and OWASP LLM Top 10 defense.' },
+  { icon: Bot, title: 'Durable Multi-Step Execution', desc: 'Stateful checkpointing, idempotent retries, and crash-safe pause/resume across hours or days of human approvals—engineered on Temporal, LangGraph, and durable queues.' },
+  { icon: Workflow, title: 'Complex Business Process Scale', desc: 'Orchestrate planner, executor, and verifier agents across high-volume ERP, CRM, underwriting, claims, and supply chain operations with strict p95 latency and token budgets.' },
+  { icon: Database, title: 'Context, Ontology & MCP Grounding', desc: 'Hybrid retrieval over pgvector, Neo4j GraphRAG, and enterprise APIs with RBAC trimming and typed Model Context Protocol (MCP) tool contracts.' },
+  { icon: ShieldCheck, title: 'Zero-Trust Security & AgentGuard™', desc: 'Sandboxed tool execution, least-privilege credentials, PII redaction, OWASP LLM Top 10 defense, and immutable audit trails verified before every release.' },
 ];
 
 export function AgenticAISolutionsPage() {
@@ -36,19 +36,19 @@ export function AgenticAISolutionsPage() {
       />
 
       <PageHero
-        eyebrow="Autonomous Enterprise Intelligence"
-        title="Enterprise Agentic AI solutions"
-        description="Move beyond static chatbots. We architect, integrate, and verify autonomous AI agents that execute multi-step workflows inside deterministic safety boundaries."
+        eyebrow="Secure · Scalable · Durable AI Agents"
+        title="Scalable & durable AI agents for complex business processes"
+        description="Move beyond fragile prototypes. We engineer secure, crash-safe multi-agent systems with checkpointed state, human-in-the-loop approvals, and deterministic safety boundaries."
         actions={
           <>
             <Button asChild size="lg" className="w-full sm:w-auto">
               <Link to="/contact#book">
-                Book an Architecture Session
+                Scope an Agent Architecture
                 <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
-              <Link to="/products/agentguard">Explore AgentGuard™</Link>
+              <Link to="/services/durable-ai-agents">Inspect Durable Runtime</Link>
             </Button>
           </>
         }
@@ -98,7 +98,7 @@ export function AgenticAISolutionsPage() {
               </ul>
             </div>
             <div className="lg:col-span-7">
-              <EvalHarnessDiagram />
+              <DurableAgentDiagram />
             </div>
           </div>
         </div>

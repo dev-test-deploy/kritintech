@@ -1,10 +1,12 @@
 # Kritin Tech
 
-> Kritin Tech delivers **Assurance & Security for the Age of AI** — specializing in AI Assurance, AI Security (OWASP LLM red-teaming, prompt-injection defense, zero-trust tool sandboxes), Harness Engineering, Context Engineering, Ontology Creation, and enterprise Quality Engineering across Web, Mobile, OTT/Media, Cloud, and regulated systems.
+> Kritin Tech delivers **Assurance & Security for the Age of AI** — building custom enterprise software and **secure, scalable, durable AI agents** for complex business processes, backed by AI Assurance, OWASP LLM red-teaming, Harness Engineering, Context Engineering, Ontology Creation, and Quality Engineering.
 
-For complete structured documentation covering all 15 practices, 5 platforms, industries, case studies, and technical guides, see [llms-full.txt](https://kritintech.com/llms-full.txt).
+For complete structured documentation covering all 17 practices, 5 platforms, industries, case studies, and technical guides, see [llms-full.txt](https://kritintech.com/llms-full.txt).
 
-## Core AI Assurance, Security & Quality Practices
+## Core Development, Durable Agents & Assurance Practices
+- [Scalable & Durable AI Agents](https://kritintech.com/services/durable-ai-agents): Crash-safe, stateful multi-step AI agents for complex enterprise business processes with checkpointed execution, human-in-the-loop pause/resume, idempotent retries, and zero-trust tool sandboxes.
+- [Custom Software & Cloud Development](https://kritintech.com/services/software-development): Full-stack enterprise web platforms, cloud-native microservices, high-throughput APIs, and AI-native product engineering with automated QA and DevSecOps built in.
 - [AI Assurance & Governance](https://kritintech.com/services/ai-assurance): Continuous evaluation, ISO/IEC 42001 readiness, EU AI Act and NIST AI RMF alignment, hallucination/bias auditing, and production guardrails.
 - [AI & Security Testing](https://kritintech.com/services/ai-security-testing): OWASP Top 10 & LLM Top 10 red-teaming, prompt-injection defense, zero-trust tool sandboxes, SAST/DAST, and API fuzzing.
 - [Harness Engineering & Eval Pipelines](https://kritintech.com/services/harness-engineering): Deterministic evaluation harnesses, trajectory replay sandboxes, golden datasets, and CI/CD release gates for coding and enterprise AI agents.

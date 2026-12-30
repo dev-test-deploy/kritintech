@@ -530,6 +530,104 @@ export const servicesData = [
       },
     ],
   },
+  {
+    slug: 'durable-ai-agents',
+    iconName: 'Bot',
+    Icon: Bot,
+    image: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485',
+    title: 'Scalable & Durable AI Agents',
+    shortDesc:
+      'Build secure, scalable, crash-safe AI agents engineered for complex, long-running enterprise business processes across ERP, CRM, and cloud systems.',
+    description:
+      'Architect and ship production-grade, durable AI agents that orchestrate complex multi-step business processes with checkpointed state, human-in-the-loop approvals, and zero-trust security.',
+    features: [
+      'Crash-Safe Durable Execution & Replay',
+      'Zero-Trust Tool Sandboxes & RBAC',
+      'Human-in-the-Loop Pause & Resume',
+      'Multi-Region Scale & Token Cost SLAs',
+    ],
+    details:
+      'Demo agents fail when an API times out, a process spans days waiting on finance approval, or concurrency spikes 100x. Kritin Tech builds durable, enterprise-ready AI agents on stateful execution engines (Temporal, LangGraph, and durable queues) with idempotent retries, crash-safe checkpoints, typed MCP tool contracts, RBAC-scoped credentials, OWASP LLM defenses, and continuous AgentGuard™ verification—turning complex business processes like underwriting, claims, order-to-cash, and incident remediation into reliable autonomous operations.',
+    inHouseProduct: {
+      name: 'AgentGuard™ Durable Runtime',
+      slug: 'agentguard',
+      description:
+        'Production evaluation, trajectory replay, and guardrail verification layer ensuring durable multi-step AI agents execute safely under load and failure.',
+      features: [
+        'Deterministic replay of multi-step trajectories across retries and state resumes',
+        'Zero-trust tool-call policy enforcement, PII redaction, and RBAC validation',
+        'Chaos and fault-injection testing for external API timeouts and model fallbacks',
+        'End-to-end audit trails, token budgets, and p95 latency SLA dashboards',
+      ],
+    },
+    faqs: [
+      {
+        q: 'What makes an AI agent “durable” for complex business processes?',
+        a: 'A durable agent persists its execution state at every step. If an upstream ERP times out, a worker restarts, or a workflow pauses for 48 hours awaiting human approval, the agent resumes cleanly from the exact checkpoint without duplicating actions or losing context.',
+      },
+      {
+        q: 'How do you keep autonomous enterprise agents secure?',
+        a: 'We isolate every tool invocation inside zero-trust sandboxes with least-privilege RBAC credentials, typed MCP schemas, automated PII redaction, prompt-injection defenses, and immutable audit logs mapped to ISO 42001 and OWASP LLM Top 10.',
+      },
+      {
+        q: 'How do these agents scale to thousands of concurrent business workflows?',
+        a: 'We pair event-driven durable queues, horizontal worker pools, multi-model routing with automatic fallbacks, and strict token/latency budgets—validated under peak load with PerfScale™ before production cutover.',
+      },
+      {
+        q: 'Which complex business processes are best suited for durable agents?',
+        a: 'High-value multi-system workflows such as financial underwriting, KYC/AML reviews, insurance claims adjudication, order-to-cash exception handling, supply chain reconciliation, and Tier-2/Tier-3 IT incident remediation.',
+      },
+    ],
+  },
+  {
+    slug: 'software-development',
+    iconName: 'Code2',
+    Icon: Code2,
+    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c',
+    title: 'Custom Software & Cloud Development',
+    shortDesc:
+      'Full-stack enterprise web, cloud-native microservices, high-throughput APIs, and AI-native application development—built with automated QA and security from day one.',
+    description:
+      'Ship resilient enterprise software faster. Our principal engineers design and build modern web platforms, cloud APIs, data pipelines, and AI-native products with quality and security engineered in.',
+    features: [
+      'Full-Stack Web & Cloud Platforms',
+      'Event-Driven Microservices & APIs',
+      'AI-Native Product Engineering',
+      'Legacy Modernization & DevSecOps',
+    ],
+    details:
+      'Velocity without reliability creates expensive technical debt. Kritin Tech embeds senior full-stack, backend, and cloud engineers directly alongside your product leads to architect and ship mission-critical applications in TypeScript/React/Next.js, Python, Go, Java, and cloud-native AWS/Azure/GCP stacks—with CI/CD automation, contract testing, observability, and security scanning built into every pull request.',
+    inHouseProduct: {
+      name: 'AutoMagiQ™ CI/CD Suite',
+      slug: 'automagiq',
+      description:
+        'Embedded automated testing, contract verification, and release-readiness telemetry shipped alongside every custom software engagement.',
+      features: [
+        'Self-healing Playwright, API contract, and regression gates on every PR',
+        'Infrastructure-as-Code templates with built-in observability and SAST/DAST',
+        'Zero-downtime blue/green and canary deployment pipelines',
+        '100% client IP ownership with clean architecture docs and team handover',
+      ],
+    },
+    faqs: [
+      {
+        q: 'What technology stacks do your software development teams specialize in?',
+        a: 'Our pods ship production systems in TypeScript, React, Next.js, Node.js, Python (FastAPI), Go, Java/Spring Boot, PostgreSQL, Neo4j, Redis, Kafka, Kubernetes, and AWS/Azure/GCP cloud-native architectures.',
+      },
+      {
+        q: 'Can you build AI-native features directly into our existing software?',
+        a: 'Yes. We combine full-stack product engineering with Context Engineering, MCP tool integrations, and durable agent backends so AI capabilities live natively inside your existing SaaS, ERP, or customer portal.',
+      },
+      {
+        q: 'How is Kritin Tech different from traditional software development agencies?',
+        a: 'Every development pod ships with our AI Assurance, security red-teaming, and self-healing QA accelerators embedded from sprint one—eliminating the post-build stabilization bottleneck.',
+      },
+      {
+        q: 'Do we retain full ownership of the source code and architecture?',
+        a: '100%. All code, infrastructure templates, tests, and documentation are committed directly inside your repositories under mutual NDA with zero vendor lock-in.',
+      },
+    ],
+  },
 ];
 
 export const findServiceBySlug = (slug) => {

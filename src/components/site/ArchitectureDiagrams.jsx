@@ -961,14 +961,76 @@ export function QualityLabDiagram({ className = '' }) {
   );
 }
 
+/* =====================================================================
+ * 9. DurableAgentDiagram (Secure, Scalable & Durable AI Agent Runtime)
+ * ===================================================================== */
+export function DurableAgentDiagram({ className = '' }) {
+  return (
+    <DiagramStage
+      titleId="diag-durable-title"
+      ariaTitle="Secure, Scalable and Durable AI Agent Runtime Schematic"
+      headerLabel="DURABLE AGENT RUNTIME  ·  ENTERPRISE ORCHESTRATION"
+      badgeText="CRASH-SAFE"
+      badgeTone="emerald"
+      className={className}
+      specs={[
+        { label: 'EXECUTION', value: 'Crash-Safe Checkpoints' },
+        { label: 'SECURITY', value: 'Zero-Trust & RBAC' },
+        { label: 'SCALE', value: 'Concurrent Workflows' },
+      ]}
+    >
+      {(ids) => (
+        <>
+          <BezierFlow d="M 204 114 C 234 114, 234 150, 262 150" start={[204, 114]} end={[262, 150]} />
+          <BezierFlow d="M 204 184 C 234 184, 234 184, 262 184" start={[204, 184]} end={[262, 184]} />
+          <BezierFlow d="M 204 254 C 234 254, 234 218, 262 218" start={[204, 254]} end={[262, 218]} />
+          <BezierFlow d="M 502 184 L 558 184" color="#059669" slow start={[502, 184]} end={[560, 184]} arrowEnd />
+
+          <NodeCard x={30} y={88} w={174} h={52} title="ERP & CRM Events" subtitle="Orders · Claims · Tickets" filterId={ids.shadow} />
+          <NodeCard x={30} y={158} w={174} h={52} title="Human Approvals" subtitle="Async Pause & Resume" filterId={ids.shadow} />
+          <NodeCard x={30} y={228} w={174} h={52} title="Typed MCP Tools" subtitle="Zero-Trust Scoped APIs" filterId={ids.shadow} />
+
+          <CoreDie
+            x={262}
+            y={74}
+            w={240}
+            h={220}
+            tag="02 · DURABLE RUNTIME"
+            title="Agent Orchestrator"
+            subtitle="Stateful multi-step execution"
+            chips={['Checkpointed State & Replay', 'Idempotent Retries & Queues', 'RBAC & OWASP Guardrails']}
+            filterId={ids.shadow}
+            gradId={ids.coreGrad}
+          />
+
+          <GateCard
+            x={560}
+            y={100}
+            w={170}
+            h={168}
+            tag="03 · PRODUCTION SLA"
+            showCheck
+            title="Durable Scale"
+            subtitle="Zero Lost State"
+            badge="AUDIT READY"
+            filterId={ids.shadow}
+            gradId={ids.gateGrad}
+          />
+        </>
+      )}
+    </DiagramStage>
+  );
+}
+
 export function ServiceDiagram({ slug = '', className = '' }) {
   const s = slug.toLowerCase();
+  if (s.includes('durable') || s.includes('workflow') || s.includes('agentic-ai-solutions')) return <DurableAgentDiagram className={className} />;
   if (s.includes('automagiq')) return <AutoMagiQDiagram className={className} />;
   if (s.includes('streamassure') || s.includes('ott')) return <StreamAssureDiagram className={className} />;
   if (s.includes('perfscale') || s.includes('performance') || s.includes('load')) return <PerfScaleDiagram className={className} />;
   if (s.includes('qacentral')) return <QACentralDiagram className={className} />;
   if (s.includes('context') || s.includes('rag') || s.includes('integration')) return <ContextPipelineDiagram className={className} />;
   if (s.includes('ontology') || s.includes('graph') || s.includes('knowledge')) return <OntologyGraphDiagram className={className} />;
-  if (s.includes('harness') || s.includes('assurance') || s.includes('agent') || s.includes('workflow')) return <EvalHarnessDiagram className={className} />;
+  if (s.includes('harness') || s.includes('assurance') || s.includes('agent')) return <EvalHarnessDiagram className={className} />;
   return <QualityLabDiagram className={className} />;
 }

@@ -74,9 +74,9 @@ const staticRoutes = [
   },
   {
     routePath: '/services',
-    title: 'AI Assurance, AI Security & Quality Engineering Services',
+    title: 'Software Development, Durable AI Agents & Quality Engineering Services',
     description:
-      'Explore Kritin Tech’s 15 specialized practices across AI Assurance, OWASP LLM Security Testing, Harness Engineering, Context Engineering, Ontology Creation, Test Automation, and OTT/Device Labs.',
+      'Explore Kritin Tech’s 17 specialized practices across Scalable & Durable AI Agents, Custom Software & Cloud Development, AI Assurance, OWASP LLM Security, Harness & Context Engineering, Ontology Creation, and Real-Device QA.',
   },
   {
     routePath: '/products',
@@ -323,7 +323,7 @@ function buildLlmsFullTxt() {
     `- Sitemap: ${SITE_URL}/sitemap.xml`,
     `- Contact: sales@kritintech.com | +1 (925) 968-5244 | Silicon Valley, CA`,
     '',
-    '## Services (15 Engineering Practices)',
+    '## Services (17 Engineering Practices)',
     '',
   ];
 
@@ -393,6 +393,8 @@ function buildNoscriptBlock({ title, description, routePath }) {
         <p>Canonical URL: <a href="${canonicalUrl}">${canonicalUrl}</a></p>
         <h2>Core Capabilities</h2>
         <ul>
+          <li><a href="${SITE_URL}/services/durable-ai-agents">Scalable &amp; Durable AI Agents for Complex Business Processes</a></li>
+          <li><a href="${SITE_URL}/services/software-development">Custom Software &amp; Cloud Development</a></li>
           <li><a href="${SITE_URL}/services/ai-assurance">AI Assurance &amp; Governance (ISO 42001, NIST AI RMF)</a></li>
           <li><a href="${SITE_URL}/services/ai-security-testing">AI &amp; Application Security Testing (OWASP LLM Red-Teaming)</a></li>
           <li><a href="${SITE_URL}/services/harness-engineering">Harness Engineering &amp; Eval Pipelines</a></li>
