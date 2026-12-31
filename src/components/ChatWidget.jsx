@@ -61,6 +61,7 @@ export function ChatWidget() {
         company: '',
         serviceInterest: 'Quick Connect — Talk to an Architect',
         message: cleanMsg,
+        sendAutoReply: true,
       });
       setSubmittedRef(res.referenceId || 'KT-QC');
       setName('');

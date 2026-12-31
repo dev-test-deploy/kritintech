@@ -89,7 +89,10 @@ export function ContactPage() {
         serviceInterest: sanitizeInput(formData.serviceInterest),
         message: sanitizeInput(formData.message.trim()),
       };
-      const res = await emailService.sendContactNotification(cleanPayload);
+      const res = await emailService.sendContactNotification({
+        ...cleanPayload,
+        sendAutoReply: true,
+      });
       trackConversion('contact_form_lead', { service: cleanPayload.serviceInterest });
       setSubmittedRef(res.referenceId || 'KT-CNT-2026');
       toast({
@@ -135,7 +138,13 @@ export function ContactPage() {
         phone: '',
         company: '',
         serviceInterest: `30-Min Architecture Call (${selectedDay}, ${selectedSlot})`,
-        message: `[30-Min Call Request]\nPreferred window: ${selectedDay}\nPreferred time: ${selectedSlot} (Pacific Time)\nPlease send a calendar invite to ${callEmail.trim()}.`,
+        message: `[30-Min Call Request]\nPreferred window: ${selectedDay}\nPreferred time: ${selectedSlot} (Pacific Time)\nCalendar invite (.ics) attached for ${callEmail.trim()}.`,
+        callBooking: {
+          selectedDay,
+          selectedSlot,
+          timezone: 'America/Los_Angeles',
+        },
+        sendAutoReply: true,
       });
       trackEvent('cta_click', 'Contact', '30-Min Call Requested');
       setBookedRef(res.referenceId || 'KT-CALL-2026');

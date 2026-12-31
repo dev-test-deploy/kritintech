@@ -3,11 +3,34 @@ import { useLocation } from 'react-router-dom';
 import { track } from '@vercel/analytics';
 
 const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID || '';
+const CLARITY_PROJECT_ID = import.meta.env.VITE_CLARITY_PROJECT_ID || '';
 
 const isGAConfigured = () =>
   Boolean(GA_MEASUREMENT_ID && GA_MEASUREMENT_ID !== 'G-XXXXXXXXXX' && GA_MEASUREMENT_ID.startsWith('G-'));
 
+const isClarityConfigured = () =>
+  Boolean(CLARITY_PROJECT_ID && /^[a-zA-Z0-9_-]{6,32}$/.test(CLARITY_PROJECT_ID));
+
+export const initClarity = () => {
+  if (typeof window === 'undefined' || !isClarityConfigured()) return;
+  if (window.clarity) return;
+
+  (function (c, l, a, r, i, t, y) {
+    c[a] =
+      c[a] ||
+      function () {
+        (c[a].q = c[a].q || []).push(arguments);
+      };
+    t = l.createElement(r);
+    t.async = 1;
+    t.src = 'https://www.clarity.ms/tag/' + i;
+    y = l.getElementsByTagName(r)[0];
+    y.parentNode.insertBefore(t, y);
+  })(window, document, 'clarity', 'script', CLARITY_PROJECT_ID);
+};
+
 export const initAnalytics = () => {
+  initClarity();
   if (typeof window === 'undefined' || !isGAConfigured()) return;
   if (window.gtag) return;
 
